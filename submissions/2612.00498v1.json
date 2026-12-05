@@ -1,0 +1,26 @@
+{
+  "title": "An annulus theorem and the canonical half-sum for Weng's higher-rank zeta functions",
+  "identifier": "2612.00498",
+  "version": "2612.00498v1",
+  "record_url": "https://hexagonmath.org/abs/2612.00498v1",
+  "received_at_utc": "2026-12-05T04:30:21Z",
+  "status_at_receipt": "processing",
+  "source_commit": "d32156f3349bdec33968b9710036cafedcdc1dfc",
+  "source_tree_sha256": "f2350aa0ef87c59bf6c57128a869756c4118dbb1f20f774a6df581b68dff4e58",
+  "source_sha256": "367c23a03569f28a53fb921521a4278cb03d45ce2599afa89d1536a4746ae587",
+  "files": {
+    "annulus-and-half-sum.tex": "367c23a03569f28a53fb921521a4278cb03d45ce2599afa89d1536a4746ae587",
+    "anc/check_composition_audit.py": "ccd315aca072dbb0ffb7c30b93a0f8023420561b4538de624a0f2426bc8156cc",
+    "anc/check_contours.py": "032b1702325cb8c87149a4dea09b176d39310be52d40b3d15a78632e826805a8",
+    "anc/check_families.py": "a093670e121106e47eeeb9aa32758d0186ef42667ed19c768f454e17fc641967",
+    "anc/check_half_elliptic.py": "a20a3d9f2c16416d24e8a8e7aaace53e7e8b1b775ca98cce1e39030407729f45",
+    "anc/check_half_families.py": "89f5f8bf422d25ce18020f1028a4968a57b471618f599a855a5ff236608620b3",
+    "anc/check_stability.py": "4691ccf31eaaa2381aecb0d2f0dad1dd053c11ec2b402521f2f0cbeafe4205b9",
+    "anc/reproduction.json": "819b663805e3e9b45b67d9e8eaf6fa4c40277edcbc1cc581fb543344bf934c79"
+  },
+  "source_preview_status": "succeeded",
+  "license": "CC BY 4.0",
+  "human_understanding": "none",
+  "file_hash_basis": "Local SHA-256 of the submitted bytes. Hexagon confirmed all eight paths and byte counts and supplied the source-tree digest in its receipt.",
+  "source_preview_text_matches_repository_pdf": true
+}

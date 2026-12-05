@@ -2,6 +2,8 @@
 
 [Unified paper (PDF)](annulus-and-half-sum.pdf) · [LaTeX source](annulus-and-half-sum.tex) · [Proof and certificate audit](AUDIT.md)
 
+Submitted to Hexagon on December 4, 2026 (Eastern time). [Hexagon 2612.00498v1](https://hexagonmath.org/abs/2612.00498v1) · [Submission receipt](../../submissions/2612.00498v1.json).
+
 For every prime power $q$, every genus $g\ge0$, and every rank $n\ge2$, the canonical cleared half-sum has exactly $\lfloor(n-1)/2\rfloor$ zeros in the open unit disk and none on its boundary. The input is any normalized real $q$-reciprocal polynomial with inverse roots in $1<|\omega|<q$. Reflection then gives $2g$ simple zeros of the full numerator on $|T|=q^{-n/2}$. The paper also determines the asymptotic displacement of the central half-sum root in even rank for fixed positive-mass inputs of genus at least two.
 
 ## Reproduce the calculations
