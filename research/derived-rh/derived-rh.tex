@@ -1,0 +1,217 @@
+\documentclass[12pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Weng's derived Riemann hypothesis and the genus-two induction}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ordc}{\mathrel{\models}}
+\title[Weng's derived Riemann hypothesis]{Weng's derived Riemann hypothesis\\ and the genus-two induction}
+\date{December 4, 2026}
+\begin{document}
+\begin{abstract}
+Weng's construction iterates a higher-rank operation on the zeta function of a curve over a finite field. We prove the genus-two induction step. A bound on the first coefficient of a real Weil quartic controls the composition sums from rank ten onward, and from rank four at effective field size at least 64. Reflection handles the two smaller ranks at large field. For effective fields below 64 we enumerate the possible inputs and check their low-rank transforms by exact polynomial division and real-root counts as well as by two coefficient calculations. Together with the results of Weng, Graham and Long, this gives Weng's derived Riemann hypothesis in every genus.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{main}
+Let \(X/\FF_q\) be a smooth projective geometrically connected curve. For a finite nonempty tuple \(\mathbf n=(n_0,\ldots,n_m)\) of positive integers, put \(d=\prod_j n_j\). Every zero of Weng's \(\mathbf n\)-derived zeta function has \(\Re(s)=1/2\). Equivalently, every root of its numerator in \(T=q^{-ds}\) has modulus \(q^{-d/2}\).
+\end{theorem}
+
+This is Conjecture 2.2 of \cite{Weng}, in the usual curve setting with full constant field \(\FF_q\). Weng's Theorem 4.3 covers genus one, and Long's Corollary 7.2 covers genus at least three \cite{Long}. In genus zero \(X\simeq\mathbb P^1\) over the finite field. A semistable bundle of rank \(n\) and slope \(\ell\) on \(\mathbb P^1_{\FF_b}\) is \(\mathcal O(\ell)^n\). Its bundle sum over \(\ell\ge0\), with \(Q=b^n\), is
+\[
+ \frac1{|\mathrm{GL}_n(\FF_b)|}\sum_{\ell\ge0}(Q^{\ell+1}-1)T^\ell
+ =\frac{Q-1}{|\mathrm{GL}_n(\FF_b)|(1-T)(1-QT)}.
+\]
+After completion, this is a positive multiple of the completed ordinary zeta of \(\mathbb P^1_{\FF_Q}\). Special uniformity and homogeneity of Weng's operation therefore give a nonzero constant numerator at every stage. Here and below multiplying the input by \(c\) multiplies the rank-\(n\) output by \(c^n\) \cite[\S1.3]{Weng}.
+
+For genus two, a rank-one operation preserves both the function and its field parameter \cite[Examples 1.1--1.2]{Weng}. Later operations depend only on these data and the genus, so an entry one may be removed at any position. For an all-ones tuple RH is Weil's theorem. With or without leading ones, the first nontrivial operation is geometric by \cite[Theorem 1.3 and Definition 1.1]{Weng}. Graham's Theorem 1 proves RH for it in every rank \cite{Graham}. Its constant term is positive by the bundle count. At a subsequent stage the effective parameter is \(b=q^{\prod_{j<i}n_j}\ge4\), and the normalized input coefficients can be nonintegral.
+
+\section{The quartic and the composition formula}
+
+Normalize the preceding numerator to constant term one, write
+\[
+ P(t)=1+ut+vt^2+but^3+b^2t^4,\qquad
+ Z(t)=\frac{P(t)}{(1-t)(1-bt)},
+\]
+and suppose that its four inverse roots have absolute value \(\sqrt b\). We call such a real reciprocal polynomial a Weil quartic, allowing nonintegral coefficients. For \(b>1\), \(P(1)>0\). Indeed the conjugate inverse roots pair, and the real ones have even multiplicity by reciprocity, or by writing \(P(t)=t^2R(t^{-1}+bt)\). The genus-two completion is \(Z(t)/t\).
+
+In a rank-\(n\) step put \(m=n-1,\ Q=b^n,\ s_n=b^{n(n-1)/2}\). Define
+\[
+ v_1=\frac{P(1)}{b-1},\qquad v_j=b^jZ(b^{-j})v_{j-1}\quad(j\ge2),
+ \qquad W(K)=\frac{\prod_i v_{k_i}}{\prod_{i=1}^{r-1}(1-b^{k_i+k_{i+1}})}
+\]
+for an ordered composition \(K=(k_1,\ldots,k_r)\ordc j\). Set
+\[
+ (\sigma_j,F_j,D_j)=\sum_{K\ordc j}W(K)(1,b^{1+k_1},b^{-k_r}),
+ \qquad B_j(x)=\sum_{K\ordc j}\frac{W(K)}{1-b^{k_r}x},
+ \qquad B_0=\sigma_0=1.
+\]
+Reversing the order of one composition in Weng's Definition 1.1 gives the uncompleted output
+\begin{equation}\label{cut}
+ Z_n(T)/s_n=\sum_{k=0}^m b^{-k} B_k(b^{-k}/T)Z(b^kT)B_{m-k}(b^{k+1}T).
+\end{equation}
+At \(k=0\) the constant term is \(\sigma_m\), and its linear coefficient is \(N\sigma_m+F_m\), where \(N=1+b+u\). At \(k>0\) the left factor starts with \(-b^kD_kT\). Thus the constant term of \(Z_n\) is \(s_n\sigma_m\) and, when \(\sigma_m>0\), its linear coefficient divided by its constant term is
+\begin{equation}\label{ratios}
+ A=N+\frac{F_m-D_m-\sum_{k=1}^{m-1}D_k\sigma_{m-k}}{\sigma_m},
+ \qquad B=\frac{\sigma_n}{\sigma_m}.
+\end{equation}
+Weng's Theorems 2.2 and 2.4 give a reciprocal output numerator \(P_n=(1-T)(1-QT)Z_n\) of degree at most four at a genuine stage. To check the normalization of the residue, take the residue of \eqref{cut} at \(T=1\). The \(k=0\) term contributes \(v_1B_m(b)\). For \(k\ge1\) only the singleton left composition has a pole there, with factor \(v_kT/(T-1)\). Input reciprocity gives \(Z(1/(bt))=b^{-1}t^{-2}Z(t)\) and hence \(b^{-k}v_k Z(b^k)=v_{k+1}\). The total residue of \(Z_n/s_n\) is therefore
+\[
+ \sum_{j=1}^n v_j B_{n-j}(b^j)=\sigma_n .
+\]
+The equality groups compositions of \(n\) by their last part \(j\). Thus \(P_n(1)=(Q-1)s_n\sigma_n\), agreeing with \cite[Theorem 2.6]{Weng}. When \(\sigma_m>0\), reciprocity makes the degree exactly four, and the normalized coefficients are
+\begin{equation}\label{coeff}
+ \frac{P_n(T)}{P_n(0)}=1+aT+cT^2+QaT^3+Q^2T^4,\quad
+ a=A-Q-1,\qquad c=(Q-1)B+2Q-(Q+1)A.
+\end{equation}
+This derivation gives Graham's two mass ratios directly for a derived input. It only uses the defining recursion and the stated structural identities at that stage.
+
+The quartic in \eqref{coeff} is \(T^2R(T^{-1}+QT)\), where \(R(x)=x^2+ax+c-2Q\). It has RH precisely when both roots of \(R\) belong to \([-2\sqrt Q,2\sqrt Q]\), or equivalently when each entry of the following list is nonnegative.
+\begin{equation}\label{margins}
+ a^2-4c+8Q,\qquad 16Q-a^2,\qquad c+2Q,\qquad (c+2Q)^2-4Qa^2 .
+\end{equation}
+These express the discriminant, the location of the vertex, and the signs at both endpoints \cite[Lemma 3]{Graham}. In particular \(|a|<\sqrt Q/2\) and \(|c|<Q/2\) suffice, since \(R(0)<0<R(\pm2\sqrt Q)\).
+
+\section{An estimate for derived inputs}
+
+\begin{proposition}\label{analytic}
+Suppose a genus-two derived stage at \(b\ge4\) has a normalized Weil quartic with \(|u|\le b+1\). If \(n\ge10\), or if \(b\ge64\) and \(n\ge4\), the next numerator has positive constant term and satisfies \(|a|<\sqrt Q/2,\ |c|<Q/2\). For \(b\ge64\) the trace condition \(|u|\le b+1\) is automatic.
+\end{proposition}
+\begin{proof}
+Writing \(P(t)=\prod_{\nu=1}^4(1-\omega_\nu t)\), put
+\(N_i=1+b^i-\sum_\nu\omega_\nu^i\). The trace assumption gives \(0\le N_1\le2(1+b)\). For \(i\ge2\), \(b^{i/2}\ge4\), so \(4b^{i/2}\le1+b^i\) and \(0\le N_i\le2(1+b^i)\). At \(b\ge64\) the same argument applies already at \(i=1\). Exponentiating \(\log Z=\sum_{i\ge1}N_it^i/i\) gives coefficientwise
+\begin{equation}\label{coeffwise}
+ 1\preceq Z(t)\preceq(1-t)^{-2}(1-bt)^{-2}\preceq(1-bt)^{-4}.
+\end{equation}
+This use of power sums requires no interpretation of \(N_i\) as point counts.
+
+Set \(w_j=b^{-j(j+1)/2}v_j\). For \(j\ge2\), \(w_j/w_{j-1}=Z(b^{-j})\ge1\). Moreover
+\[
+ 0<w_1\le\frac{(1+b^{-1/2})^4}{1-b^{-1}}\le\frac{27}4<7,
+ \qquad Z(b^{-j})\le(1-1/b)^{-4}<4.
+\]
+For \(b\ge64\) both upper bounds are \(<2\). Thus \(w_h\le7\cdot4^{h-1}\) in general and \(w_h\le2^h\) for \(b\ge64\).
+
+We bound the signed compositions using Graham's marked sums \cite[Lemmas 4--5]{Graham}. For \(K\ordc l\) with \(r\) parts, let \(U(K)=(4/3)^{r-1}\prod_i v_{k_i}/v_l\), \(C_l=\sum U(K)\), \(H_l=\sum(r-1)U(K)\). Removing the first part gives \(C_1=1,\ H_1=0\) and
+\[
+ C_l=1+\sum_{i+j=l}t_{ij}C_j,\qquad H_l=\sum_{i+j=l}t_{ij}(C_j+H_j),
+ \qquad t_{ij}=\tfrac43 b^{-ij}w_iw_j/w_l \quad(i,j\ge1).
+\]
+Let \(S_l=\sum_{i+j=l}t_{ij}\). With \(h=\min(i,j)\), \(k=\max(i,j)\), monotonicity gives \(w_iw_j/w_l\le w_h\), and \(ij=l-1+(h-1)(k-1)\). The last exponent absorbs \(4^{h-1}\) at base \(b\), also when \(h=1\). Therefore
+\[
+ S_l\le\tfrac{28}3(l-1)b^{1-l},\qquad
+ S_l\le\tfrac83(l-1)b^{1-l}\quad(b\ge64).
+\]
+Writing \(M_l=C_l+H_l\) in the last recurrence gives \(M_l\le1+2S_l\max_{j<l}M_j\). In the first range \(M_2\le6\) and \(M_3\le15\), since \(S_2\le7/3,\ S_3\le7/6\). For \(l\ge4\) we have \(S_l\le7/16\), so \(1+2\cdot15(7/16)<15\) gives \(M_l\le15\) by induction. For \(b\ge64\), \(S_l\le1/24\) for every \(l\ge2\), giving \(M_l\le9/8\) by the same induction. Since \(H_l\le S_l\max_{j<l}M_j\), it follows that
+\[
+ bH_l\le 140(l-1)b^{2-l},\qquad
+ bH_l\le 3(l-1)b^{2-l}\quad(b\ge64).
+\]
+For \(l\ge3\), the factor \((l-1)b^{2-l}\) decreases in \(b\), and its ratio at consecutive \(l\) is \(l/[b(l-1)]<1\). With \(m=n-1\) and \(\rho=b^{-m}\), the worst values of the indicated bounds occur at the two lower corners.
+\[
+\begin{array}{c|ccc}
+(b,n)& \text{upper bound for }bH_m,\ bH_n & \rho & b^2/Q\\ \hline
+(4,10)&140\cdot8/4^7=35/512 & 1/262144 & 1/65536\\
+(64,4)&3\cdot2/64=3/32 & 1/262144 & 1/4096
+\end{array}
+\]
+In particular both marked sums multiplied by \(b\) are \(<1/10\). These are bounds on every larger rank and field in the respective ranges.
+
+Put \(\delta_l=b^{-l}H_l\). The sum of absolute weights of nonsingleton compositions of \(l\) is at most \(v_l\delta_l\), since \((b^e-1)^{-1}\le(4/3)b^{-e}\) for \(e\ge2\), and the sum of adjacent exponents is at least \(l\). Thus \(\sigma_l=v_l(1+e_l)\) with \(|e_l|\le\delta_l\). Joining two compositions marks one cut, omits its denominator, and retains a factor \(b^{-k_r}\le1/b\) from the left segment. Bounding each other reciprocal denominator by \(4/3\) gives \(\sum_{k=1}^{l-1}|D_k\sigma_{l-k}|\le v_l H_l/b\).
+
+In both ranges \(\rho\le1/4096,\ b^2/Q\le1/4096,\ \delta_m=\rho H_m\le\rho\), giving \(\sigma_m>0\). In \(F_m-Q\sigma_m\) the singleton cancels, and every other multiplier differs from \(Q\) by at most \(Q\). The singleton of \(D_m\) equals \(v_m\rho\), and its other multipliers are at most \(1/b\). Consequently,
+\[
+ |A-Q-N|\le\frac{bH_m+\rho+\delta_m/b+H_m/b}{1-\delta_m}
+ \le \frac{1/10+2/4096+1/160}{1-1/4096}<\tfrac16 .
+\]
+Since \(v_n/v_m=QZ(1/Q)\),
+\[
+ |B-QZ(1/Q)|\le \frac{Z(1/Q)}{1-\delta_m}(H_n+bH_m).
+\]
+The factor is at most \((1-\rho)^{-5}<17/16\). From degree two onwards the terms of the majorant in \eqref{coeffwise} at \(1/Q\) have successive ratio at most \(2\rho\). Hence
+\[
+ 0\le QZ(1/Q)-Q-N\le \frac{10b^2/Q}{1-2\rho}\le20b^2/Q,
+ \qquad |B-Q-N|<\tfrac{17}{16}\bigl(\tfrac1{40}+\tfrac1{10}\bigr)
+                     +\tfrac{20}{4096}<\tfrac16.
+\]
+Writing \(A=Q+N+E_A,\ B=Q+N+E_B\), we have \(a=N-1+E_A\) and \(c=-2N+(Q-1)E_B-(Q+1)E_A\). Thus \(|a|<3b<\sqrt Q/2\) in the stated ranges, and \(|c|/Q<5\rho+1/3<1/2\), as claimed.
+\end{proof}
+
+\section{The two low ranks at large field}
+
+For a final entry two, Weng's Theorem 4.1 propagates RH, and the outgoing constant term is \(s_2v_1>0\). For a final entry three at \(b\ge64\), one may apply the rank-three coefficient bounds of \cite[Appendix C]{Graham}. Here is an alternative using the rank-three reflection in \cite[\S3]{Long}, with its hypotheses checked for a quartic.
+
+Set \(\lambda=v_1^2/((b^2-1)v_2)\), \(r=b^{-3/2}\), \(z=T/r\), and \(L=4b/(b+1)^2\). The cleared half of \eqref{cut}, comprising the \(k=0\) term and one half of the \(k=1\) term, gives
+\[
+ f(z)=P(rz)\big[(1-\lambda)-\sqrt b(1-b\lambda)z\big]
+       -\frac{(b^2-1)\lambda}{2b}\,rzP(brz).
+\]
+The reflection identity obtained by adding the other half is
+\[
+ f(z)+z^6f(1/z)=\frac{P_3(rz)}{s_3v_2}(1-z/\sqrt b)(1-\sqrt b\,z).
+\]
+Here \(v_1=bw_1\le2b\) and \(v_2=b^2 Z(b^{-2})v_1\), so \(0<\lambda\le2/[b(b^2-1)]\). On \(|z|=1\), \(|P(brz)/P(rz)|\le(2b/(b+1))^4\) by taking the quotient of each pair of factors at radii 1 and \(1/b\). The inequality required for Rouch\'e is
+\[
+ 1-b^{-1/2}>
+    (b-b^{-1/2})\lambda+\frac{(b^2-1)\lambda}{2b}\,L^2 .
+\]
+The left side is at least \(7/8\), and the right side is at most \(2/(b^2-1)+1/b^2\). In particular \(\sqrt b(1-b\lambda)>1-\lambda>0\). The first term of \(f\) has one zero in the disk, coming from its linear factor, since the zeros of \(P(rz)\) have modulus \(b\). Its modulus exceeds that of the second term on the circle by the displayed inequality. Therefore \(f\) has one interior zero and no circle zero. Along the circle, \(\arg f(e^{i\theta})-3\theta\) changes by \(-4\pi\). Starting away from a zero of its cosine, it takes at least four distinct values in \(\pi/2+\pi\mathbb Z\) during the open turn. These yield four distinct circle zeros of the reflection, hence of \(P_3(rz)\). Finally \(\sigma_2=v_2(1-\lambda)>0\).
+
+\section{Small effective fields and completion of the induction}
+
+It remains to justify the trace bound of Proposition \ref{analytic} and the outputs of ranks \(2\) through \(9\) for \(4\le b<64\). The computation also covers ranks \(10\) through \(12\) as an overlap with the uniform proof. After deleting entries one, write \(\mathbf p\) for the entire nonempty prefix and \(d=\prod_{r\in\mathbf p}r\). Since \(q^2\le b=q^d\le63\), the prime power \(q\) is one of \(2,3,4,5,7\). The possible \(d\)'s are \(2,3,4,5\) at \(q=2\), \(2,3\) at \(q=3\), and \(2\) otherwise. Only \(4\) admits a factorization of length greater than one, namely \(2\cdot2\). This gives ten pairs \((q,\mathbf p)\). The boundary \(b=64\), including \(2^6,4^3,8^2\), belongs to the large-field proof.
+
+\begin{center}
+\begin{tabular}{c l r r}
+\toprule
+\(q\)& possible \(\mathbf p\) & pairs per prefix & outgoing quartics\\
+\midrule
+2 & \((2),(3),(4),(5),(2,2)\) & 33 & 1,815\\
+3 & \((2),(3)\) & 59 & 1,298\\
+4 & \((2)\) & 93 & 1,023\\
+5 & \((2)\) & 125 & 1,375\\
+7 & \((2)\) & 203 & 2,233\\
+\midrule
+& Total across 704 prefix inputs && 7,744\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the zeta function of the original curve put \(b=q\). The coefficients \(u,v\) are integers. The canonical degree-two map to \(\mathbb P^1\), defined over \(\FF_q\) in every characteristic, gives \(|u|=|\#X(\FF_q)-q-1|\le q+1\) \cite[Appendix A]{Graham}. The two quadratic Weil factors give \(x_1+x_2=-u,\ v=2q+x_1x_2\) with \(|x_i|\le2\sqrt q\). For a fixed \(u\) the product \(x_1x_2\) is largest when \(x_1=x_2\), and smallest when one of them is an endpoint. Thus the exact integer rows of the search are
+\[
+ |u|\le\min(q+1,\lfloor4\sqrt q\rfloor),\qquad
+ \lceil2\sqrt q\,|u|\rceil-2q\ \le\ v\ \le\ 2q+\lfloor u^2/4\rfloor .
+\]
+Counting these rows gives \(33,59,93,125,203\) starting pairs in the five fields, including every genuine curve. Combining them with the ten field and prefix choices gives \(5(33)+2(59)+93+125+203=704\) indexed inputs. The count retains multiplicity by starting pair and prefix and allows quartics beyond those realized by curves. Each subsequent transform uses the exact rational coefficients produced by its own prefix.
+
+Let \(E_{l,h}\) denote the sum of weights of compositions of \(l\) ending in \(h\). Removing this part gives
+\[
+ E_{l,l}=v_l,\qquad
+ E_{l,h}=v_h\sum_{j=1}^{l-h}\frac{E_{l-h,j}}{1-b^{j+h}}\quad(1\le h<l).
+\]
+Summing \(E_{l,h}\) against \(1,b^{1+h},b^{-h}\) gives \(\sigma_l,F_l,D_l\), using reversal for \(F_l\). Apply \eqref{ratios}--\eqref{coeff} successively along each listed prefix. The maximum of \(|u|/(b+1)\) over the resulting 704 inputs is \(9/10\). For every \(2\le n\le12\) the program \texttt{verify.py} checks \(\sigma_{n-1}>0\). The componentwise minima of \eqref{margins} across the 7,744 normalized outgoing quartics are
+\[
+ \left(\frac{545}{16},\,\frac{3007}{16},\,\frac{95}{2},\,\frac{3025}{4}\right).
+\]
+
+A second program, \texttt{crosscheck.py}, enumerates individual compositions and extracts the first three Taylor coefficients directly from \eqref{cut}. For a left segment of total \(k>0\) with last part \(h\), the factor is \(-b^{k-h}T-b^{2(k-h)}T^2\) modulo \(T^3\). For a nonempty right segment with end part \(h\), it is \(1+b^{k+1+h}T+b^{2(k+1+h)}T^2\). Empty segments contribute one. The middle factor has coefficients \(b^{-k},N,b^k(v+(1+b)u+1+b+b^2)\). If the resulting coefficients are \(z_0,z_1,z_2\), independent coefficient extraction gives
+\[
+ a=\frac{z_1-(Q+1)z_0}{z_0},\qquad
+ c=\frac{z_2-(Q+1)z_1+Qz_0}{z_0}.
+\]
+The two rational calculations agree for every listed prefix and all 7,744 outgoing coefficient pairs.
+
+The independent program \texttt{audit.gp} starts from every integer \(4\le b<64\), recovers all its prime-power bases and ordered exponent factorizations, and enumerates the integer rows above. It multiplies the full cut sum by \(\prod_{e=0}^n(1-b^eT)\) and divides by \(\prod_{e=1}^{n-1}(1-b^eT)\). For all 7,744 outgoing quartics, the remainder is zero, the constant term is positive and the normalized coefficients are reciprocal. For a separate root test put \(J(y)=(y+c-2Q)^2-a^2y\). Its roots are the squares of the two roots of \(R\), because \(J(x^2)=R(x)R(-x)\). The squarefree part, with any factors at \(0,4Q\) removed, has as many distinct real roots in \((0,4Q)\) as its degree by exact Sturm counts. This proves that both roots of \(R\) are real and lie in the required interval. The program independently reproduces the trace maximum and the four displayed minima.
+
+For the first nontrivial genus-two operation, Graham supplies the base case. If \(b<64\), the table supplies the trace bound and the small ranks, and Proposition \ref{analytic} supplies every \(n\ge10\). Of the tested outgoing quartics, \(704\cdot8=5,632\) cover ranks \(2\) through \(9\), and the remaining \(2,112\) also lie in the analytic range. If \(b\ge64\), the trace bound follows from RH at the prefix, the proposition covers every \(n\ge4\), and the low-rank arguments cover \(n=2,3\). Each step yields a positive constant term and a Weil quartic at \(Q=b^n\), so the next normalization is legitimate. This proves the induction for every tuple. Finally \(T=q^{-ds}\) never vanishes, and \(|T|=q^{-d/2}\) is equivalent to \(\Re(s)=1/2\). Together with the other genera this proves Theorem \ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{Graham} P. Graham, \emph{Riemann hypothesis for higher-rank zeta functions of curves of genus two}, \href{https://hexagonmath.org/pdf/2612.00439v1}{Hexagon 2612.00439v1}, December 2026.
+\bibitem{Long} C. D. Long, \emph{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, Hexagon 2612.00486v1, December 2026. \href{https://github.com/long-mathematics/weng-higher-rank-zeta/tree/7ab12e35a3628c473d48a80fafcb3b73b64ec03d}{Manuscript and verification programs}.
+\bibitem{Weng} L. Weng, \emph{Derived zeta functions for curves over finite fields}, \href{https://arxiv.org/abs/2203.11488v1}{arXiv:2203.11488v1}, 2022.
+\end{thebibliography}
+\end{document}
