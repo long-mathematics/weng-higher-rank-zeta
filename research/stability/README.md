@@ -1,14 +1,26 @@
 # Stability of Weng's composition formula
 
-[Working note (PDF)](stability.pdf) · [TeX source](stability.tex) · [Exact verifier](check_stability.py)
+[All-rank proof (PDF)](all-ranks.pdf) · [TeX source](all-ranks.tex) · [Contour certificate](check_contours.py) · [Bernstein family certificate](check_families.py)
 
-This research line considers formal reciprocal inputs with inverse roots in the open annulus between 1 and the field size. The note proves the fixed-defect disk count in sufficiently large rank for fixed genus at least two and gives an exact central-residue identity at even rank.
+For every prime power $q$ and every rank $n\ge2$, Weng’s composition takes a real $q$-reciprocal polynomial of degree $2g$ with inverse roots in $1<|\omega|<q$ to a numerator with $2g$ distinct zeros of modulus $q^{-n/2}$. This includes inputs with nonreal off-circle quartets. After normalization the output satisfies the input hypothesis for base $q^n$, so the result iterates.
 
-From this directory, run the following commands to verify the examples and build the note.
+The proof combines a bound uniform in rank, genus and field size with exact checks of continuous parameter families in the small cases over the fields of order 2 and 3. In those cases the certificate counts zeros of the full numerator. The stronger conjecture about the disk count of the canonical half-sum remains open in general.
+
+## Earlier stability note
+
+[Central residue and eventual disk count (PDF)](stability.pdf) · [TeX source](stability.tex) · [Exact example verifier](check_stability.py)
+
+The first note proves an eventual disk count for fixed formal inputs with positive special-value masses and gives an exact sum of squares for the even-rank central residue. The example verifier checks the full numerator and half-sum and isolates two roots extremely close to the unit circle.
+
+## Reproduce the proofs
+
+Run these commands from this directory. The family verifier checks 32 parameterizations, certifying 1,864 subcubes. It also cross-checks the interpolated trace against direct rational evaluations of the composition in every parameterization.
 
 ```sh
+uv run --with python-flint==0.9.0 python check_contours.py
+uv run --with numpy==2.4.2 --with sympy==1.14.0 --with python-flint==0.9.0 python check_families.py
 uv run --with sympy==1.14.0 --with python-flint==0.9.0 python check_stability.py
-latexmk -pdf -halt-on-error -outdir=build stability.tex
+latexmk -pdf -halt-on-error -outdir=build all-ranks.tex stability.tex
 ```
 
-The verifier uses exact arithmetic. Python-FLINT is an optional accelerator. This is an AI-developed research note without external review.
+The proofs and software were developed using AI. They have received no independent human review. The research notes use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
