@@ -4,6 +4,8 @@ Christopher D. Long · [ORCID](https://orcid.org/0009-0002-7614-381X)
 
 [Read the paper (PDF)](output/pdf/weng-higher-rank-zeta.pdf) · [LaTeX source](weng-higher-rank-zeta.tex) · [Proof audit](AUDIT.md)
 
+Submitted to Hexagon on December 4, 2026 (Eastern time). [Submission receipt](submissions/2612.00486v1.json) · [Hexagon 2612.00486v1](https://hexagonmath.org/abs/2612.00486v1).
+
 Let $X$ be a smooth projective geometrically connected curve of genus at least three over a finite field of order $q$. The paper proves that every numerator zero of Weng's pure rank-$n$ zeta function has modulus $q^{-n/2}$. In every rank at least two the zeros are simple. It gives an explicit angular estimate at large rank and extends the result to Weng's iterated derived zeta functions in the same genera.
 
 ## Reproduce the exact comparisons

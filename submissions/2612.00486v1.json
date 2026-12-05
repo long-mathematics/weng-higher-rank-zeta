@@ -1,0 +1,21 @@
+{
+  "title": "The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three",
+  "identifier": "2612.00486",
+  "version": "2612.00486v1",
+  "record_url": "https://hexagonmath.org/abs/2612.00486v1",
+  "received_at_utc": "2026-12-05T02:37:44Z",
+  "status_at_receipt": "processing",
+  "source_commit": "aafe06cad20c25707464b191fc4087ae23bec4c7",
+  "source_tree_sha256": "149aa18dc198a8a749f566b793d2e66536c6e8d83d737f66de3fea4d52bc4729",
+  "source_sha256": "5eb1a349578ce7f7d6e0006721b61d6b5fc8d072c13a4162b1a33ba1fd4f5d05",
+  "files": {
+    "weng-higher-rank-zeta.tex": "5eb1a349578ce7f7d6e0006721b61d6b5fc8d072c13a4162b1a33ba1fd4f5d05",
+    "anc/check_phase_independent.py": "74b6b8a69129c6345d969973c588573aec96bbb5bba93d57e4f3ae49ca808a21",
+    "anc/check_sextics_independent.py": "bf144a32a12552ae26a30af8820c2ceebfac514860996f912384cd180f09f5a9",
+    "anc/rank3_crosscheck.py": "9e1a0540ce7b7b6db2dd86eec13e1c9869c712b2e0dfbaf3df7a3cb2e4a5fa9e",
+    "anc/verify_phase.py": "e7a8f4ced0cb75437f4fff0037413ff7c269404bcbf6861f45dbedeed097c303",
+    "anc/verify_sextics.py": "c02f934162e99b9cb8662e445b9887363705256af981d2eec3e76ce495fead33"
+  },
+  "license": "CC BY 4.0",
+  "human_understanding": "none"
+}
