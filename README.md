@@ -35,3 +35,5 @@ OpenAI ChatGPT and Codex developed the proofs, text and software under Christoph
 [Weng’s derived Riemann hypothesis and the genus-two induction](research/derived-rh/README.md) treats every iterated rank tuple in genus two. Combined with the results in the other genera, it gives the derived Riemann hypothesis for smooth projective geometrically connected curves over finite fields. The working note includes an exact audit of all 7,744 quartics in its finite calculation.
 
 [Extensions of Weng’s higher-rank Riemann hypothesis over finite fields](research/extensions/README.md) examines other maximal parabolics, spectral recovery, Brill–Noether masses, and derived positivity. The working note includes its own proofs and reproducible calculations.
+
+[Stability of Weng’s composition formula](research/stability/) studies annular inputs, the even-rank central residue, and the eventual disk count.
