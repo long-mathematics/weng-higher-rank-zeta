@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.79in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newcommand{\G}{\mathcal G}
+\newcommand{\res}{\mathcal R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Wt}{\mathcal W}
+\setlength{\emergencystretch}{2em}
+\title{The central residue and the eventual disk count\\for Weng's composition formula}
+\author{Research working note}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed formal input of genus $g\ge2$ with positive special-value masses, the canonical cleared half-sum has exactly $\lfloor(n-1)/2\rfloor$ disk zeros and no boundary zeros at all sufficiently large ranks. This gives simple circle zeros for the full numerator without a Weil assumption on the input. At any even rank the partial central residue is strictly negative by a sum-of-squares identity. At rank $2j$ the nearby half-sum root has displacement asymptotic to $\Wt q^{-(j-1)((g-1)j+1)}$ to the right of $1$. On the proposed open annulus of inverse roots the threshold can be taken uniformly for fixed $q,g$. The proposed universal statement including every small rank remains a conjecture here.
+\end{abstract}
+
+\section{Formal input and the half-sum}
+Fix $q>1$ and a real polynomial $P$ of degree $2g$, $P(0)=1$,
+$P(T)=q^gT^{2g}P(1/(qT))$. Put $h=g-1$,
+$Z(T)=P(T)/((1-T)(1-qT))$, $v_1=P(1)/(q-1)$ and
+$v_a=q^{ha}Z(q^{-a})v_{a-1}$ for $a\ge2$. Assume $v_a>0$.
+In particular these conditions hold if every inverse root has modulus in $(1,q)$: $P$ is then positive on $[0,q^{-1}]$ and $P(1)=q^gP(1/q)$.
+For an ordered composition $K=(k_1,\ldots,k_s)$ of $b$ write $d(K)=k_s$ and
+\[
+ W(K)=\frac{\prod_i v_{k_i}}{\prod_{i<s}(1-q^{k_i+k_{i+1}})},\quad
+ B_b(x)=\sum_{K\models b}\frac{W(K)}{1-q^{d(K)}x},\quad
+ \sigma_b=\sum_{K\models b}W(K),\qquad B_0=\sigma_0=1.
+\]
+These are the uncompleted composition conventions in the
+\href{https://github.com/long-mathematics/weng-higher-rank-zeta/blob/main/weng-higher-rank-zeta.tex}{geometric RH preprint, \S1}, from the
+\href{https://doi.org/10.1073/pnas.1912501117}{Weng--Zagier formula}.
+For $n\ge2$ put $m=n-1$, $Q=q^n$, $r=Q^{-1/2}$, $T=rz$, and form
+\[
+ S_k(T)=q^{-hk} B_k(q^{-k}/T)\,Z(q^kT)\, B_{m-k}(q^{k+1}T)
+ \qquad(0\le k\le m).
+\]
+Let $\G^-(T)$ sum these terms for $2k<m$, with half the term $2k=m$ if present. Set
+\[
+ D_n(T)=\prod_{a=0}^n(1-q^aT),\quad
+ \Pi_n(z)=\prod_{a=1}^{n-1}(1-q^arz),\quad U_n(z)=D_n(rz)\G^-(rz).
+\]
+Every individual term has only simple potential poles: for last parts $a,b$ on the two sides the denominator indices are $k-a,k,k+1,k+1+b$, omitting the index of an empty side. Rewriting the left factor contributes one power of $T$ when that side is nonempty. Thus $U_n$ is a polynomial of degree less than $D=2g+n-1$, and $U_n(0)=\sigma_m$. Ordinary reciprocity gives $S_{m-k}(T)=Q^hT^{2h}S_k(1/(QT))$. Consequently the exact cleared sum is
+\[
+ D_n(T)\sum_k S_k(T)= U_n(z)+(-1)^{n+1}z^D U_n(1/z).
+\]
+
+\section{A central residue with a definite sign}
+For $1\le j<n$ let $R_{j,n}$ denote the value at $T=q^{-j}$ of
+$(1-q^jT)\sum_{k<j} S_k(T)$. Directly from the last part of a composition,
+\[
+ R_{j,n}=q^{-hj}\!
+ \sum_{\substack{K\models j\\L\models n-j}}
+ \frac{W(K)W(L)}{1-q^{d(K)+d(L)-1}}. \tag{1}
+\]
+Indeed, for $k<j-1$ the right factor must end in $a=j-k-1$ and its remaining composition has size $n-j$. Removing this last part contributes $v_a B_{n-j}(q^a)$.
+The adjacent factor satisfies $Z(q^{-(j-k)})v_a=q^{-h(j-k)}v_{j-k}$. For $k=j-1$ the pole comes from $Z$, with coefficient $P(1/q)/(1-q^{-1})=q^{-h}v_1$, yielding the same expression. Thus the $k$-summand is $q^{-hj}v_{j-k}B_k(q^{j-k})B_{n-j}(q^{j-k-1})$.
+The factor $v_{j-k}B_k(q^{j-k})$ sums precisely the weights of compositions of $j$ ending in $j-k$, proving (1).
+The contribution from $k\ge j$ is $-Q^hq^{-2hj}R_{n-j,n}$ by reflection, and cancels (1) by symmetry. This proves polynomiality of the full numerator even for the formal inputs used here. Its degree is $2g$ whenever $\sigma_m\ne0$, by reciprocity and its constant coefficient.
+
+For $n=2j$, the half-sum consists exactly of $k<j$. Put $a_d=\sum_{K\models j,\,d(K)=d} W(K)$. Expanding (1) gives
+\[
+ R_{j,2j}=-q^{-hj}\sum_{\ell\ge1}q^\ell
+              \left(\sum_{d=1}^{j}a_d q^{-\ell d}\right)^2<0. \tag{2}
+\]
+The series is absolutely convergent. The polynomial $\sum_d a_d x^d$ is nonzero since $a_j=v_j>0$, so it cannot vanish at every $q^{-\ell}$. In particular $U_{2j}(1)=R_{j,2j}\prod_{a\ne j,\,0\le a\le 2j}(1-q^{a-j})$ has sign $(-1)^{j+1}$. This excludes an exact central half-sum zero at \emph{every} even rank. The reflected full sum has a forced zero there.
+
+\section{The eventual fixed-defect theorem}
+\begin{theorem}
+Suppose $g\ge2$ and fix the input above. For every sufficiently large $n$, $U_n$ has exactly $\lfloor(n-1)/2\rfloor$ roots, counted with multiplicity, in $|z|<1$ and none on $|z|=1$. All $2g$ numerator zeros of the full rank-$n$ output are simple and lie on that circle. At even rank $2j$ there is exactly one half-sum root near $1$ and it satisfies
+\[
+ z_j-1\sim \Wt q^{-(j-1)(hj+1)},\qquad
+ \Wt=q^{-h}v_1\prod_{a\ge2} Z(q^{-a})>0. \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Write $v_b=q^{hb(b+1)/2}w_b$. Then $w_b=q^{-h}v_1\prod_{a=2}^b Z(q^{-a})\to\Wt$, since $Z(t)=1+O(t)$ near zero. Hence $v_i v_l/v_{i+l}\le C q^{-hil}$ for a fixed constant $C$.
+
+Let $E_b$ be the sum of absolute weights of all nonsingleton compositions of $b$, divided by $v_b$. We record the bound
+\[
+ E_b=O\big(b q^{-h(b-1)-b}\big). \tag{4}
+\]
+For any composition with $s\ge2$ parts, its adjacency denominators together contribute at most $q^{-b}c^{s-1}$ in absolute value, $c=(1-q^{-2})^{-1}$, since the sum of all adjacent pairs is at least $b$. To bound the leftover sum, let $M_b$ sum $c^{s-1}\prod_i v_{k_i}/v_b$ over all compositions of $b$. Splitting off the last part gives
+\[
+ M_b\le1+cC\sum_{i=1}^{b-1}q^{-hi(b-i)}M_{b-i}.
+\]
+The sum of coefficients of $M_{b-i}$ is at most $cCbq^{-h(b-1)}$, eventually below $1/2$. Induction bounds $\sup M_b$ by the larger of $2$ and a finite initial maximum. Substituting this bound back gives (4). In particular $\sigma_m/v_m\to1$.
+
+Consider the rational function
+\[
+ A_n(z)=\frac{U_n(z)}{\sigma_m\Pi_n(z)}
+       =\frac{(1-T)(1-QT)}{\sigma_m}\G^-(T).
+\]
+It tends uniformly to $1$ on every compact subset of $q^{-1/2}<|z|<q^{1/2}$ avoiding $z=1$. Indeed, on such a set $|1-q^e z^{\pm1}|\gg\max(1,q^e)$ for $e\in\frac12\mathbb Z$.
+In the endpoint term $k=0$, the singleton in $B_m(qT)$ cancels $1-QT$. The remaining compositions have total contribution $O(q^{n/2}E_m)$ after normalization. Thus this term equals $P(T)/(1-qT)+o(1)=1+o(1)$.
+
+For $1\le k\le m/2$, put $l=m-k$. The left $B_k$ factor is $O(v_kq^kr)$, since its denominator has radius $q^{a-k}/|T|$ for a last part $a\ge1$. The right $B_l$ factor is $O(v_l)$, and $Z(q^kT)=O(1)$ by the compact-set bound and $q^k r\le q^{-1/2}$. The remaining numerator is $O(r^{-1})$. Therefore each normalized interior term is
+$O(q^{(1-h)k}q^{-hkl})$, including the half-weighted middle term. Since $h\ge1$ and $kl\ge m-1$, their sum tends to zero.
+
+Choose radii $q^{-1/2}<R_-<1<R_+<q^{1/2}$. On both circles $|A_n-1|<1$ eventually. Rouch\'e's theorem gives the same disk counts for $U_n$ and $\Pi_n$ at each radius. For odd $n$ there are no model roots in that annulus, which gives the desired count. For even $n=2j$ there is exactly one. A small fixed circle about $1$ inside the annulus likewise contains exactly one root of $U_n$, which is real by conjugation. Arbitrarily small such circles show $z_j\to1$.
+
+To determine its side and distance, let $\eta_j=\lim_{z\to1}(1-z)A_{2j}(z)$. Then
+\[
+ \eta_j=\frac{(1-q^{-j})(1-q^j)}{\sigma_{2j-1}}R_{j,2j}.
+\]
+In (1) the two singleton compositions contribute $-q^{-hj}v_j^2/(q^{2j-1}-1)$. Relative to this, terms with one nonsingleton contribute $O(q^j E_j)$ in absolute value and those with two contribute $O(q^{2j}E_j^2)$, since $d(K),d(L)\ge1$. By (4) both vanish. Using $w_j\to\Wt$ now yields
+$\eta_j\sim \Wt q^{-(j-1)(hj+1)}>0$. On a fixed small disk about $1$, the regular part $A_{2j}(z)-\eta_j/(1-z)$ is holomorphic and tends uniformly to $1$ by the boundary estimate and the maximum modulus principle. At $z_j$ this gives $z_j-1\sim\eta_j$. Thus the annular root lies outside the unit disk and (3) follows.
+
+Finally, the argument principle for $U_n$ shows that its sum with its signed reflection has at least $D-2\lfloor(n-1)/2\rfloor$ distinct circle roots: its boundary phase $D\theta-2\arg U_n(e^{i\theta})$ traverses that many net turns. The explicit factors $\Pi_n$ already account for every remaining degree off the circle, with one extra forced circle root at $1$ for even $n$. Division gives exactly $2g$ distinct circle zeros of the numerator.
+\end{proof}
+
+
+\paragraph{Uniformity on the proposed input class.}
+For fixed $q,g\ge2$ (with $q$ a field size), the eventual threshold can be chosen independently of $P$ if $1<|\omega|<q$ for all inverse roots. Indeed
+\[
+ (1-q^{1-a})^{2g}\le P(q^{-a})\le(1+q^{1-a})^{2g}\quad(a\ge2).
+\]
+The infinite products of the lower and upper bounds are positive and finite. Hence $w_a/v_1$ stays between two positive constants depending only on $q,g$. Although $v_1$ can approach zero, it is bounded above by $q^g2^{2g}/(q-1)$, using reciprocity at $1/q$. It follows that $w_iw_l/w_{i+l}\ll_{q,g}1$, uniformly. This makes (4) and the contour estimates uniform, as the polynomial $P$ is uniformly bounded on the compact sets used above and $P(rz)\to1$ uniformly. Formula (2) fixes the sign at the center, while the estimates following it give $\eta_j=O_{q,g}(q^{-(j-1)(hj+1)})$ uniformly. The regular part is uniformly close to $1$ on the small disk. Thus at fixed $q,g$ only finitely many ranks remain for the proposed annulus conjecture; this argument supplies no practical low-rank cutoff.
+
+\section{What the bundle geometry gives exactly}
+Now let $X/\mathbb F_q$ be an actual curve and $n\ge2$. For $k\ge0$ let $A_k$ be the mass of \emph{all} rank-$n$, degree-$nk$ bundles with a nonzero specified section whose saturation has degree $\le k$. Write $\Delta_k$ for the part of this mass with unstable middle bundle, and put $\Delta_k=0$ for $k<0$. Semistability implies the saturation cutoff, so
+$\alpha_n(nk)=A_k-\Delta_k$ exactly. A section with saturation degree $d$ specifies an effective divisor and an extension of a quotient $E'$ by its divisor line bundle. At fixed ends the extension mass is
+$|\mathrm{Ext}^1(E',L)|/|\mathrm{Hom}(E',L)|=q^{(n-1)h}Q^{k-d}$.
+Summing over all quotients uses the total bundle mass, independent of degree by the usual total-mass formula
+(\href{https://doi.org/10.1073/pnas.1912023117}{Weng--Zagier, \S5, before Corollary~19}). Since $\alpha_1(d)$ counts effective divisors,
+\[
+ A_k=c\sum_{d=0}^k\alpha_1(d)Q^{k-d},\qquad
+ c=q^{(n-1)h}\beta_{n-1}^{\rm all}.
+\]
+Thus the unnormalized geometric numerator has the exact coefficient identity
+\[
+ [T^k]P_{X,n}(T)=c[T^k]\big((1-T)Z(T)\big)
+  -\big(\Delta_k-(Q+1)\Delta_{k-1}+Q\Delta_{k-2}\big).
+\]
+This identifies the missing estimate for a proof through saturation. Even with a semistable quotient, a split extension at $d<k$ has a destabilizing quotient summand of slope $(nk-d)/(n-1)>k$. Small relative errors in the separate masses can dominate the displayed difference. At $d=k$ the equal-slope extension argument does apply to semistable quotients. Duality reflects the actual coefficients and leaves the middle coefficient to be controlled. For two semistable Harder--Narasimhan pieces of ranks $i,j$ and degrees $d_1,d_2$ in descending slope, the stratum codimension is $hij+j d_1-i d_2$, by the Euler characteristic of maps from the first to the second. The term $hij$ explains the genus dependence; the slope term matters even at genus one.
+
+\paragraph{The strict strip for an actual curve.}
+Absolute Euler-product convergence and reciprocity give the closed annulus $1\le|\omega|\le q$. Here is a separate boundary argument using ordinary rationality and the positive Jacobian order, independently of RH. If $k$ inverse roots have modulus $q$, choose integers $m\to\infty$ for which all their phases raised to $m$ approach $1$ simultaneously (simultaneous approximation on a torus). The point-count identity gives $N_m/q^m\to1-k$ along this subsequence. Since $N_m\ge0$, $k\le1$. If $k=1$ the real polynomial forces that root to be $q$ or $-q$. On quadratic base change the ordinary inverse roots square, by the point-count identity. The new numerator would vanish at $1/q^2$, contradicting its reciprocity and its positive value at $1$, the order of the Jacobian over $\mathbb F_{q^2}$. This proves the strict outer bound and reciprocity proves the strict inner bound.
+
+\paragraph{What is open.}
+Rank two separately needs only $|\omega|<q$ for each inverse root: the half-polynomial is $P(z/q)$, zero-free on the closed disk. Related weak-input results appear in \href{https://arxiv.org/abs/1203.2305}{Yoshida's appendix, Theorem~3}, under conditions on individual quadratic factors. The eventual theorem leaves a finite, input-dependent range and does not treat large rank in genus one. An all-rank reduction would need control of every boundary crossing at intermediate ranks or an independent argument for the full numerator. The disk count is sufficient; the winding lower bound alone cannot give its converse.
+
+\paragraph{Independent exact checks.}
+The companion Python program expands the whole composition sum independently, checks exact division and reflection, counts half-sum roots by Schur recursion, and counts full trace roots on $(-2,2)$ by real-root isolation. Four explicit non-Weil inputs at $q=4$ pass at ranks $2$ through $10$. For the genus-three polynomial
+\[
+ (1+9T^2)(1+16T^2/9)(1-3T)(1-4T/3)
+\]
+the isolated root at rank ten satisfies $13\cdot10^{-28}<z-1<14\cdot10^{-28}$; at rank twelve it satisfies $31\cdot10^{-41}<z-1<32\cdot10^{-41}$. The program uses rational endpoints in both tests. These checks concern the stated inputs. The general assertions above have analytic proofs.
+\end{document}
