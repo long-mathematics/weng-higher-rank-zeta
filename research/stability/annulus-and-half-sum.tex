@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An annulus theorem and the canonical half-sum for Weng's higher-rank zeta functions},pdfauthor={Christopher D. Long (contributor)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\E}{\mathcal E}\newcommand{\B}{\mathcal B}
+\newcommand{\DD}{\mathcal D}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}
+\title{An annulus theorem and the canonical half-sum\\for Weng's higher-rank zeta functions}
+\author{Contributed by Christopher D. Long\thanks{ORCID \href{https://orcid.org/0009-0002-7614-381X}{0009-0002-7614-381X}. Computational authorship and verification are described at the end of the paper.}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $q$ be a prime power and let $P$ be a real $q$-reciprocal polynomial of degree $2g$ whose inverse roots lie in $1<|\omega|<q$. For every $n\ge2$, the canonical cleared half of Weng's composition has exactly $\lfloor(n-1)/2\rfloor$ zeros in the open unit disk in the variable $z=q^{n/2}T$, and no zero on its boundary. Reflection then gives $2g$ simple zeros of the full numerator on $|T|=q^{-n/2}$. A negative sum of squares determines the side of the limiting central root in even rank. We prove the disk count by uniform contour estimates, a genus-one estimate for signed composition sums, and exact certificates for the remaining continuous parameter families. The theorem applies to formal inputs, iterates after normalization, and gives the higher-rank conclusion for curves using only the ordinary strict annulus. We also obtain an asymptotic for the central root for fixed positive-mass inputs of genus at least two.
+\end{abstract}
+
+\section{Statement and setting}
+The composition formula for higher-rank zeta functions of curves expresses a rank-$n$ numerator in terms of the ordinary zeta function and its special values. We study that formula on real reciprocal polynomials, allowing inverse roots off the ordinary Weil circle. The choice of which half of the composition to retain matters. We use the terms preceding the middle, and half of the middle term when present. The theorem counts the zeros of that specific polynomial.
+
+Let $P(T)=\prod_{i=1}^{2g}(1-\omega_iT)$ have real coefficients, $P(0)=1$, and
+$P(T)=q^gT^{2g}P(1/(qT))$. Write $h=g-1$, $m=n-1$, $Q=q^n$, $r=Q^{-1/2}$ and $T=rz$. Put
+\[
+ Z(T)=\frac{P(T)}{(1-T)(1-qT)},\qquad
+ v_1=\frac{P(1)}{q-1},\qquad v_j=q^{hj}Z(q^{-j})v_{j-1}\quad(j\ge2).
+\]
+For an ordered composition $K=(a_1,\ldots,a_s)$ of $j$ put $d(K)=a_s$ and
+\[
+ W(K)=\frac{\prod_i v_{a_i}}{\prod_{i<s}(1-q^{a_i+a_{i+1}})},\qquad
+ B_j(x)=\sum_{K\models j}\frac{W(K)}{1-q^{d(K)}x},
+ \qquad \sigma_j=\sum_{K\models j}W(K),\quad B_0=\sigma_0=1 .
+\]
+Our uncompleted composition is
+\[
+ S_k(T)=q^{-hk}B_k(q^{-k}/T)Z(q^kT)B_{m-k}(q^{k+1}T),\qquad
+ F_n(T)=(1-T)(1-QT)\sum_{k=0}^m S_k(T).
+\]
+Let $G^-$ be the sum for $2k<m$, with half the term for $2k=m$ if it exists. Set
+\[
+ \DD(T)=\prod_{a=0}^n(1-q^aT),\qquad
+ \Pi(z)=\prod_{a=1}^{n-1}(1-q^arz),\qquad U(z)=\DD(rz)G^-(rz).
+\]
+\begin{theorem}[Canonical half-sum and annulus theorem]\label{main}
+Suppose $q$ is a prime power, $g\ge0$, and $1<|\omega_i|<q$ for every inverse root.
+For every $n\ge2$,
+\begin{enumerate}
+\item $U$ has exactly $\lfloor(n-1)/2\rfloor$ zeros, counted with multiplicity, in $|z|<1$ and none on $|z|=1$;
+\item $F_n$ has degree $2g$ and $2g$ distinct zeros of modulus $q^{-n/2}$.
+\end{enumerate}
+\end{theorem}
+The annulus implies $P>0$ on $[0,1/q]$, and $P(1)=q^gP(1/q)$, so all the masses above are positive. Polynomiality follows from the composition identity itself. For a smooth projective geometrically connected curve $X/\mathbb F_q$, the usual geometric numerator is $q^{h n(n-1)/2}F_n$ in these conventions. This follows on removing the completion $T^{-h}$ in the formula of Weng and Zagier \cite[Thms.~1--2, eqs.~(2),(4),(5)]{WZ}, using Mozgovoy and Reineke \cite[Thm.~7.2]{MR}. The group-zeta interpretation here concerns $\mathrm{SL}_n$ and the maximal parabolic of block type $(n-1,1)$.
+
+Yoshida proved the rank-two curve result \cite[appendix, Thm.~3]{yos}, Weng treated rank three \cite{rank3}, and Weng and Zagier established the result for elliptic curves \cite{ell}. For genus two see Shi's large-rank result \cite{Shi} and Graham's all-rank preprint \cite{Graham}. The geometric preprint \cite{geom} treats genus at least three. Theorem~\ref{main} permits arbitrary real annular inputs, including nonreal off-circle quartets. For ordinary curve inputs the strict annulus suffices; the elementary argument establishing that annulus is given in Section~\ref{curves}. Normalizing the new numerator to constant one gives an input for the next base $Q$, since $\sqrt Q\in(1,Q)$. This proves the corresponding iteration statement for any sequence of ranks at least two. Rank-one identity stages can be omitted; see Weng's construction of derived zetas \cite{Derived}.
+
+The proof proceeds from the half-sum to the full numerator. In genus at least two the generic estimate counts the disk zeros directly. In the exceptional families we use the full polynomial only as a polynomial: reflection restricts where a half-sum zero can occur, and an endpoint sign test and a Bézout matrix exclude those locations. In genus one an explicit quadratic recurrence supplies the possible locations independently. After the disk count, one winding argument proves the simple-zero assertion.
+
+\section{Reflection, residues, and the disk count}\label{alg}
+The algebraic identities below require only reciprocity and the stated mass recursion. Put $D=2g+n-1$. In a term with last parts $a,b$, its possible pole indices are $k-a,k,k+1,k+1+b$, with the corresponding index omitted for an empty side. They are distinct. Rewriting the left denominator gives a factor proportional to $T$ for a nonempty left side. Consequently $U$ is a polynomial of degree less than $D$, with constant coefficient $\sigma_m$. Reciprocity gives $S_{m-k}(T)=Q^h T^{2h}S_k(1/(QT))$ and hence
+\begin{equation}\label{reflection}
+ F_n(rz)\Pi(z)=U(z)+(-1)^{n+1}z^D U(1/z).
+\end{equation}
+The following cancellation proves that division by $\Pi$ is exact.
+
+
+For $1\le j<n$ let $R_{j,n}$ denote the value at $T=q^{-j}$ of
+$(1-q^jT)\sum_{k<j} S_k(T)$. Directly from the last part of a composition,
+\[
+ R_{j,n}=q^{-hj}\!
+ \sum_{\substack{K\models j\\L\models n-j}}
+ \frac{W(K)W(L)}{1-q^{d(K)+d(L)-1}}. \tag{R}\label{residue}
+\]
+Indeed, for $k<j-1$ the right factor must end in $a=j-k-1$ and its remaining composition has size $n-j$. Removing this last part contributes $v_a B_{n-j}(q^a)$.
+The adjacent factor satisfies $Z(q^{-(j-k)})v_a=q^{-h(j-k)}v_{j-k}$. For $k=j-1$ the pole comes from $Z$, with coefficient $P(1/q)/(1-q^{-1})=q^{-h}v_1$, yielding the same expression. Thus the $k$-summand is $q^{-hj}v_{j-k}B_k(q^{j-k})B_{n-j}(q^{j-k-1})$.
+The factor $v_{j-k}B_k(q^{j-k})$ sums precisely the weights of compositions of $j$ ending in $j-k$, proving \eqref{residue}.
+The contribution from $k\ge j$ is $-Q^hq^{-2hj}R_{n-j,n}$ by reflection, and cancels \eqref{residue} by symmetry. Thus $\Pi$ divides the right side of \eqref{reflection}. The quotient $F_n$ has degree at most $2g$, satisfies $F_n(T)=Q^gT^{2g}F_n(1/(QT))$, and has constant term $\sigma_m$.
+
+For $n=2j$, the half-sum consists exactly of $k<j$. Put $a_d=\sum_{K\models j,\,d(K)=d} W(K)$. Expanding \eqref{residue} gives
+\[
+ R_{j,2j}=-q^{-hj}\sum_{\ell\ge1}q^\ell
+              \left(\sum_{d=1}^{j}a_d q^{-\ell d}\right)^2<0. \tag{S}\label{squares}
+\]
+The series is absolutely convergent. The polynomial $\sum_d a_d x^d$ is nonzero since $a_j=v_j>0$, so it cannot vanish at every $q^{-\ell}$. In particular $U(1)=R_{j,2j}\prod_{a\ne j,\,0\le a\le 2j}(1-q^{a-j})$ has sign $(-1)^{j+1}$. This excludes an exact central half-sum zero at \emph{every} even rank. The cleared product $F_n(rz)\Pi(z)$ has the forced zero at $1$.
+
+\begin{lemma}[Winding]\label{winding}
+For $g\ge1$ at a fixed input, the disk count in Theorem~\ref{main}(1) implies Theorem~\ref{main}(2).
+\end{lemma}
+\begin{proof}
+Write $b=\lfloor(n-1)/2\rfloor$. Along the unit circle the continuous phase $D\theta-2\arg U(e^{i\theta})$ advances by $2\pi(D-2b)$, by the argument principle. The signed reflection sum vanishes whenever this phase has the prescribed parity modulo $2\pi$. At least $D-2b$ distinct circle points attain it, by continuity on a half-open period. The sum cannot vanish identically, since then the continuous phase would be constant modulo $2\pi$. Here $D-2b\ge2g>0$. The other $2b$ distinct roots of the product come from the off-circle factors of $\Pi$. These $D$ roots exhaust the degree bound. Division by $\Pi$ removes all those factors, and also the simple central factor at $1$ for even $n$. Exactly $2g$ distinct circle zeros remain.
+\end{proof}
+
+\paragraph{Reduction to boundary exclusion.}
+
+In rank two, direct cancellation gives $U(z)=v_1P(z/q)$, which is zero-free on the closed disk. Now fix $g\ge1$ and $n\ge3$. Suppose boundary zeros have been excluded for every annular input at fixed $(q,g,n)$. To recover the count, write $P=\prod(1-aT+qT^2)$ using the polynomial in $T^{-1}+qT$. The admissible traces fill the open ellipse with semiaxes $q+1,q-1$: if $\omega=s e^{i\theta}$ then $a=(s+q/s)\cos\theta+i(s-q/s)\sin\theta$. Traces on the ellipse boundary correspond to $s=1$ or $q$, and its center has both inverse roots in the annulus. Deform each trace by $a\mapsto(1-u)a+u(q+1)$, $0\le u<1$. Convexity and conjugation preserve admissibility. The limiting polynomial is $P_*=(1-T)^g(1-qT)^g$.
+
+At this endpoint $v_1\to0$ while every $v_j/v_1$ has a finite positive limit. A term with at least two composition parts has weight $O(v_1^2)$. Therefore $U/v_m$ converges coefficientwise to
+\[
+ \Pi(z)\,P_*(rz)/(1-qrz).
+\]
+Only the singleton of $S_0$ survives. Its second factor is positive near the positive unit radius and has no zeros on or inside a slightly larger disk, since $qr<1$. For odd rank the limiting polynomial has exactly the required count and no boundary zero. For even rank it also has a single simple root at $1$. Choose radii just below and just above one isolating this root. By Rouché the annulus still contains exactly one root near the endpoint of the deformation. At the outer positive radius the sign is $(-1)^j$, opposite to $U(1)$, so this root is real and strictly greater than one. The count is now fixed along the entire path by the argument principle.
+
+For $g=0$ the only input is that of the projective line, $P=1$. Polynomiality gives degree at most zero; the geometric constant coefficient is positive since the trivial bundle with a nonzero section contributes, and the conversion factor is positive \cite{WZ,MR}. In \eqref{reflection} the polynomial $\Pi F_n/2$ has the same signed reflection sum as $U$. Deform $U$ by linear interpolation to this polynomial. For interpolation parameter $u<1$, \eqref{reflection} excludes every circle zero except possibly the even center; at that center the value is $(1-u)U(1)\ne0$. The preceding two-radius argument applies to the limiting simple central root. This proves both claims in genus zero, including odd rank where the winding increment would be zero.
+
+\section{Uniform contour estimates for genus at least two}\label{contour}
+Write $H(T)=P(T)/(1-qT)$. For the rest of this section $n\ge3$.
+
+
+We compare $U$ with $v_m\Pi H$. This model is the contribution of the one-part composition to $S_0$. Write $\E=|U/(v_m\Pi H)-1|$. For odd $n$ we use $|z|=1$. For even $n$ we use two radii on either side of one and strictly between $q^{-1/2}$ and $q^{1/2}$. Throughout, $H(rz)$ is analytic and has no zeros on or inside the outer contour. If $\E<1$ on the chosen contours, Rouché gives the model counts. In even rank $n=2j$ exactly one zero is between the contours. It lies to the right of $1$ on the real axis: the sign of $U(1)$ is $(-1)^{j+1}$ by \eqref{squares}; at the outer positive radius the sign of $U$ agrees with that of $\Pi$, namely $(-1)^j$. This proves the requisite disk count.
+
+\paragraph{Bounds for the masses.}
+Put $H_i=\prod_{s=1}^i(1-q^{-s})$, $H_0=1$ and $D_i=H_iH_{i-1}$. Then $v_i=q^{hi(i+1)/2}\prod_{s=1}^iP(q^{-s})/D_i$. For $i\le j$ the mass ratio is bounded by
+\begin{equation}\label{mass}
+ R_{ij}=\frac{D_{i+j}}{D_i D_j}\,q^{-hij}
+ \prod_{s=1}^i\left(\frac{(1+q^{1-s})(1+q^{-s})}
+ {(1+q^{1-s-j})(1+q^{-s-j})}\right)^g .
+\end{equation}
+Indeed for $0<A\le B$, $ABt^2\le1$, the modulus ratio of $1-Bte^{i\theta}$ to $1-Ate^{i\theta}$ is at most $(1+Bt)/(1+At)$, by squaring. Pair the moduli $t,q/t$ supplied by reciprocity. Their upper bound is $(1+Bp+qB^2)/(1+Ap+qA^2)$ for $p=t+q/t$. It increases in $p$ if $qAB\le1$, hence is largest at $t=1,q$. These arguments apply also when a reciprocal pair has nonreal traces. They give \eqref{mass} at $B=q^{-s}, A=q^{-s-j}$. Extend $R$ by symmetry. Increasing $g$ by one reduces $R$ by a factor at most $(8/9)^{ij}$. Indeed each of the $j$ successive radial steps has single-factor quotient at most $(1+1)/(1+1/q)$ and $q^{-1}(2/(1+1/q))^2\le8/9$.
+
+Let $L_{j,j}=1$ and
+\[
+ L_{j,a}=R_{a,j-a}\sum_{b=1}^{j-a}\frac{L_{j-a,b}}{q^{a+b}-1}\quad(1\le a<j).
+\]
+Deleting the last part shows $L_{j,a}$ majorizes the sum of $|W|/v_j$ for compositions ending in $a$. Any upper bound for $R$ may be used.
+
+\subsection{Effective bounds in unbounded ranges}
+First suppose $n\ge80$. Uniformly in $g,q\ge2$, $R_{ij}\le Cq^{-ij}$ with $C=2^{16}$. Use genus two, discard the radial denominators and bound the remaining product by $\exp(4\sum_{s\ge1}2^{1-s})=e^8<4096$. The mass prefactor $D_{i+j}/(D_iD_j)\le1/D_i<16$, since $\prod_{s\ge1}(1-2^{-s})\ge(1/2)(3/4)(1-\sum_{s\ge3}2^{-s})>1/4$.
+
+Let $M_b$ sum $(4/3)^{s-1}\prod v_{a_i}/v_b$ over compositions of $b$ with $s$ parts. We have $M_b\le M=2048$ for all $b$. For $b<24$ the verifier bounds the splitting recurrence with the genus-two upper bound $q^{-ij}\prod_{s\le\min(i,j)}((1+2^{1-s})(1+2^{-s}))^2/D_{\min(i,j)}(2)$ evaluated at $q=2$. For $b\ge24$ the coefficient sum is at most $(4/3)C(b-1)2^{-(b-1)}<1/2$, giving induction. In a nonsingleton composition the sum of adjacent pair sizes is at least $b$. Thus the total nonsingleton absolute weight divided by $v_b$ is at most $q^{-b}(M_b-1)\le(4/3)CM b q^{-2b+1}$.
+
+Use $|z|=0.9,1.1$ (for odd rank one may use $1$). Every denominator of form $1-q^e z^{\pm1}$ occurring here, away from the central pole, has modulus at least $\max(1,|q^e z^{\pm1}|)/12$ on the two displaced circles, for $e\in\frac12\mathbb Z$. On the odd unit contour the relevant exponents are nonzero half-integers. The endpoint error is bounded by $36q^{n/2}(4/3)CMm q^{-2m+1}$. Write $l=m-k$ for $1\le k\le m/2$. The two $B$ factors have moduli at most $12 Mv_k q^{k-1}r|z|$ and $12 Mv_l$. The product $|(1-T)(1-qT)(1-QT)|$ is at most $8q^{n/2}$ and the two denominators of $Z(q^kT)$ cost at most $12^2$. As $q^{1+k/2}r|z|\le1$, the single-factor quotient for $P(q^kT)/P(T)$ is at most $q^{k/2}$, by the radial inequality above. The resulting interior error is at most
+\[
+ 300000\, M^2 C\sum_{1\le k\le m/2}q^{-k(l-2)}
+ \le 300000\,M^2 Cnq^{-(n-4)} .
+\]
+Here $k(l-2)-(m-3)=(k-1)(m-k-3)\ge0$. At $q=2,n=80$ the two error bounds sum to less than $1/4$ and decrease thereafter.
+
+\paragraph{Finite contour calculations and their uniformity.}
+For the finite bounds use $x=q^{1/4}$ and $|T|=x^t$, $t=d-2n$, where $d=0$ for odd $n$ and $d=\pm1$ for even $n$. Write $J(e)=|1-x^e|$. The nonsingleton endpoint error is at most
+\[
+ \sum_{a<m} L_{m,a}(1+x^{2n+d})/J(4(a+1)+t).
+\]
+For each $1\le k\le m/2$ put $l=m-k$, and define
+\[
+ L^-=\sum_{a=1}^k L_{k,a}/J(4(a-k)-t),\qquad
+ L^+=\sum_{b=1}^l L_{l,b}/J(4(b+1+k)+t).
+\]
+The interior error summand is at most
+\[
+ R_{kl} L^- L^+
+ \frac{(1+x^t)(1+x^{4+t})(1+x^{2n+d})\,q^{-hk}\,\B}
+ {J(t+4k)J(t+4k+4)},
+\quad
+ \B=\left(\frac{(1+x^{4k+4+t})(1+x^{4k+t})}{(1+x^{4+t})(1+x^t)}\right)^g,
+\]
+with weight $1/2$ at $k=l$. These follow directly by dividing by $v_m H$ and applying the paired radial bound to $P(q^kT)/P(T)$. Indeed $q^{1+k/2}|T|\le1$ for all contours above, so every individual factor costs at most $q^{k/2}$. In particular the paired bound per unit of genus is at most $q^k$. Thus the combined $q^{-hk}\B$ is nonincreasing with $g$, as are the mass and row bounds. We can first fix $g$ at its stated minimum.
+
+For a whole interval $q\ge q_0$ we then discard the radial denominators in \eqref{mass}, bound $D_{i+j}/(D_iD_j)$ by $1/D_{\min(i,j)}(q_0)$, and replace $\B$ by $(1+x^{4k+4+t})^{2g}$. This last replacement is performed \emph{after} the reduction to $g=2$. The coarse bounds at $x_0=q_0^{1/4}$ majorize the entire range. To verify this, put $X=x/x_0\ge1$. Each radial mass numerator decreases, leaving a factor at most $X^{-4ij}$. Each adjacency denominator contributes at most $X^{-4(a+b)}$ compared to its value at $x_0$. Hence every nonsingleton row of size $m$ decreases at least as $X^{-4(2m-1)}$, since the sum of the split products is $\sum_{i<j}a_i a_j\ge m-1$. For a contour factor $1+x^e$ the growth is at most $X^{\max(e,0)}$, and $1/J(e)$ costs at most $X^{-\max(e,0)}$. These inequalities settle the endpoint bound immediately. In an interior summand the net exponent is at most
+\[
+ 2d-4-4kl+4\max(4k+4-2n+d,0)\le0 .
+\]
+Indeed the left denominator contributes at most $X^{-4+4k-2n+d}$ and $4k+4-2n+d\le2$ for odd rank and $\le1$ for even rank. This proves the uniform reduction.
+
+The certified sum is strictly less than one in each range below. Each genus entry is a lower bound. The script \texttt{check\_contours.py} evaluates rational tail comparisons and uses outward-rounded real balls for fourth roots and finite contour sums.
+\[
+\begin{array}{c|c|l}
+q&g&n\\ \hline
+\ge2&2&11\text{--}79\\
+\ge8&2&3\text{--}10\\
+4,5,7&2&3\text{--}10\\
+3&2,\ 3,\ 4&5\text{--}10,\ 4,\ 3\ \text{respectively}\\
+2&2,\ 3,\ 4,\ 5&9\text{--}10,\ 7\text{--}8,\ 6,\ 5\ \text{respectively}
+\end{array}
+\]
+
+\paragraph{Two small ranks over $\mathbb F_2$.}
+In rank three set $\lambda=q^{-g-1}P(q^{-1})/P(q^{-2})$. The half-polynomial, up to a positive factor, is
+\[
+ P(T)[(1-\lambda)-q^2(1-q\lambda)T]
+   -(q^2-1)\lambda T P(qT)/(2q^{g-1}).
+\]
+At $q=2$, the paired radial estimates give $\lambda\le(4/5)^g/2$ and $|P(qT)/P(T)|\le(qC_3)^g$ on $|T|=r$, with $C_3=(1+\sqrt{2})/(2+1/\sqrt{2})<1$. For $g\ge5$,
+\[
+ (2\sqrt2-1)\lambda+\frac{3\lambda C_3^g}{2\sqrt2}<\sqrt2-1
+\]
+by checking the upper bounds at five. Hence the linear factor has one disk root and the second summand is smaller on the circle.
+
+In rank four write $a=v_1,b=v_2,c=v_3$, $u=a^2/b$, $y=ab/c$, $\lambda=u/(q^2-1)$, $\mu=y/(q^3-1)$, $K=(q^3-1)/(q^2-1)^2$, and $\eta=\mu(1-Ku)$. The corresponding half is
+\[
+ P(z/q^2)A(z)-yq^{-h-2}zP(z/q)B(z)
+\]
+where $A=(1-z)(1-qz)-\mu(1-z)(1-q^2z)-\eta(1-qz)(1-q^2z)$ and $B=(1-qz)-\lambda(1-q^2z)$. At $q=2$ the radial mass bounds give $\lambda\le (4/5)^g/2$ and $\mu\le(3/4)(8/15)^g$, by evaluating $P(1/q)/P(1/q^j)$ for $j=2,3$. For $g\ge4$ this gives $Ku\le(7/6)(4/5)^4<1/2$, $0<\eta<\mu$, and $\mu(q^2+1)<1/3$. We give the short boundary argument here. The leading coefficient of $A$ is $q-\mu q^2-\eta q^3>0$, while $A(1/q)=\mu(q-1)^2/q>0$ and $A(1)=-\eta(q-1)(q^2-1)<0$. Its two roots are therefore in $(1/q,1)$ and $(1,\infty)$. Put $J_i=(1-z)/(1-q^iz)$, $K_0=J_2-\mu J_1$. On the circle, $|J_1|\le(q+1)|J_2|$, $\Re J_1\ge0$, and $\Re J_2=(1+q^2)|J_2|^2/2$. As $\mu(q+1)\le1/5$ and $\eta(1+q^2)<1/3$,
+\[
+ |K_0-\eta|^2\ge\eta^2+
+  \big((1-\mu(q+1))^2-\eta(1+q^2)\big)|J_2|^2\ge\eta^2 .
+\]
+Here $A=(1-qz)(1-q^2z)(K_0-\eta)$. With $f=1/(1-q^2z)$, $v=1/(1-qz)$ one has $\Re(f/v)\ge1/(q+1)$ since the cleared difference is $q(q^2+1)(1-\cos\theta)$ after multiplication by $(q+1)|1-q^2z|^2$. Since $\lambda\le2/(q+1)$, $|f-\lambda v|\le |f|\le1/(q^2-1)$. This bounds $|B/A|$ by $1/(\eta(q^2-1))$. The radial estimate $|P(z/q)/P(z/q^2)|\le(q\cdot4/5)^g$ now bounds the ratio of the second term to the first by $(7/6)(4/5)^g/(1-Ku)<1$. Rouché gives the rank-four result.
+
+\section{The exceptional higher-genus parameters}\label{exceptional}
+The preceding estimates and rank two leave precisely the following $15$ triples. In each we need to exclude boundary zeros for every annular input in a continuous family.
+
+
+\[
+\begin{array}{c|c|l}
+q&g&n\\ \hline
+2&2&3,4,5,6,7,8\\
+2&3&3,4,5,6\\
+2&4&3,5\\
+3&2&3,4\\
+3&3&3
+\end{array}
+\]
+
+Factor $P$ into quadratics $1-aT+qT^2$ by expressing $T^{-g}P(T)$ as a monic polynomial in $T^{-1}+qT$. A real trace $a$ is in $[-(q+1),q+1]$. A nonreal trace occurs with its conjugate and lies in the ellipse with semiaxes $q+1,q-1$: if $\omega=s e^{i\theta}$ then $a=(s+q/s)\cos\theta+i(s-q/s)\sin\theta$. Thus unit cubes cover all possible inputs. A real block has $a=(q+1)(2u-1)$; a conjugate pair has $\Re a=(q+1)c$, $(\Im a)^2=(q-1)^2v(1-c^2)$ with $c=2u-1$. Use all numbers of quartets from zero to $\lfloor g/2\rfloor$, and $u,v\in[0,1]$. Including the boundary simplifies coverage.
+
+Put $Y=T^{-1}+QT$ and $L=\lfloor D/2\rfloor$. In the quadratic algebra $QT^2-YT+1=0$, form the two polynomials
+\[
+ f(Y)=T^{-g}F_n(T),\qquad T^{-L}\DD(T)G^-(T)=A(Y)+T b(Y).
+\]
+Divide both by $q^{2g}P(q^{-1})$ and allow fixed positive rational scale factors. Every term of the composition contains at least one such special-value factor. Indeed $v_i$ is a positive rational constant times $\prod_{s=1}^i p_s$, with $p_s=q^{2gs}P(q^{-s})$. Removing one $p_1$ before evaluation gives a polynomial, also at boundary inputs where $p_1=0$. At a nonreal circle zero of $U$, $Y$ is real, $f(Y)=0$ by reflection, and $b(Y)=0$ by taking imaginary parts. We certify the absence of this common real zero.
+
+Here $\deg f\le g$, $\deg b\le L-1$. Use $f_g=[Y^g]f$ throughout pseudo-division, including at specializations where this coefficient might vanish. For an explicit computation the coefficient of $T$ in $T^e$ is given by $b_0=0,b_1=1$, $b_e=(Yb_{e-1}-b_{e-2})/Q$ for $e\ge2$, $b_{-e}=-Q^e b_e$. To obtain $p$ of degree at most $g$, repeatedly cancel the top coefficient of $b$ by replacing $b$ by $f_g b-[Y^s]b\,Y^{s-g}f$. Here $s$ runs from $L-1$ down to $g+1$, including any step with zero specialized top coefficient. A common zero persists through these operations. Construct the symmetric matrix $M$ of coefficients of $x^iy^j$, $0\le i,j<g$, in
+\[
+ \frac{f(x)p(y)-f(y)p(x)}{x-y}.
+\]
+At a common real zero $s$ the quadratic form on $(1,s,\ldots,s^{g-1})$ vanishes, by taking the limit on the diagonal. Definiteness of $M$ excludes such a zero.
+
+After the common factor is removed, each term has $n-1$ factors linear in the input coefficients (including the distinguished polynomial). Each entry of $M$ has degree at most
+\[
+ d=(n-1)\big(2+\max(0,L-1-g)\big)
+\]
+in each real trace parameter, and at most $(2d,d)$ in the two parameters of a quartet. Exact tensor interpolation therefore gives its Bernstein coefficient matrices. On a parameter cube $M$ is a convex combination of those matrices. After a common sign choice, the program verifies positive definiteness by fraction-free symmetric elimination. If necessary it subdivides at a dyadic midpoint and certifies both children. Across the 32 parameterizations all checks succeed on 77 terminal boxes, with maximum depth five. The program also checks $b(Y)$ at each block type by evaluating the original rational half at $T$ and $1/(QT)$ and taking the divided difference of $T^{-L}\DD G^-$.
+For the real boundary points we use the endpoint values of the full trace polynomial directly. Recover $f(Y)$ from the coefficients $c_j=[T^j]F_n$ by the expansion $c_g+\sum_{k=1}^g c_{g-k}D_k^*(Y)$, where $D_0^*=2,D_1^*=Y,D_k^*=YD_{k-1}^*-QD_{k-2}^*$. These Taylor coefficients are obtained by expanding the rational composition at zero, with the common $p_1$ removed as above. For a Bernstein control polynomial with coefficients $c_i'$ in $Y$, put $d_0=4Q$,
+\[
+ E=\sum_i c_{2i}'d_0^i,\qquad O=\sum_i c_{2i+1}'d_0^i .
+\]
+The endpoint values are $E\pm O\sqrt{d_0}$. For even $g$ the verifier establishes $E>0$ and $E^2>d_0O^2$; for odd $g$ it establishes $O>0$ and $d_0O^2>E^2$. This gives $f(2\sqrt Q)>0$ and $(-1)^g f(-2\sqrt Q)>0$. The trace computation uses degrees $n$ per real parameter and $(2n,n)$ per quartet, a conservative bound from the same factor count. All 32 original parameter cubes pass without endpoint subdivision. Reflection now excludes a real boundary zero except at the even center, where \eqref{squares} applies. The deformation of Section~\ref{alg} proves the disk count for these families.
+
+For clarity about the certificates, tensor interpolation uses the exact evaluation matrix of $\binom di u^i(1-u)^{d-i}$ on $u=0,\ldots,d$ for each coordinate of degree bound $d$. Positive common denominators are cleared. Exact de Casteljau midpoint subdivision preserves the represented polynomial up to a common positive scalar on each child. Fraction-free integer comparisons implement the endpoint and matrix tests. Independently of those tests, the direct trace certificate checks alternating signs at $g+1$ ordered rational points strictly between $-2\sqrt Q$ and $2\sqrt Q$ on each of 1,864 terminal cubes (maximum depth 15). Its derivative-root calculation selects witnesses; integer sign checks certify them. The latter calculation supplies an additional direct proof of the circle conclusion in these cases and is not used to infer the half-sum count.
+
+
+\section{The elliptic trace and signed composition sums}\label{elliptic}
+For genus one put $P=1-aT+qT^2$, $N=q+1-a$, and $t=q^{-1}$. The annulus implies $0<N<2(q+1)$. First determine the two candidate locations for a boundary zero by a quadratic recurrence.
+
+Let $\beta_0=1$, $\beta_1=N/(q-1)$ and
+\[
+ (q^n-1)\beta_n=(q^n+q^{n-1}-a)\beta_{n-1}-(q^{n-1}-q)\beta_{n-2}.
+\]
+In the formal composition $F_n(0)=\beta_{n-1}$ and the coefficient of $T$ in $F_n$ is $(Q-1)\beta_n-(Q+1)\beta_{n-1}$. For actual elliptic curves these are the identities of Weng and Zagier \cite[eqs.~(39),(54)]{ell}, together with \cite{WZ}. To transfer them to formal $(q,a)$, clear denominators. The curve $y^2+xy=x^3+1$ over $\mathbb F_2$ has four points including infinity; its inverse roots $\alpha,\gamma$ are the roots of $X^2+X+2$. Their quotient is not a root of unity because $\alpha/\gamma+\gamma/\alpha=-3/2$ is not an algebraic integer. Hence $\alpha^u\gamma^v=1$ forces $u+v=0$ by absolute values, and then $u=v=0$. Different monomials take different values at $(\alpha,\gamma)$, so Vandermonde shows that $(\alpha^s,\gamma^s)$ for $s\ge1$ are Zariski dense. The images under the dominant map $(x,y)\mapsto(xy,x+y)$ arise from base extensions of this curve. This proves the rational identities, without a rank-one zero-location assumption on the formal input.
+
+Define
+\begin{equation}\label{delta}
+ \delta_2=N,\qquad \delta_n=N+
+ \frac{(q^{n-1}-q)\delta_{n-1}}{q^{n-1}-1+\delta_{n-1}}\qquad(n\ge3).
+\end{equation}
+Substitution in the mass recurrence gives $\beta_n/\beta_{n-1}=1+\delta_n/(Q-1)$ for $n\ge2$. For $n=2$ this follows directly, and the identity then follows by induction since $\delta_n>0$ and $\beta_1>0$. The normalized full numerator is $1-(2-\delta_n)T+QT^2$. Its roots are two nonreal conjugates on the circle. Indeed, $\delta_2<2(1+q)$. If $s=q^{(n-1)/2}$ and $\delta_{n-1}<2(1+s)$, monotonicity gives
+\[
+ \delta_n<2(q+1)+\frac{2(s^2-q)}{s+1}
+      =2\left(1+\frac{s(q+s)}{s+1}\right)<2(1+s\sqrt q)
+\]
+because $s>\sqrt q$ for $n\ge3$. Thus $-2\sqrt Q<2-\delta_n<2$. This locates the possible nonreal boundary zeros solely by the quadratic identity. It also rules out real boundary zeros through \eqref{reflection} and \eqref{squares}. To test the two candidates at all ranks we need a bound for the signed, rather than absolute, composition sums.
+
+
+We have $Z(y)=1+Ny/((1-y)(1-qy))$, and $v_j$ increases with $j$. We shall use
+\[
+ v_j\le V=\frac{2(q+1)}{q-1}
+ \exp\!\left(\frac{2(q+1)}{(q-1)^2(1-q^{-2})}\right).
+\]
+This follows by bounding $\log Z(q^{-s})\le 2(q+1)q^{-s}/((1-q^{-2})(1-q^{-1}))$ for $s\ge2$ and summing.
+
+\begin{lemma}\label{signed}
+For $l,d\ge1$ one has $|B_l(q^d)|\le C q^{-l-d}$, where one may take
+\begin{equation}\label{Cb}
+ C=16\exp\!\left(\frac1{q-1}+\frac1{(q-1)^2}
+      +\frac{\sqrt q}{q-1}+\frac{(1+\sqrt q)q}{(q-1)^2}\right).
+\end{equation}
+If $c=V/(1-q^{-2})<q-1$, one may also take $C=c/(1-c/(q-1))$.
+\end{lemma}
+\begin{proof}
+The second bound follows by absolute summation. For a composition $(a_1,\ldots,a_s)$ of $l$, the adjacency denominators and the final denominator at $q^d$ give total exponent $l+d+\sum_{i=2}^s a_i$. Each denominator loses at most $(1-q^{-2})^{-1}$ relative to its leading power. Summing freely over the suffix parts gives $q^{-l-d}\sum_{s\ge1} c^s/(q-1)^{s-1}$.
+
+For the first bound choose an inverse root $\beta$ with $1\le|\beta|\le\sqrt q$ and $a=\beta+q/\beta$. Write $(b;t)_j=\prod_{i=0}^{j-1}(1-bt^i)$; subscript $\infty$ denotes the infinite product. For $H_d(x)=1+\sum_{l\ge1}B_l(q^d)x^l$ we first establish
+\begin{equation}\label{hyp}
+ H_d(x)=\frac{(\beta t x;t)_\infty}{(tx;t)_\infty}
+ \sum_{j\ge0}
+ \frac{(1/\beta;t)_j(t^d/\beta;t)_j}
+ {(t;t)_j(t^{d+1};t)_j}(\beta t x)^j .
+\end{equation}
+In the notation of Weng and Zagier \cite[eqs.~(40)--(48), Prop.~14]{ell}, the generating function for weights ending in $d$ is $v_d x^d H_d(x)$, by deleting that last part. Specialize to $\beta=t^k$ for integers $k\ge d$ and divide their polynomial numerator by its constant term. At this specialization $v_d\ne0$. Their formula gives the denominator $\prod_{i=1}^k(1-t^i x)$, and the numerator coefficient of $x^j$ is
+\[
+ e_j(q,\ldots,q^k)\,
+ \frac{e_{k-d-j}(q,\ldots,q^k)}{e_{k-d}(q,\ldots,q^k)}
+ =\frac{(1/\beta;t)_j(t^d/\beta;t)_j(\beta t)^j}
+ {(t;t)_j(t^{d+1};t)_j}.
+\]
+Here $e_s$ is the elementary symmetric function, zero outside $0\le s\le k$; the equality follows by expanding $\prod_{i=1}^k(1+q^iX)$ or using the finite $q$-binomial formula. The reciprocal denominator is $(\beta tx;t)_\infty/(tx;t)_\infty$. At fixed power of $x$ both sides of \eqref{hyp} are Laurent polynomials in $\beta$ (the composition masses are polynomials in $a$). Infinitely many distinct specializations prove the identity.
+
+Put $A=1/\beta$, $B=t^d/\beta$, $K=t^{d+1}$ and $z=\beta tx$ temporarily. Expanding $(Kt^j;t)_\infty/(Bt^j;t)_\infty$ in $(B;t)_j/(K;t)_j$ and summing first in $j$ gives Heine's transformation in the form
+\begin{equation}\label{heine}
+ H_d(x)=\frac{(B;t)_\infty}{(K;t)_\infty}
+ \sum_{i\ge0}\frac{(\beta t;t)_i}{(t;t)_i}B^i
+           \frac{(\beta tx;t)_i}{(tx;t)_i}.
+\end{equation}
+In detail, both summations use
+$\sum_{j\ge0}(a';t)_j u^j/(t;t)_j=(a'u;t)_\infty/(u;t)_\infty$, obtained by comparing coefficients in the first-order product equation. The interchange converges absolutely for $x$ small since $|B|<1$. In the second sum $Az=tx$ and $K/B=\beta t$, giving exactly \eqref{heine}.
+
+For $i\ge1$ the coefficient of $x^l$ in the last quotient of \eqref{heine} is bounded by
+\[
+ t^l(1+|\beta|)\exp\!\left((1+\sqrt q)\frac{q}{(q-1)^2}\right).
+\]
+Indeed set $u=tx$, multiply the quotient by $1-u$ and bound the sum of absolute coefficients at $|u|=1$. The resulting product starts with $1-\beta u$; each remaining factor has coefficient sum at most $1+|1-\beta|t^s/(1-t^s)$ for $s\ge1$. Division by $1-u$ bounds each coefficient by that same sum. The initial infinite-product ratio in \eqref{heine} is bounded by $\exp(1/(q-1)+1/(q-1)^2)$. Also $|(\beta t;t)_i|/(t;t)_i\le4\exp(\sqrt q/(q-1))$, since $\prod_{s\ge1}(1-2^{-s})\ge(1/2)(3/4)(1-\sum_{s\ge3}2^{-s})>1/4$. For $l\ge1$ the term $i=0$ drops out, and $(1+|\beta|)\sum_{i\ge1}|B|^i\le4t^d$. These bounds give \eqref{Cb}.
+\end{proof}
+
+\subsection{Exclusion at the two candidate points}
+
+Recurrence \eqref{delta} also gives $0\le\delta_n\le(n-1)N$, and it increases with $N$. At the upper full root write $z=e^{i\theta}$; then $\cos\theta=(2-\delta_n)r/2$. The lower root is its conjugate. For $n\ge3$ we have $|\cos\theta|\le(n-1)(q+1)r$. Only these two points can be nonreal boundary zeros of $U$.
+
+Use $H=P(T)/(1-qT)$ and $\A=(1-T)(1-QT)G^-/v_m$. At the upper root suppose $|\cos\theta|\le1/2$ and $qr\le1/2$. Then for $y\ge0$, $|1-yz^{\pm1}|\ge(1+y)/2$. Each numerator $P(yz)$ is at most $(1+y)(1+qy)$ in modulus, by $|a|\le q+1$, so $|Z(q^kT)|\le4$. Also $|1/H|\le h_0=(1+qr)/(1-qr)^2$, by the input root bound. The endpoint singleton contributes $H$ to $\A$. For a nonsingleton of size $s$ ending in $b$, the \emph{sum} of weights with that ending is $v_b B_{s-b}(q^b)$. Its modulus divided by $v_s$ is at most $Cq^{-s}$ by Lemma~\ref{signed} and $v_b\le v_s$.
+
+In $\A/H$ the endpoint error is bounded by either of
+\[
+ E_0=2(1+r^{-1})C(n-2)q^{-m},\qquad
+ E'_0=2C(1+r)/(q-1).
+\]
+The second bound sums $1/(1+q^{a+1}r)\le q^{-a-1}/r$ over the last parts $a<m$. For $1\le k\le m/2$, $l=m-k$, the left and right $B$ factors divided by $v_k,v_l$ are both at most $2r(1+C/(q-1))$. The left singleton has denominator $1-1/T$; the others contribute at most $2C q^{-k} r\sum_{a<k}q^{k-a}$. The right singleton has denominator $1-QT$; the others contribute at most $2Cq^{-l}\sum_{b<l}q^{-k-b-1}/r\le2Cr/(q-1)$. Since $v_kv_l/v_m\le V$, the interior error is at most
+\[
+ E_1=\lfloor n/2\rfloor\,16(1+r)^2 h_0\,V(1+C/(q-1))^2r .
+\]
+Thus $\min(E_0,E'_0)+E_1<1$ excludes a boundary zero.
+
+For $q\ge64$, $n\ge3$, we have $V<3$ and may take $C=4$ by the absolute-composition bound. Here $qr\le1/8$, $(n-1)(q+1)r<1/2$, $h_0<2$ and $(1+r)^2<2$. Since $\lfloor n/2\rfloor r\le(3/2)64^{-3/2}$, $E'_0+E_1<1$. For every $q\ge2$ and $n\ge160$ we may use $V<2^{15}$, $C=2^{19}$ by the decreasing bounds at $q=2$. The angular condition and $qr\le1/2$ hold, $h_0\le6$, and the combined error is bounded by
+\[
+ 4 C n\,2^{1-n/2}+16\cdot4\cdot6\cdot2^{15}(1+C)^2 n\,2^{-n/2}<1.
+\]
+It suffices to evaluate this decreasing expression at $n=160$.
+
+\paragraph{Certification on the remaining intervals.}
+For every prime power $q<64$ and $3\le n<160$, the elliptic verifier first tries $E_0+E_1<1$ with its angular hypotheses. Otherwise it covers $w=N/(2(q+1))\in[0,1]$ by dyadic intervals. It encloses $\cos\theta$ by evaluating \eqref{delta} at both endpoints, and forms $z=\cos\theta+i\sqrt{1-\cos^2\theta}$. It evaluates the singleton contribution and all remaining terms of $\A$ by outward-rounded real and complex balls. Acceptance requires a finite enclosure excluding zero. Indeterminate enclosures trigger subdivision for each unresolved rank.
+
+Here is how the calculation retains the cancellations in the signed composition weights. Write $\bar v_s=v_s/v_1=\prod_{j=2}^s(1+c_jw)$, where $c_j=2(q+1)q^{-j}/((1-q^{-j})(1-q^{1-j}))$. Let $u_{s,b}$ be the weight sum with last part $b$ divided by $v_s$. Its row recurrence is
+\[
+ u_{s,s}=1,\qquad
+ u_{s,b}=\frac{v_b v_{s-b}}{v_s}
+             \sum_{a=1}^{s-b}\frac{u_{s-b,a}}{1-q^{a+b}}\quad(b<s).
+\]
+All ratios extend to $w=0$. The positive mass ratio may be enclosed as $v_1\bar v_i\prod_{j=l+1}^{i+l}(1+c_jw)^{-1}$ with $i=\min(b,s-b)$, $l=\max(b,s-b)$. We intersect each nonsingleton interval row bound with a second enclosure computed independently in polynomial arithmetic.
+
+Specifically, homogenize in $w,1-w$ to degree $s-1$. The denominator $\bar v_s$ has strictly positive coefficients. The numerator $u_{s,b}\bar v_s$ is obtained by the same last-part recursion after division of each weight by $v_1$. Its singleton is $\bar v_s$, and each nonsingleton step multiplies the preceding row by $v_1\bar v_b$ and its adjacency factor. A ratio of these homogeneous polynomials lies between the minimum and maximum of the corresponding coefficient ratios, by positivity of the denominator. This enclosure is valid on the entire interval, including the limiting endpoint. The calculations use Arb at 400-bit precision. The largest interval-tested rank is 111, at $q=2$, where 69 dyadic intervals were visited and the maximum depth was six. All finite tests pass. Thus neither candidate is a half-sum zero. The deformation in Section~\ref{alg} completes Theorem~\ref{main}(1) in genus one. Lemma~\ref{winding} gives Theorem~\ref{main}(2) for every positive genus, completing the proof.
+
+\section{An asymptotic beyond the annular class}\label{asym}
+The residue formula also determines how a half-sum root approaches the even center. In this section $q>1$ may be real, $g\ge2$, $P$ is fixed, real and reciprocal with $P(0)=1$, and we assume only that the masses $v_j$ are positive. Write $U_n=U$ and $\Pi_n=\Pi$ to display the rank.
+
+
+\begin{theorem}
+Under these fixed-input assumptions, for every sufficiently large $n$, $U_n$ has exactly $\lfloor(n-1)/2\rfloor$ roots, counted with multiplicity, in $|z|<1$ and none on $|z|=1$. The $2g$ roots of $F_n(rz)$ are simple and lie on $|z|=1$. At even rank $2j$ there is exactly one half-sum root near $1$ and it satisfies
+\[
+ z_j-1\sim \Wt q^{-(j-1)(hj+1)},\qquad
+ \Wt=q^{-h}v_1\prod_{a\ge2} Z(q^{-a})>0. \tag{A}\label{asymptotic}
+\]
+\end{theorem}
+\begin{proof}
+Write $v_b=q^{hb(b+1)/2}w_b$. Then $w_b=q^{-h}v_1\prod_{a=2}^b Z(q^{-a})\to\Wt$, since $Z(t)=1+O(t)$ near zero. Hence $v_i v_l/v_{i+l}\le C q^{-hil}$ for a fixed constant $C$.
+
+Let $E_b$ be the sum of absolute weights of all nonsingleton compositions of $b$, divided by $v_b$. We record the bound
+\[
+ E_b=O\big(b q^{-h(b-1)-b}\big). \tag{B}\label{errorcomp}
+\]
+For any composition with $s\ge2$ parts, its adjacency denominators together contribute at most $q^{-b}c^{s-1}$ in absolute value, $c=(1-q^{-2})^{-1}$, since the sum of all adjacent pairs is at least $b$. To bound the leftover sum, let $M_b$ sum $c^{s-1}\prod_i v_{k_i}/v_b$ over all compositions of $b$. Splitting off the last part gives
+\[
+ M_b\le1+cC\sum_{i=1}^{b-1}q^{-hi(b-i)}M_{b-i}.
+\]
+The sum of coefficients of $M_{b-i}$ is at most $cCbq^{-h(b-1)}$, eventually below $1/2$. Induction bounds $\sup M_b$ by the larger of $2$ and a finite initial maximum. Substituting this bound back gives \eqref{errorcomp}. In particular $\sigma_m/v_m\to1$.
+
+Consider the rational function
+\[
+ A_n(z)=\frac{U_n(z)}{\sigma_m\Pi_n(z)}
+       =\frac{(1-T)(1-QT)}{\sigma_m}G^-(T).
+\]
+It tends uniformly to $1$ on every compact subset of $q^{-1/2}<|z|<q^{1/2}$ avoiding $z=1$. Indeed, on such a set $|1-q^e z^{\pm1}|\gg\max(1,q^e)$ for $e\in\frac12\mathbb Z$.
+In the endpoint term $k=0$, the singleton in $B_m(qT)$ cancels $1-QT$. The remaining compositions have total contribution $O(q^{n/2}E_m)$ after normalization. Thus this term equals $P(T)/(1-qT)+o(1)=1+o(1)$.
+
+For $1\le k\le m/2$, put $l=m-k$. The left $B_k$ factor is $O(v_kq^kr)$, since its denominator has radius $q^{a-k}/|T|$ for a last part $a\ge1$. The right $B_l$ factor is $O(v_l)$, and $Z(q^kT)=O(1)$ by the compact-set bound and $q^k r\le q^{-1/2}$. The remaining numerator is $O(r^{-1})$. Therefore each normalized interior term is
+$O(q^{(1-h)k}q^{-hkl})$, including the half-weighted middle term. Since $h\ge1$ and $kl\ge m-1$, their sum tends to zero.
+
+Choose radii $q^{-1/2}<R_-<1<R_+<q^{1/2}$. On both circles $|A_n-1|<1$ eventually. Rouch\'e's theorem gives the same disk counts for $U_n$ and $\Pi_n$ at each radius. For odd $n$ there are no model roots in that annulus, which gives the desired count. For even $n=2j$ there is exactly one. A small fixed circle about $1$ inside the annulus likewise contains exactly one root of $U_n$, which is real by conjugation. Arbitrarily small such circles show $z_j\to1$.
+
+To determine its side and distance, let $\eta_j=\lim_{z\to1}(1-z)A_{2j}(z)$. Then
+\[
+ \eta_j=\frac{(1-q^{-j})(1-q^j)}{\sigma_{2j-1}}R_{j,2j}.
+\]
+In \eqref{residue} the two singleton compositions contribute $-q^{-hj}v_j^2/(q^{2j-1}-1)$. Relative to this, terms with one nonsingleton contribute $O(q^j E_j)$ in absolute value and those with two contribute $O(q^{2j}E_j^2)$, since $d(K),d(L)\ge1$. By \eqref{errorcomp} both vanish. Using $w_j\to\Wt$ now yields
+$\eta_j\sim \Wt q^{-(j-1)(hj+1)}>0$. On a fixed small disk about $1$, the regular part $A_{2j}(z)-\eta_j/(1-z)$ is holomorphic and tends uniformly to $1$ by the boundary estimate and the maximum modulus principle. At $z_j$ this gives $z_j-1\sim\eta_j$. Thus the annular root lies outside the unit disk and \eqref{asymptotic} follows.
+
+Finally apply Lemma~\ref{winding}, whose proof uses polynomial reflection and the disk count alone.
+\end{proof}
+
+At fixed $q,g\ge2$ the location estimate is uniform on the annular class in the sense that $z_j-1=O_{q,g}(q^{-(j-1)(hj+1)})$. Indeed, for $a\ge2$ the value $P(q^{-a})$ lies between $(1-q^{1-a})^{2g}$ and $(1+q^{1-a})^{2g}$. Both products over $a$ converge to positive limits. Thus $w_a/v_1$ has upper and lower bounds depending only on $q,g$, and $v_1\le q^g2^{2g}/(q-1)$. The split mass bound, \eqref{errorcomp} and the regular-part estimate on the small disk hold with uniform constants. Substitution in the formula for $\eta_j$ gives the asserted bound.
+
+\section{Curves, iteration, and the geometric mass identity}\label{curves}
+Let $X/\mathbb F_q$ be smooth, projective and geometrically connected. Write $Z_X(T)=P_X(T)/((1-T)(1-qT))$. We recall why the hypotheses on $P_X$ needed in rank at least two follow from the elementary zeta identities \cite[Ch.~5]{Stichtenoth}. A finite morphism to the projective line gives $\#X(\mathbb F_{q^s})=O_X(q^s)$, hence absolute convergence and nonvanishing of the Euler product in $|T|<1/q$. Reciprocity gives the closed annulus for the inverse roots. If $k$ roots have modulus $q$, choose $s\to\infty$ along which all their phases raised to $s$ approach one simultaneously. The point-count identity then gives $\#X(\mathbb F_{q^s})/q^s\to1-k$, hence $k\le1$. A single such root must be real by conjugation. Whether it is $q$ or $-q$, it squares to $q^2$ on quadratic base extension. The new numerator would vanish at $1/q^2$ and hence at $1$, whereas its value at $1$ is the positive Jacobian order. This proves the open annulus. The argument uses ordinary rationality, functional equation and class number, and establishes the higher-rank conclusion independently of the ordinary Riemann hypothesis.
+
+Dividing the new numerator by its nonzero constant term preserves real reciprocity, with base $Q$. Its inverse roots have modulus $\sqrt Q$, strictly within the next input annulus. Repeated applications give the circle conclusion at each higher-rank stage. If a rank-one stage is interpreted as the identity, it does not improve a general formal input on its own.
+
+For a curve and $n\ge2$, the following coefficient identity isolates a geometric contribution. Write $\alpha_n(nk)$ for the mass of pairs $(E,s)$ with $E$ semistable of rank $n$ and degree $nk$ and $s$ a nonzero section. For $k\ge0$ let $A_k$ sum over all bundles admitting a specified nonzero section with saturation degree at most $k$, and let $\Delta_k$ denote the part of this mass with unstable $E$. Use zero values at negative indices. Semistability imposes the saturation cutoff, so $\alpha_n(nk)=A_k-\Delta_k$. Fixing an effective divisor of degree $d$ and a quotient $E'$ gives the groupoid extension mass
+\[
+ |\operatorname{Ext}^1(E',L)|/|\operatorname{Hom}(E',L)|
+   =q^{(n-1)(g-1)}Q^{k-d}
+\]
+by Riemann--Roch, where $L$ is the saturated line with its section. The total bundle mass $\beta_{n-1}^{\rm all}$ is independent of the quotient degree \cite[\S5, before Cor.~19]{ell}. As $\alpha_1(d)$ counts effective divisors, for $c=q^{(n-1)(g-1)}\beta_{n-1}^{\rm all}$ one gets $A_k=c\sum_{d=0}^k\alpha_1(d)Q^{k-d}$. Multiplication by $(1-T)(1-QT)$ gives for the unnormalized geometric numerator
+\[
+ [T^k]P_{X,n}^{\rm geom}(T)=c[T^k]\big((1-T)Z_X(T)\big)
+    -\big(\Delta_k-(Q+1)\Delta_{k-1}+Q\Delta_{k-2}\big).
+\]
+The second difference explains the estimate a geometric proof along these lines would require. A split extension at $d<k$ already has a destabilizing quotient summand when the quotient is semistable. For a two-step Harder--Narasimhan type of ranks $i,j$ and degrees $d_1,d_2$ in decreasing slope, the stratum has codimension $(g-1)ij+jd_1-id_2$. Indeed the normal deformation space is $\operatorname{Ext}^1(E_1,E_2)$ and $\operatorname{Hom}(E_1,E_2)=0$, so Riemann--Roch gives the formula. The zero-count proof above uses the composition formula.
+
+\paragraph{Verification and provenance.}
+The ancillary files include six Python programs and reproduction instructions. The higher-genus contour and elliptic calculations use outward-rounded Arb balls \cite{Arb}, the Bernstein and Bézout calculations use exact integer and rational arithmetic, and the independent interpolation and Schur check uses Python rational arithmetic. The latter evaluates the full and partial compositions in the original variable, checks every internal partial residue, and counts disk roots even when $q^{n/2}$ is irrational. It also checks the closed forms in ranks three and four. Its 64 examples cover $q=2,3$, genera zero through three, and ranks two through nine. A separate exact example check gives, for $q=4$ and $P=(1+9T^2)(1+16T^2/9)(1-3T)(1-4T/3)$, the brackets
+\[
+ 13\cdot10^{-28}<z_5-1<14\cdot10^{-28},\qquad
+ 31\cdot10^{-41}<z_6-1<32\cdot10^{-41}
+\]
+at ranks ten and twelve, respectively, with $z_j$ as in \eqref{asymptotic}. The finite-family certificates and analytic estimates establish the universal statements.
+The \href{https://github.com/long-mathematics/weng-higher-rank-zeta/tree/main/research/stability}{public research directory} contains the source and audit record. Claude proposed the annular-input conjecture and canonical half-sum criterion. Gemini suggested the saturation interpretation. OpenAI ChatGPT and Codex developed the proofs, manuscript and verifiers under the direction of Christopher D. Long. No part of this contribution has been independently checked and understood by a human. The manuscript is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{99}
+
+\bibitem{WZ} L.~Weng and D.~Zagier, Higher-rank zeta functions and $\mathrm{SL}_n$-zeta functions for curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 6398--6408. \href{https://doi.org/10.1073/pnas.1912501117}{doi:10.1073/pnas.1912501117}.
+\bibitem{ell} L.~Weng and D.~Zagier, Higher-rank zeta functions for elliptic curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 4546--4558. \href{https://doi.org/10.1073/pnas.1912023117}{doi:10.1073/pnas.1912023117}.
+\bibitem{yos} L.~Weng, with an appendix by H.~Yoshida, \emph{Special uniformity of zeta functions I. Geometric aspect}, 2012. \href{https://arxiv.org/abs/1203.2305}{arXiv:1203.2305}.
+\bibitem{rank3} L.~Weng, \emph{Riemann hypothesis for non-abelian zeta functions of curves over finite fields}, 2022. \href{https://arxiv.org/abs/2201.03703}{arXiv:2201.03703}.
+\bibitem{geom} C.~D.~Long, \emph{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, working preprint. \href{https://hexagonmath.org/abs/2612.00486v1}{Hexagon 2612.00486v1}.
+
+\bibitem{MR} S.~Mozgovoy and M.~Reineke, Moduli spaces of stable pairs and non-abelian zeta functions of curves via wall-crossing, \emph{J. Éc. polytech. Math.} 1 (2014), 117--146. \href{https://doi.org/10.5802/jep.6}{doi:10.5802/jep.6}.
+\bibitem{Derived} L.~Weng, \emph{Derived zeta functions for curves over finite fields}, 2022. \href{https://arxiv.org/abs/2203.11488}{arXiv:2203.11488}.
+\bibitem{Graham} P.~Graham, \emph{Riemann hypothesis for higher-rank zeta functions of curves of genus two}, preprint, 2026. \href{https://hexagonmath.org/abs/2612.00439v1}{Hexagon 2612.00439v1}.
+\bibitem{Shi} Z.~Shi, \emph{Riemann hypothesis for non-abelian zeta functions of genus 2 curves}, 2025. \href{https://arxiv.org/abs/2511.06729}{arXiv:2511.06729}.
+\bibitem{Stichtenoth} H.~Stichtenoth, \emph{Algebraic Function Fields and Codes}, second edition, Graduate Texts in Mathematics 254, Springer, 2009. \href{https://doi.org/10.1007/978-3-540-76878-4}{doi:10.1007/978-3-540-76878-4}.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\end{thebibliography}
+\end{document}
