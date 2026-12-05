@@ -36,4 +36,4 @@ OpenAI ChatGPT and Codex developed the proofs, text and software under Christoph
 
 [Extensions of Weng’s higher-rank Riemann hypothesis over finite fields](research/extensions/README.md) examines other maximal parabolics, spectral recovery, Brill–Noether masses, and derived positivity. The working note includes its own proofs and reproducible calculations.
 
-[Stability of Weng’s composition formula](research/stability/) studies annular inputs, the even-rank central residue, and the eventual disk count.
+[Stability of Weng’s composition formula](research/stability/) gives a computer-assisted all-rank proof for formal inputs with inverse roots in the open annulus, together with the earlier central-residue note and exact verifiers.
