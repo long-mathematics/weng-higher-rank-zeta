@@ -1,0 +1,49 @@
+$ python3 -B verification/verify.py
+q=2  prefix=(2,)  inputs=33  outputs=363
+q=2  prefix=(2, 2)  inputs=33  outputs=363
+q=2  prefix=(3,)  inputs=33  outputs=363
+q=2  prefix=(4,)  inputs=33  outputs=363
+q=2  prefix=(5,)  inputs=33  outputs=363
+q=3  prefix=(2,)  inputs=59  outputs=649
+q=3  prefix=(3,)  inputs=59  outputs=649
+q=4  prefix=(2,)  inputs=93  outputs=1023
+q=5  prefix=(2,)  inputs=125  outputs=1375
+q=7  prefix=(2,)  inputs=203  outputs=2233
+Ordinary inputs: 513
+Derived prefix inputs: 704
+Certified outgoing quartics: 7744
+Maximum normalized input trace: 9/10
+Minimum outgoing margins: 545/16, 3007/16, 95/2, 3025/4
+
+$ python3 -B verification/crosscheck.py
+q=2  prefix=(2,)  agreements=363
+q=2  prefix=(2, 2)  agreements=363
+q=2  prefix=(3,)  agreements=363
+q=2  prefix=(4,)  agreements=363
+q=2  prefix=(5,)  agreements=363
+q=3  prefix=(2,)  agreements=649
+q=3  prefix=(3,)  agreements=649
+q=4  prefix=(2,)  agreements=1023
+q=5  prefix=(2,)  agreements=1375
+q=7  prefix=(2,)  agreements=2233
+Total coefficient pairs in agreement: 7744
+
+$ gp -fq verification/audit.gp
+Uniform-bound endpoints and rational error budgets passed.
+Symbolic rank-three reflection passed.
+Base-field/prefix, effective field, candidate count:
+[2, [2]]  4  33
+[2, [3]]  8  33
+[2, [4]]  16  33
+[2, [5]]  32  33
+[2, [2, 2]]  16  33
+[3, [2]]  9  59
+[3, [3]]  27  59
+[4, [2]]  16  93
+[5, [2]]  25  125
+[7, [2]]  49  203
+Ordinary seeds by field: [2, 33; 3, 59; 4, 93; 5, 125; 7, 203]
+Base-field/prefix types: 10
+Indexed inputs: 704; outgoing quartics: 7744
+Maximum normalized trace: 9/10; minimum margins: [545/16, 3007/16, 95/2, 3025/4]
+Full polynomial cancellation, reciprocity, positivity and Sturm counts passed.
