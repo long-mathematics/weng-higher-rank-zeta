@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Boundary cancellation in the canonical half of Weng's composition formula},pdfauthor={Christopher D. Long (contributor)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Boundary cancellation in the canonical half\\of Weng's composition formula}
+\author{Contributed by Christopher D. Long}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Direct estimates prove the canonical half-sum count in ranks three and four in every genus, and in rank five for genus at least two. Rank three uses Schwarz--Pick interpolation for a finite Blaschke product. Ranks four and five retain the common angle in neighboring denominator factors. Together with signed composition estimates these arguments cover fourteen of the fifteen higher-genus families previously treated by B\'ezout matrices. In genus one, comparison of nested determinants settles every rank for $q\ge3$ and ranks $n\ge10$ for $q=2$. The unrestricted proof still uses certificates.
+\end{abstract}
+\section{Statement and normalization}
+Let $q\ge2$ be a prime power and let $P$ be a real polynomial of degree $2g$, with $P(0)=1$, $P(t)=q^gt^{2g}P(1/(qt))$, and inverse roots in $1<|\omega|<q$. Write $h=g-1$, $m=n-1$, $Q=q^n$, $r=Q^{-1/2}$, $T=rz$. In the composition formula \cite{WZ} use
+\[
+ Z(t)=\frac{P(t)}{(1-t)(1-qt)},\qquad v_1=\frac{P(1)}{q-1},\qquad v_j=q^{hj}Z(q^{-j})v_{j-1}\quad(j\ge2).
+\]
+Each mass is positive. For a composition $K=(a_1,\ldots,a_d)$ of $j$ put
+\[
+ B_j(y)=\sum_{K\models j}\frac{\prod_{i=1}^d v_{a_i}}
+ {(1-q^{a_d}y)\prod_{i<d}(1-q^{a_i+a_{i+1}})},\qquad B_0=1.
+\]
+Set $S_k=q^{-hk}B_k(q^{-k}/T)Z(q^kT)B_{m-k}(q^{k+1}T)$. The canonical half is the polynomial
+\[
+ U(z)=\prod_{i=0}^n(1-q^iT)\sum_{0\le k\le m/2}\omega_k S_k,\qquad
+ \omega_k=\begin{cases}1/2&2k=m,\\1&2k<m.\end{cases}
+\]
+\begin{theorem}\label{main}
+$U$ has exactly $\lfloor(n-1)/2\rfloor$ zeros in $|z|<1$, counted with multiplicity, and none on $|z|=1$, with a certificate-free proof in the following ranges.
+\begin{enumerate}
+\item $n=3,4$ for every $q,g$.
+\item $n=5$ for all $q$ when $g\ge2$.
+\item $q=2$ and $(g,n)=(3,6),(2,7),(2,8)$.
+\item $g=1$ for every $n\ge2$ when $q\ge3$. For $q=2$ this also holds for $n\le4$ and $n\ge10$.
+\end{enumerate}
+\end{theorem}
+We use the rank-two identity $U=v_1P(z/q)$, the genus-zero argument of \cite[\S2]{unified}, and the elliptic ranks three and four of \cite[\S6]{det}. These statements have direct proofs. Sections 2 and 3 use Rouch\'e's theorem or boundary exclusion followed by deformation. Section 4 works directly with the rank-five composition. Section 5 gives three further signed-row estimates. Section 6 uses the algebraic reflection, central residue and deformation of \cite[\S2]{unified}, independently of its global zero count.
+
+\section{Radial mass bounds and rank three}
+We recall the paired radial estimate. If $0<A<B$, $ABq^2\le1$, and $|u|=1$, then
+\begin{equation}\label{pair}
+ \left|\frac{P(Bu)}{P(Au)}\right|\le
+ \left(\frac{(1+B)(1+qB)}{(1+A)(1+qA)}\right)^g .
+\end{equation}
+Indeed for each inverse root of modulus $b$, squaring shows that the radial ratio is largest at negative real phase, since $ABb^2\le1$. Within a reciprocal pair of moduli $b,q/b$ the resulting quotient increases with $b+q/b\le q+1$, since $ABq\le1$. This proof includes nonreal reciprocal pairs.
+
+Write $s=q^{-1/2}$ temporarily and $a=q^{-g}P(q^{-1})/P(q^{-2})$. Then $0<a\le A_q^g$, with $A_q=2q/(q^2+1)$. In rank three direct expansion of $B_2$ and $B_1^2$ gives, after division by $v_2P(T)$ and multiplication by $s$,
+\[
+ s(1-as^2)-z\{1-a+d a f(z)\},\qquad
+ d=(1-s^4)/2,\qquad f(z)=q^{-g}P(qT)/P(T).
+\]
+The quotient is holomorphic on the closed disk. Formula \eqref{pair} yields $|f(z)|\le C^g$ on the circle, where $C=(1+\sqrt q)/(q+1/\sqrt q)$. Hence $z(1-a)$ dominates both remaining terms if
+\begin{equation}\label{three}
+ a(1-s^3+d C^g)<1-s .
+\end{equation}
+For $g\ge2$, $q=3$, use $a\le9/25$, $1-s^3<81/100$, $C<77/100$, $d=4/9$, and $1-s>42/100$. For $q\ge4$, $a\le(8/17)^2$, $C\le1$, and $1-s\ge1/2$. Both give \eqref{three}. Thus the half has one disk zero.
+
+\paragraph{The field of order two.}
+Let $s=1/\sqrt2$, $t=1/2$, $d=3/8$, and put
+\[
+ F(u)=2^{-g}P(u)/P(u/2),\qquad a=F(t),\qquad c=F(0)=2^{-g}.
+\]
+The denominator is zero-free on the closed unit disk. Reciprocity gives $|F(u)|=1$ on its boundary, so $F$ maps the disk into itself and is real on the real diameter. This uses the annulus hypothesis for the poles and allows off-circle inverse roots. Write $u=sz$ and $E=1-a$, $D=da$, $B=t(1-ta)$. A boundary zero would give
+\begin{equation}\label{schur}
+ H(u):=u\{E+D F(u)\}=B,\qquad |u|=s .
+\end{equation}
+We have $0<a\le(4/5)^g\le16/25$. For $a\le3/5$, Schwarz--Pick gives, throughout $|u|\le s$,
+\[
+ \Rea H'(u)\ge E+D\{\Rea F(u)-\sqrt2(1-|F(u)|^2)\}
+ \ge E-(9\sqrt2/8)D>0.
+\]
+The second inequality follows by completing the square in $\Rea F$. Integration on the vertical line from $\Rea u$ to $u$ shows that $\Im H(u)$ has the sign of $\Im u$ there.
+
+For $3/5\le a\le16/25$, equation \eqref{schur} implies $|B-Eu|\le D s$. This forces $\Rea u>3/5$, since
+\[
+ B^2+t(E^2-D^2)-\tfrac65BE
+ =\tfrac3{20}-\tfrac7{20}a+\tfrac{123}{640}a^2
+ \ge\tfrac{59}{12500}>0.
+\]
+The quadratic decreases on the stated interval. On the vertical segment from $\Rea u$ to $u$, every point $w$ satisfies
+\[
+ \left|\frac{w-t}{1-tw}\right|^2\le
+ \frac{3/4-3/5}{9/8-3/5}=2/7<a^2.
+\]
+Indeed the squared ratio increases with $|\Im w|$ at fixed real part, and on $|u|=s$ it decreases as $\Rea u$ increases. Schwarz--Pick at $t$ places $F(w)$ in the pseudohyperbolic disk of center $a$ and radius strictly less than $a$. This disk lies in $\Rea F(w)>0$ (for $\Rea v\le0$, $|v-a|\ge a|1-av|$). Consequently $\Rea H'(w)\ge E-\sqrt2D\ge(9-6\sqrt2)/25>0$. The same vertical integration excludes a nonreal solution of \eqref{schur}.
+
+As $E>D$, $H(-s)<0$. To prove $H(s)>B$ it suffices to show
+\begin{equation}\label{real3}
+ 1-a+(3a/8)F(s)>s(1-a/2).
+\end{equation}
+The pseudohyperbolic distance $\rho=(s-t)/(1-ts)$ is less than $1/3$. First take $a\le64/125$; this covers every $g\ge3$. Schwarz--Pick on the real diameter gives $F(s)\ge(a-1/3)/(1-a/3)$. The resulting lower bound for the left side of \eqref{real3} minus its right side decreases on $[0,64/125]$: the derivative of $a(a-1/3)/(1-a/3)$ is at most $2a/(1-a/3)^2<3/2$, and $s<17/24$. At $a=64/125$ replacing $s$ by $17/24$ still leaves a positive difference (the left side is $61/125+(24/125)(67/311)$, and the right side is at most $(17/24)(93/125)$).
+
+It remains to treat $g=2$, $1/2\le a\le16/25$. Here $c=1/4$. By Schwarz's lemma the function $G(u)=(F(u)-c)/(u(1-cF(u)))$, with its removable value at zero, is Schur. Its real value $b_0=G(t)$ satisfies $1\ge b_0\ge4/7$. Schwarz--Pick now gives $G(s)\ge(b_0-\rho)/(1-b_0\rho)\ge b_0-1/3>0$ (the constant extremal case obeys the same bound). In particular
+\[
+ tb_0-sG(s)\le s/3-(s-1/2)4/7<1/8 .
+\]
+The increasing function $x\mapsto(c+x)/(1+cx)$ is $1$-Lipschitz on $[0,1]$. Applied at $sG(s)$ and $tb_0$, it gives $F(s)\ge a-1/8$. The difference $1-a+(3a/8)(a-1/8)-s(1-a/2)$ decreases up to $16/25$ and remains positive there, even with $s$ replaced by $17/24$. This proves \eqref{real3}. We have excluded all circle zeros throughout the annular family, so the deformation of \cite[\S2]{unified} gives one disk zero.
+
+\section{Rank four}
+Assume $g\ge2$. Define
+\[
+ y=v_1v_2/v_3,\quad \lambda=\frac{v_1^2}{(q^2-1)v_2},\quad
+ \mu=\frac{y}{q^3-1},\quad b=\frac{q^3-1}{q^2-1},\quad \eta=\mu(1-b\lambda).
+\]
+The mass recursion and \eqref{pair} give
+\begin{align}
+ q\lambda&=q^{-g}P(q^{-1})/P(q^{-2})\le A_q^g,\nonumber\\
+ \mu&=\frac{q+1}{q^2}q^{-2g}\frac{P(q^{-1})}{P(q^{-3})}
+ \le\frac{q+1}{q^2}\left(\frac{2q^2}{(q^2-q+1)(q^2+1)}\right)^g,\label{mu}\\
+ \mu/\lambda&=\frac{q+1}{q}q^{-g}\frac{P(q^{-2})}{P(q^{-3})}
+ \le\frac{q+1}{q}\left(\frac{q(q+1)}{q^3+1}\right)^g .\nonumber
+\end{align}
+In particular $\eta>0$, by $b\lambda\le(1+1/(q(q+1)))A_q^g<1$ for $q\ge2$. As in \cite[\S3]{unified}, expansion of the two terms gives
+\begin{align*}
+ U/v_3&=P(T)A(z)-yq^{-h-2}z P(qT)B(z),\quad T=z/q^2,\\
+ A&=(1-z)(1-qz)-\mu(1-z)(1-q^2z)-\eta(1-qz)(1-q^2z),\\
+ B&=1-qz-\lambda(1-q^2z).
+\end{align*}
+The values $A(1/q)=\mu(q-1)^2/q>0$ and $A(1)=-\eta(q-1)(q^2-1)<0$, together with $1-q\mu-q^2\eta>0$ (verified below), place its two roots in $(1/q,1)$ and $(1,\infty)$.
+
+Put $J_i=(1-z)/(1-q^iz)$, $f=(1-q^2z)^{-1}$, $v=(1-qz)^{-1}$, and $D=(1-q^2z)/(1-qz)$. On $|z|=1$, the image of $D$ is the circle with real diameter endpoints $u=(1+q^2)/(1+q)$ and $v_0=q+1$. The two normalized polynomials are
+\[
+ \frac{A}{(1-qz)(1-q^2z)}=J_2-\mu J_1-\eta,\qquad
+ \frac{B}{(1-qz)(1-q^2z)}=f-\lambda v.
+\]
+Since $2\Rea J_i=(1+q^i)|J_i|^2$ and $J_1=DJ_2$, the inequality $|J_2-\mu J_1-\eta|\ge\eta$ follows if
+\begin{equation}\label{circle}
+ |1-\mu D|^2\ \ge\ \eta\{1+q^2-\mu(1+q)|D|^2\}.
+\end{equation}
+The difference is affine in $\Rea D$ on that circle, because $|D|^2=(u+v_0)\Rea D-uv_0$. It suffices to check the two real endpoints. With \eqref{circle} established, \eqref{pair} shows that the relative modulus of the perturbation of $P(T)A$ on $|z|=1$ is at most
+\begin{equation}\label{pert}
+ \frac{q^3-1}{q} A_q^g\left|\frac{f-\lambda v}{1-b\lambda}\right|.
+\end{equation}
+
+\paragraph{Field orders at least three.}
+Here $b\lambda\le(13/12)(3/5)^2=39/100$. From \eqref{mu}, using $2q^2/(q^2-q+1)\le18/7$, we get
+\[
+ \mu(q^2+1)\le\frac{q+1}{q^2(q^2+1)}(18/7)^2<3/10,
+ \qquad \mu(q+1)<3/25 .
+\]
+Thus $q\mu+q^2\eta<1$, since $(q+q^2)/(q^2+1)<2$. The left side of \eqref{circle} is at least $(1-3/25)^2$, and its right side at most $3/10$. Since $\lambda(q+1)<1$, the maximum of $|1-\lambda D|$ is $1-\lambda u\le1$. Therefore $|f-\lambda v|\le1/(q^2-1)$, and \eqref{pert} is at most $(39/100)/(61/100)<1$.
+
+\paragraph{The field of order two.}
+Now $0<\lambda\le8/25$, $b=7/3$, and the joint estimate in \eqref{mu} gives $\mu\le(2/3)\lambda\le16/75$. In particular
+\[
+ \eta\le\tfrac23\lambda(1-7\lambda/3)\le1/14,\qquad 2\mu+4\eta<1 .
+\]
+For $D=5/3$, the left side of \eqref{circle} is at least $(1-16/45)^2>5/14$. For $D=3$, the inequality is automatic when $5-27\mu<0$. Otherwise it follows from
+\[
+ 14(1-3\mu)^2-(5-27\mu)=9-57\mu+126\mu^2>0,
+\]
+whose discriminant is negative. It remains to bound \eqref{pert}. For each $z$ the quantity $(f-\lambda v)/(1-b\lambda)$ traces a straight segment: it equals $f+(bf-v)\lambda/(1-b\lambda)$. Convexity of the modulus reduces the upper bound to $\lambda=0,8/25$. With $A_2^g\le16/25$, the required inequality is
+\[
+ (56/25)|f-\lambda v|<1-7\lambda/3 .
+\]
+At $\lambda=0$ use $|f|\le1/3$. At $\lambda=8/25$ put $x=1-\cos\theta$, $z=e^{i\theta}$. Squaring and clearing $(9+8x)(1+4x)$ reduces the inequality to positivity of
+\[
+ (1-7\lambda/3)^2(9+8x)(1+4x)
+ -(56/25)^2\{(1-3\lambda)^2+4(1-\lambda)(1-2\lambda)x\}.
+\]
+Multiplication by $3515625$ gives $7220000x^2-7345588x+2002401$. Its discriminant is negative, since $7345588^2<7350000^2<4\cdot7220000\cdot2000000$. Thus \eqref{pert} is strictly less than one even at the extremal allowed mass ratio. Rouch\'e proves the rank-four claim.
+
+\section{Rank five in genus at least two}
+For every $g\ge2$ we can also prove the count in rank five over every finite field. We give the details, since using the same angle in two neighboring denominators changes the estimate materially at $q=2$.
+
+Set $Q=q^5$, $r=Q^{-1/2}$, $M=v_4 Z(T)/(1-QT)$, $X=v_1v_3/v_4$, $Y=v_2^2/v_4$ and $D_e=(1-QT)/(1-q^eT)$. Use $\lambda,\mu,\eta$ from rank four. For $|z|=1$ the real endpoints of the circle traced by $D_e$ are $d_{e,-}=(1+1/r)/(1+q^er)$ and $d_{e,+}=(1-1/r)/(1-q^er)$. For $e=3,4$ they are positive and in increasing order. Set
+\[
+ h_2=1-\lambda\frac{q^4-1}{q^3-1},\qquad
+ h_3=1-\mu\frac{q^4-1}{q^3-1}-\eta(q^2+1).
+\]
+Removing the final part of a composition gives $w_{j,a}=v_a B_{j-a}(q^a)$ for $a<j$, where $w_{j,a}$ is the weight before the factor $(1-q^ay)^{-1}$. Applying it in degrees two through four gives
+\begin{align}
+ S_0/M&=1-\frac{Xh_3 D_2+Yh_2D_3+XD_4}{q^4-1},\label{five0}\\
+ |S_1/M|&\le X\frac{qr}{1-q^2r} C_1^g |1-\mu D_4-\eta D_3|,\nonumber\\
+ |S_2/M|/2&\le \frac{Yq^2 C_2^g}{2}\left|\frac{(1-T)(1-qT)}{(1-q^2T)(1-q^3T)(1-QT)}\right| |1-\lambda D_4|^2,\label{five2}
+\end{align}
+where $C_i=(1+q^ir)(1+q^{i+1}r)/(q^i(1+r)(1+qr))$. Indeed the single left factor in $S_1$ is $-v_1T/(1-T)$; its numerator and the denominator of $Z(qT)$ cancel both small factors in $1/Z(T)$. In $S_2$ the two $B_2$ arguments are conjugate. Apply \eqref{pair} to the remaining numerator quotient in each case. It suffices that $\Rea[(S_0+S_1+S_2/2)/M]>0$ on the circle. After clearing denominators, straight-line interpolation to $M$ then preserves the count. The cleared model is $v_4 P(T)\prod_{i=1}^4(1-q^iT)/(1-qT)$ and has two disk zeros.
+
+\paragraph{Field orders at least three.}
+The split-mass formula of \cite[\S3]{unified} or direct application of \eqref{pair} gives $X\le11q^{-3}$, $Y\le40q^{-4}$. Indeed its upper bounds decrease with genus. At genus two discard the radial denominators: for $X$ the constant is at most $[2(1+1/q)]^2/(1-1/q)$, and for $Y$ it is at most $[2(1+1/q)^2(1+q^{-2})]^2/[(1-q^{-1})^2(1-q^{-2})]$. Both are largest at three. The preceding rank-four bounds give $0<h_2,h_3\le1$, since $(q^4-1)/(q^3-1)<q+1$. We have $|D_2|\le3/r$, $d_{3,+}\le3q^2$ and $d_{4,+}\le2q$. For example, $d_{3,+}=1+\sqrt q+q+q^{3/2}+q^2$; the other two follow by dividing their defining fractions by the larger radius. Thus $\mu d_{4,+}+\eta d_{3,+}<2$ and $\lambda d_{4,+}<2$. The disk containing $\mu D_4+\eta D_3$ has diameter endpoints $\mu d_{4,\pm}+\eta d_{3,\pm}$, by the triangle inequality about the real centers. Both this disk and the corresponding disk for $\lambda D_4$ lie in $|1-v|\le1$.
+
+The error from \eqref{five0} is at most $[11q^{-3}(3/r+2q)+120q^{-2}]/(q^4-1)<9/20$, and $|S_1/M|\le11q^{-3}qr/(1-q^2r)<1/5$, using $C_1\le1$. For the last term $C_2\le(1+1/\sqrt q)(1+\sqrt q)/q^2<1/2$. For $j=0,1$, $|(1-q^jT)/(1-q^{j+2}T)|$ is maximized at $z=1$ by squaring (the product of the two radii is less than one). Thus the modulus of the three-denominator quotient in \eqref{five2} is at most $1/[(1-q^{-1/2})(\sqrt q-1)(q^{5/2}-1)]$. The resulting bound for $|S_2/M|/2$ is less than $1/8$. All three numerical comparisons are largest at $q=3$, by monotonicity of the displayed bounds. The sum is less than one.
+
+\paragraph{The field of order two.}
+Here $0<\lambda\le8/25$, $t=\mu/\lambda\le2/3$ and $h=1-7\lambda/3$, so $\eta=\mu h$. In particular $h_2=1-15\lambda/7>0$ and $h_3=1-\mu(15/7+5h)>0$ by $\mu\le16/75$, $\eta\le1/14$. We have
+\[
+ Y/X=7t/3,\qquad X=(35/2)\mu\, 2^{-g}P(1/8)/P(1/16)
+ \le (35/2)\mu(10/17)^g<(61/10)\mu .
+\]
+The real parts of $D_2,D_3$ are affine in the same variable $1/|1-4T|^2$: their pole radii are reciprocal, and $|1-8T|^2=2|1-4T|^2$. Thus the real part of their weighted sum in \eqref{five0} is bounded above by its largest value at $z=\pm1$. For $D_4$ use $d_{4,+}$. The disk estimate for $1-\mu D_4-\eta D_3$ gives the bound $1-\mu(d_{4,-}+h d_{3,-})$: the sum of the two endpoints before subtracting from one is $\mu(30/7+14h)\le (2\lambda/3)(30/7+14-98\lambda/3)<2$ by maximizing the quadratic.
+
+For the squared factor in \eqref{five2}, the entire angular quotient including $|1-\lambda D_4|^2$ is largest at $z=1$. Here is a direct bound. Write $u=1-\cos\theta$, $A_0=(1-\lambda d_{4,+})^2$, $A_1=(1-\lambda)(1-2\lambda)$ and $H=32r/(1-16r)^2$. Then $|1-\lambda D_4|^2=(A_0+Hu A_1)/(1+Hu)$. Relative to the value of the remaining quotient at $1$, the two numerator factors cost at most $1+Cu$ by arithmetic--geometric mean, where $C=r/(1-r)^2+2r/(1-2r)^2<6/5$. The reciprocal denominator pair contributes exactly $1/(1+Ku)$ with $K=8r/(1-4r)^2>16$, and $|1-QT|$ is smallest at $1$. Now $H<7/4$ and $A_1/A_0<8$: each ratio $(1-j\lambda)/(1-d_{4,+}\lambda)$, $j=1,2$, increases up to $8/25$, and $d_{4,+}<51/20$. The two inequalities $C+H(A_1/A_0-1)<K$, $C A_1/A_0<K$ prove $(1+Cu)(A_0+Hu A_1)\le A_0(1+Ku)(1+Hu)$.
+
+For transparency, we finish the resulting scalar estimate. At the two endpoints the coefficient pairs $(d_{2,-},d_{3,-})$ and $(d_{2,+},d_{3,+})$ are bounded above componentwise by $(e,f)=(4,14/5)$ and $(-79/5,45/4)$ respectively. Also $5/2<d_{4,+}<13/5$, $d_{4,-}>17/10$, $d_{3,-}>27/10$. At $z=1$, the scalar bounds multiplying $X|1-\mu D_4-\eta D_3|$ and $Y|1-\lambda D_4|^2$ in the estimates for $S_1$ and $S_2/2$ are less than $16/25$ and $4/5$, respectively. These follow by inserting $r=1/(4\sqrt2)$ and $g=2$ in the positive bounds ($C_1,C_2<1$). All rounded constants in this paragraph follow already from $140/99<\sqrt2<99/70$.
+
+It is enough, for each of the two pairs $(e,f)$, to bound the following quantity by one:
+\begin{align*}
+ \frac{61}{10}t\lambda\bigg\{
+ &\frac{e[1-t\lambda(15/7+5h)]+(7t/3)f(1-15\lambda/7)+13/5}{15}\\
+ &+\frac{16}{25}[1-t\lambda(17/10+27h/10)]
+ +\frac{7t}{3}\frac45(1-5\lambda/2)^2\bigg\}.
+\end{align*}
+Indeed these bounds give $1-\Rea(S_0/M)+|S_1/M|+|S_2/M|/2$; an endpoint expression that is negative needs no upper bound on $X$. For fixed $\lambda$ the expression has the form $(61/10)\lambda t(c_0+c_1t)$. If $e=-79/5$, $c_0<0$, so its maximum on $[0,2/3]$ is at an endpoint. If $e=4$, $c_0=27/25$, and
+\[
+ c_1\ge-\tfrac4{15}\lambda(15/7+5h)
+          -\tfrac{16}{25}\lambda(17/10+27h/10)>-4/5 .
+\]
+For instance the two factors involving $\lambda$ are bounded by $11/10$ and $77/100$ respectively by completing squares. Thus $c_0+2tc_1>0$. It remains to set $t=2/3$. Expansion gives the respective coefficientwise upper bounds
+\[
+ 10.64\lambda-40.6\lambda^2+51\lambda^3,\qquad
+ 8.83\lambda-22.70\lambda^2+9.25\lambda^3.
+\]
+All terminating decimals here are rationals. For the first, put $v=\lambda-1/4$. Its constant term is below $0.92$, its linear coefficient has modulus below $0.1$, and its quadratic coefficient is negative. Since $-1/4\le v\le0.07$, the polynomial is at most $0.92+0.1/4+51(0.07)^3<1$. The second is at most $8.83^2/[4(22.70-9.25\cdot0.32)]<1$. This completes the proof in rank five.
+
+\section{Three more small-field families from signed rows}
+Work at $q=2$, $g\ge2$. Write $R_{ab}=v_av_b/v_{a+b}$, $L_{ja}=R_{a,j-a}/(2^j-1)$ for $a<j$, and
+\[
+ b_{jd}=-(2^{j+d}-1)B_j(2^d)/v_j,\qquad C_j(y)=(1-2^jy)B_j(y)/v_j .
+\]
+Deleting the last part of a composition gives the signed recurrence and normalized block
+\begin{align}
+ b_{jd}&=1-\sum_{a<j}L_{ja}b_{j-a,a}\frac{2^{j+d}-1}{2^{a+d}-1},\nonumber\\
+ C_j(y)&=1-\sum_{a<j}L_{ja}b_{j-a,a}\frac{1-2^j y}{1-2^a y}.\label{C}
+\end{align}
+Sums over $a$ start at one. Every positive-shift ratio on the first line is largest at $d=1$. We claim $0\le b_{jd}\le1$ for $j\le4$, $-1/7\le b_{5d}\le1$, and $0\le b_{6d}<21/20$, for every $d\ge1$. For $j=1,2,3$ this follows from $b_{1d}=1$, $b_{2d}\le1-2\lambda$, $b_{3d}\le1-2\mu$, and the positive lower bounds $1-7\lambda/3$, $1-15\mu/7-5\eta$ already proved. In row four the coefficients $L_{4a}b_{4-a,a}$ are nonnegative and bounded respectively by $0.051,0.053,0.087$. For the first use $X\le6.1\mu$ and $\mu(1-2\mu)\le1/8$. For the second use $Y/X\le14/9$ and $\mu(1-2\lambda)\le(2/3)\lambda(1-2\lambda)\le1/12$; for the last use $X/15\le6.1(16/75)/15$. The corresponding sum at $d=1$ is less than one.
+
+For clarity, the needed bounds on $L_{ja}$ are simple mass evaluations. Formula \eqref{pair} in the split-mass quotient shows that $L_{ja}$ is bounded by its value for $P_*(u)=[(1+u)(1+2u)]^g$ and that this bound decreases with $g$ (each extra pair costs at most $(8/9)^{a(j-a)}$, as in \cite[\S3]{unified}). At $g=2$ the entries on the first half of rows $5,6$ are less than $(0.028,0.037)$ and $(0.008,0.007,0.006)$, respectively; reverse the order for the other half. These numbers follow directly from $v_1^*=36$ and $v_j^*/v_{j-1}^*=2^j[(1+2^{-j})(1+2^{1-j})]^2/[(1-2^{-j})(1-2^{1-j})]$. Hence in row five the subtracted sum in \eqref{C} is between zero and $0.028(63/3+63/31)+0.037(63/7+63/15)<8/7$. In row six its upper bound is $0.008(127/3+127/63)+0.007(127/7+127/31)+0.006(127/15)<1$; its lower bound is $-0.008(127/3)/7>-1/20$. This proves the claim.
+
+For a contour $|T|=t$ put $M=v_m Z(T)/(1-QT)$. The exact cancellation $(1-T)/(1-1/T)=-T$ gives
+\begin{equation}\label{generalE}
+ |S_k/M|\le V_k |C_k(2^{-k}/T) C_l(2^{k+1}T)|,\quad l=m-k,
+\end{equation}
+where
+\[
+ V_k=R_{kl}\frac{2^k t(1-2t)}{|1-2^kt|\,|1-2^{k+1}t|}
+ \left(\frac{(1+2^kt)(1+2^{k+1}t)}{2^k(1+t)(1+2t)}\right)^g .
+\]
+Here $t$ is one of the radii used below, so $2^{k+2}t^2<1$ and $2^{k+1}t^2<1$. These conditions give \eqref{pair} for the numerator and maximize $|(1-2T)/(1-2^kT)|$ at positive $T$.
+
+\paragraph{Rank seven, genus two.}
+Use $t=2^{-7/2}$, $Q=128$, and $D_e=(1-QT)/(1-2^eT)$. Equation \eqref{C} gives $1-\Rea(S_0/M)<0.34$: explicitly one may sum $L_{6a}^*(1+Qt)/(1+2^{a+1}t)$ when $a+1<7/2$, and $L_{6a}^*(Qt-1)/(2^{a+1}t-1)$ otherwise. Here the star denotes the genus-two comparison masses just defined. The possible negative $b_{5,1}$ in the first term is harmless since $|D_2(1)|/7<(1+Qt)/(1+4t)$, where $D_2(1)$ denotes the value at $z=1$.
+
+For $k=1$, the right block in \eqref{generalE} has modulus less than $3.2$ by the row-five bounds and the triangle inequality: its four factor moduli are at most $35.3,25,5.7,2.3$, respectively. For $k=2$, the left block has modulus at most one since its positive real diameter endpoints before subtraction are at most $0.32(2.3)<2$. On the right the upper diameter endpoint is at most $0.051(25)+0.053(5.7)+0.087(2.3)<2$. For $k=3$ both blocks similarly have modulus at most one since $\eta(5.7)+\mu(2.3)<2$. In these disk bounds all the lower endpoints are nonnegative. Inserting the genus-two comparison masses in \eqref{generalE} gives $V_1<0.053$, $V_2<0.137$, $V_3/2<0.147$. For example $R_{k,6-k}^*<0.490,0.434,0.3751$, respectively. Thus $0.34+3.2(0.053)+0.137+0.147<1$. The cleared half has the count of the model by straight-line deformation.
+
+\paragraph{Ranks six and eight.}
+Take $(g,n)=(3,6),(2,8)$, respectively, with $|z|=3/4,5/4$. All the contour and mass arithmetic here is rational. We include the short scalar bounds with their evaluation formulas. Put
+\[
+ D_{ja}(u)=\max\!\left\{\frac{1+2^ju}{1+2^au},\left|\frac{1-2^ju}{1-2^au}\right|\right\},\qquad
+ K_j(u)=1+\sum_{a<j} L_{ja}^*D_{ja}(u).
+\]
+The circle of the fractional-linear quotient in \eqref{C} proves this angular bound. In every interior block $j\le6$ and the row coefficients use $|b_{j-a,a}|\le1$, so $|C_j(y)|\le K_j(|y|)$. In the endpoint row $|b_{m-a,a}|\le21/20$. The table records upper bounds for $(21/20)(K_m(2t)-1)$ and for the terms $V_k^*K_k(2^{-k}/t)K_{m-k}(2^{k+1}t)$ in increasing $k$. These are fixed rational inequalities without input parameters.
+\[
+\begin{array}{cc|c|c|ccc}
+g&n&|z|&\text{endpoint}&k=1&k=2&k=3\\\hline
+3&6&3/4&.131&.021&.057&\\
+3&6&5/4&.240&.093&.244&\\
+2&8&3/4&.102&.016&.032&.108\\
+2&8&5/4&.182&.046&.162&.438
+\end{array}
+\]
+To reproduce any entry by substitution, set $t=|z|2^{-n/2}$ and $v_1^*=6^g$. Multiply successively by $2^{(g-1)j}[(1+2^{-j})(1+2^{1-j})]^g/[(1-2^{-j})(1-2^{1-j})]$ for $2\le j\le m$. Then $R_{ij}^*=v_i^*v_j^*/v_{i+j}^*$ and $L_{ja}^*=R_{a,j-a}^*/(2^j-1)$. Every row sums to less than one, giving Rouch\'e on both contours. The model has one simple root between them. At the outer positive radius the sign is that of the model, opposite the central-residue sign at $1$. The intervening root is real and strictly greater than $1$, which proves the asserted count on the unit disk.
+
+\section{Nested determinants in genus one}
+Write $P(t)=1-at+qt^2$, $A=q+1$, $N=A-a\in(0,2A)$, and in this section put $s=1/q$, $R=\sqrt Q$. The elliptic recurrence \cite[eqs.~(39),(54)]{ell} and its polynomial transfer to formal inputs \cite[\S5]{unified} give the full normalized numerator $1-(2-\delta_n)T+QT^2$, where
+\[
+ \delta_2=N,\qquad \delta_{j+1}=N+\frac{(q^j-q)\delta_j}{q^j-1+\delta_j}.
+\]
+The induction in \cite[\S5]{unified} gives $N\le\delta_n<2(1+R)$. By reflection, any nonreal boundary zero of the half must occur at a root of this quadratic. The real endpoints are excluded by the same quadratic and the negative central-residue sum of squares in even rank. At an upper root put $w=QT$; then $|w|=R$, $\Rea w=1-\delta_n/2<1$, and $|w-1|^2=Q-1+\delta_n$.
+
+Define $J_j(w)=-(w-1)B_j(s^jw)/v_1$. To record the matrices in \cite[\S3]{det}, write $p_i=s^i$ for $1\le i<j$, $S=\diag(p_i)$, $D_{ii}^2=Ns^{2i+2}/(1-s^i)$ with $D$ diagonal positive, and let $H$ be tridiagonal with diagonal $s+s^2$ and off-diagonal $s^{3/2}$. The matrix $H$ is positive definite. With $M_j=S+DH^{-1}D$ the determinant formula reads
+\begin{equation}\label{spectral}
+ J_j(w)=\frac{\det(M_j-s^jwI)}{\det(S-s^jwI)} .
+\end{equation}
+Empty determinants give $J_1=1$. The min--max principle gives ordered numerator eigenvalues $\lambda_i\ge p_i$ in decreasing order. Since $\Rea(s^j w)<p_i$, every paired modulus ratio is at least one. In particular $S_0$ is nonzero at the candidate points. For $1\le k\le m/2$ and $l=m-k$, substitution of the definition gives
+\begin{equation}\label{ratio}
+ \frac{S_k}{S_0}=-\frac{v_1}{\bar w-1}\frac{Z(q^kT)}{Z(T)}
+ \frac{\overline{J_k(w)}J_l(w)}{J_m(w)} .
+\end{equation}
+
+\begin{lemma}\label{nest}
+For $1\le l\le m<n$, $|w|^2=q^n$, $\Rea w\le1$, we have $|J_l(w)|\le|J_m(w)|$.
+\end{lemma}
+\begin{proof}
+Embed the size $l-1$ matrix $H_{l-1}^{-1}$ as the first block, with zero elsewhere. Then $H_{m-1}^{-1}\succeq H_{l-1}^{-1}\oplus0$ by the block inverse formula: the difference factors as a rectangular matrix times the inverse of a positive Schur complement times its transpose. Thus $M_m\succeq M_l\oplus\diag(p_l,\ldots,p_{m-1})$. At $y=s^mw$, every eigenvalue of the latter matrix is at least $p_{m-1}>\Rea y$. The min--max principle and monotonicity of $|x-y|$ for $x>\Rea y$ let us discard the added block in the determinant ratio at this fixed $y$.
+
+It remains to change the spectral argument in the smaller matrix. Put $c=\Rea w/R$, and pair one numerator eigenvalue $\lambda$ with $p\le\lambda$. The squared ratio $|\lambda-dw/R|^2/|p-dw/R|^2$ is nonincreasing for $s^mR\le d\le s^lR$. Up to a positive factor its derivative is $(\lambda-p)\{c(d^2+p\lambda)-d(p+\lambda)\}$. If $c\le0$ the sign is immediate. Otherwise $cd\le s^l\le p$ and $cp\le1/R\le d$, since $dR\ge q^{n-m}$. Adding $cd^2\le pd$ and $cp\lambda\le d\lambda$ proves the assertion. Taking the product proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{radial}
+At either candidate point, $|Z(q^kT)|\le|Z(T)|$ for $0\le k\le(n-1)/2$, $n\ge3$.
+\end{lemma}
+\begin{proof}
+Set $c=\Rea w/R$, $L=|q^kT|^{-1}+q|q^kT|$, $L_0=R+q/R$. Then $2\sqrt q\le L\le L_0$. For $u=q^kT$ divide numerator and denominator of $Z(u)$ by $u$. With $d=2A-N=A+a$ this gives
+\[
+ |Z(u)|^2=1-N\frac{d-2cL}{D(L)},\qquad
+ D(L)=L^2-2AcL+A^2-4q(1-c^2)>0.
+\]
+The difference of the fractions at $L$ and $L_0$ has the sign of
+\[
+ (L_0-L)\{d(L_0+L)-2c[L_0L+Aa+4q(1-c^2)]\}.
+\]
+For $c\le0$ the bracket following $-2c$ is nonnegative, since $L_0L\ge2(q^2+1)\ge A^2$ and $a>-A$. For $c>0$, $\delta_n<2$ implies $N<2$, thus $d\ge2q$. We have $2cL_0\le2(1+q/R^2)\le d$ and $2c(Aa+4q(1-c^2))\le dL_0$. For the second, $A^2+4q=q^2+6q+1\le q^4+q^2\le qRL_0$ for $q\ge2$, $R^2\ge q^3$. These two bounds prove the required sign.
+\end{proof}
+
+\begin{lemma}\label{smallblock}
+For $1\le k\le (n-1)/2$ and the same $w$ as in Lemma~\ref{nest},
+\[
+ |J_k(w)|\le \exp\!\left(\frac{N(q^k-q)}{(q-1)(q^2-1)R}\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $y=s^kw$ in \eqref{spectral} and use $\det(I+AB)=\det(I+BA)$. The matrix added to the identity is a sum of rank-one matrices, with trace norms $D_{ii}^2(H^{-1})_{ii}/|p_i-y|$. Since $p_i\ge q s^k\ge2\Rea y$, we have $|p_i-y|\ge|y|$. The determinant modulus is at most the exponential of the sum of those norms: for instance, use the exterior-power expansion and the elementary symmetric functions of the singular values. The tridiagonal minors give
+\[
+ (H^{-1})_{ii}=\frac{(1-s^i)(1-s^{k-i})}{s(1-s)(1-s^k)}.
+\]
+The geometric sum $\sum_{i=1}^{k-1}s^{2i}(1-s^{k-i})=s^2(1-s^{k-1})(1-s^k)/(1-s^2)$ now gives the exponent stated in the lemma.
+\end{proof}
+
+It suffices that the sum of the absolute ratios in \eqref{ratio}, with their canonical weights, be less than one. For $q\ge3$ we have $v_1=N/(q-1)<4$. The exponent in Lemma~\ref{smallblock} is at most $2/((q-1)^2\sqrt q)\le1/(2\sqrt3)$, whose exponential is less than $3/2$. The three lemmas and $\sum_{k\ge1}\omega_k=(n-2)/2$ therefore bound the relative sum by
+\[
+ 3(n-2)/\sqrt{3^n-1}<1 \qquad(n\ge3).
+\]
+This holds at $3,4$ and decreases thereafter, since $(n-1)/(n-2)\le3/2<\sqrt3$ for $n\ge4$.
+
+At $q=2$, write $x_k=2(2^k-2)/R$. The relative sum is at most $6\sum\omega_k e^{x_k}/\sqrt{2^n-1}$, with $k\ge1$ throughout. Here $0\le x_k\le\sqrt2$. By convexity $e^x\le1+9x/4$ on this interval, and $e^x\le1+3x/2$ up to $1/\sqrt2$. The endpoint inequalities follow, for example, from the exponential series (after degree four its tail is at most the degree-five term divided by $1-x/6$). Also $\sum\omega_k2^k/R\le3/(2\sqrt2)$ by summing the geometric progression separately in the two parities. Thus $\sum\omega_ke^{x_k}\le(n-2)/2+27/(4\sqrt2)<(n-2)/2+5$. The resulting bound is less than one at $n=12$ and decreases thereafter. At $n=11$ the first four exponents are at most $1/\sqrt2$, and only $x_5=60/R$ has the larger slope and weight $1/2$. Since $\sum\omega_k x_k=74/R$, the sum of exponentials is at most $9/2+(111+45/2)/R<15/2$. Now $\sqrt{2047}>45$. This proves strict endpoint dominance. Deforming to $a=q+1$ as in \cite[\S2]{unified} gives the count. The even central root of the limiting half moves outside the disk by the central-residue sign in that argument.
+
+\paragraph{Elliptic rank ten at $q=2$.}
+Here $R=32$, $m=9$ and $k=1,2,3,4$. If $N\le4$, the small-block exponential is at most $e^{7/12}<9/5$, and $4\cdot4(9/5)/\sqrt{1023}<1$. For $N>4$ we have $\Rea w<0$, $|w-1|>32$. A slightly sharper version of Lemma~\ref{smallblock} is
+\[
+ |J_k|\le\prod_{i=1}^{k-1}\left(1+
+ \frac{Ns^{2i+1}(1-s^{k-i})}{(1-s)(1-s^k)s^k R}\right).
+\]
+Indeed expand the determinant in principal minors of $DH^{-1}D$, multiplied by the corresponding products of $(p_i-y)^{-1}$, and apply Hadamard's inequality to these positive principal minors. At $N=6$ the four bounds are $1,9/8,2183/1568,16031/8000$.
+
+For $k=4$ retain the largest eigenvalue $\lambda$ of $M_5$ in the proof of Lemma~\ref{nest}, paired with $p=1/2$. The first diagonal entry of $M_5$ gives $\lambda\ge1/2+15N/62>7/5$. The radii $d_9,d_5$ are $1/16,1$. Writing $e=w/R$, the other three factors in the ratio are at most one by the same radial comparison. Hence
+\[
+ \frac{|J_5|}{|J_9|}\le
+ \frac{|p-e/16|\,|\lambda-e|}{|\lambda-e/16|\,|p-e|}
+ \le\frac{(9/16)(1+1/\lambda)}{\sqrt{5/4}}<22/25.
+\]
+The weighted relative sum is now at most $(6/32)[1+9/8+7/5+(22/25)(201/100)]<1$. This proves the rank-ten case throughout the elliptic annulus.
+
+\section{Scope}
+Among the fifteen higher-genus triples singled out for the B\'ezout-matrix argument in \cite[\S4]{unified}, the results above leave only $(q,g,n)=(2,2,6)$. For this triple the outer contour $|z|=5/4$ already gives $V_2^*=16764800000/8804199173>1$ in \eqref{generalE}, even before the two block bounds. Retaining their common angle could improve the estimate. Some other parameter ranges in that paper use finite contour estimates. The elliptic argument above leaves $q=2$ and $5\le n\le9$. In that range the estimate can lose strictness when the larger-block ratio in \eqref{ratio} and the radial ratio are both replaced by one. In higher genus the spectral comparison requires an analogue of \eqref{spectral}, or a different way to bound the interior terms. Thus the unrestricted theorem continues to have the computer-assisted proof of \cite{unified}.
+
+\paragraph{An all-rank reduction.}
+For any genus the single finite Blaschke product $F(u)=q^{-g}P(u)/P(u/q)$ controls all the input-dependent ratios. Its zeros are inside the unit circle, its poles outside, and $|F|=1$ on the circle by reciprocity. In genus zero it is constant. If $D_i=\prod_{j=1}^i(1-q^{-j})\prod_{j=1}^{i-1}(1-q^{-j})$, telescoping gives exactly
+\[
+ q^{-hk}\frac{P(q^kT)}{P(T)}=q^k\prod_{j=1}^k F(q^jT),\qquad
+ \frac{v_i v_l}{v_{i+l}}=\frac{D_{i+l}}{D_iD_l}q^{il}
+ \prod_{j=1}^i\prod_{d=0}^{l-1}F(q^{-j-d}).
+\]
+Thus the shifted numerators and the real mass samples are values of the same disk map. Their Schwarz--Pick constraints persist in all ranks. For even $n$, put $K=U/[v_m\Pi(z)P(T)/(1-qT)]$, $\Pi(z)=\prod_{j=1}^{n-1}(1-q^jT)$. The only possible pole of $K$ on the unit circle is at $1$. Its coefficient $c=\lim_{z\to1}(1-z)K(z)$ is positive by the central-residue sign. The function
+\[
+ K(z)-\frac c2\frac{1+z}{1-z}
+\]
+is regular across the unit circle and has exactly the real part of $K$ on the punctured circle. A positive-real-part estimate for this regular function throughout a given input family suffices for the disk count, by boundary exclusion and deformation. We do not have that estimate for $(2,2,6)$.
+
+\paragraph{Provenance.} OpenAI Codex developed this note under the direction of Christopher D. Long. No independent human check is recorded. Distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{WZ} L.~Weng and D.~Zagier, Higher-rank zeta functions and $\mathrm{SL}_n$-zeta functions for curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 6398--6408. \href{https://doi.org/10.1073/pnas.1912501117}{doi:10.1073/pnas.1912501117}.
+\bibitem{ell} L.~Weng and D.~Zagier, Higher-rank zeta functions for elliptic curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 4546--4558. \href{https://doi.org/10.1073/pnas.1912023117}{doi:10.1073/pnas.1912023117}.
+\bibitem{unified} C.~D.~Long (contributor), \emph{An annulus theorem and the canonical half-sum for Weng's higher-rank zeta functions} (2026). \href{https://hexagonmath.org/abs/2612.00498v1}{Hexagon 2612.00498v1}.
+\bibitem{det} C.~D.~Long (contributor), \emph{Positive Cauchy determinants and certificate-free ranges for Weng's canonical half-sum} (2026). \href{https://github.com/long-mathematics/weng-higher-rank-zeta/blob/fd3c2fa/research/stability/determinants-and-contours.pdf}{Repository version}.
+\end{thebibliography}
+\end{document}

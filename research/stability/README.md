@@ -35,6 +35,19 @@ uv run --with sympy==1.14.0 python check_determinants.py
 latexmk -pdf -halt-on-error -outdir=build determinants-and-contours.tex
 ```
 
+## Boundary cancellation in small fields
+
+[Boundary cancellation paper (PDF)](boundary-cancellation.pdf) · [TeX source](boundary-cancellation.tex) · [Exact algebra cross-check](check_boundary_cancellation.py)
+
+Ranks three and four now have direct proofs for every field and genus. Rank five has a direct proof in genus at least two. In genus one, nested determinants settle every rank for $q\ge3$ and all ranks from ten at $q=2$. Signed composition rows also settle $(q,g,n)=(2,3,6),(2,2,7),(2,2,8)$. Of the original fifteen higher-genus families treated by Bézout matrices, only $(2,2,6)$ still needs that method. The full theorem also retains finite contour estimates in other ranges and elliptic certificates at $q=2$ in ranks five through nine.
+
+The paper includes a reduction of all mass ratios and shifted numerators to samples of one finite Blaschke product. The supporting script checks the algebra and rational contour bounds; the proofs and the fixed scalar inequalities are in the text.
+
+```sh
+uv run --with sympy==1.14.0 python check_boundary_cancellation.py
+latexmk -pdf -halt-on-error -outdir=build boundary-cancellation.tex
+```
+
 ## Earlier versions
 
 The three notes preserve the development of the argument. The unified paper above gives the complete proof and the current certificate dependencies.
