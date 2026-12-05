@@ -36,4 +36,4 @@ OpenAI ChatGPT and Codex developed the proofs, text and software under Christoph
 
 [Extensions of Weng’s higher-rank Riemann hypothesis over finite fields](research/extensions/README.md) examines other maximal parabolics, spectral recovery, Brill–Noether masses, and derived positivity. The working note includes its own proofs and reproducible calculations.
 
-[Stability of Weng’s composition formula](research/stability/) proves the full-numerator circle theorem and the canonical half-sum disk count in every rank at least two for formal inputs with inverse roots in the open annulus. The research directory includes the proofs and their reproducible certificates.
+[An annulus theorem and the canonical half-sum for Weng’s higher-rank zeta functions](research/stability/annulus-and-half-sum.pdf) proves the disk count and the full-numerator circle theorem in every genus and every rank at least two for formal annular inputs. The [stability research directory](research/stability/) includes the unified manuscript, proof audit and reproducible certificates.

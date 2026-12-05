@@ -9,6 +9,7 @@ from check_families import (
     formula,
     ordinary,
     compositions,
+    controls as trace_controls,
     interpolation,
     subdivision,
     multiply,
@@ -206,6 +207,32 @@ def definite(row, g):
     return minor * right - off * off > 0
 
 
+def check_endpoints(q, g, n, pairs):
+    """Certify f(+2 sqrt(Q)) > 0 and (-1)^g f(-2 sqrt(Q)) > 0 exactly."""
+    d = 4 * q**n
+
+    def positive_endpoints(coeff):
+        even = sum(c * d**i for i, c in enumerate(coeff[::2]))
+        odd = sum(c * d**i for i, c in enumerate(coeff[1::2]))
+        if g % 2:
+            return odd > 0 and d * odd**2 > even**2
+        return even > 0 and even**2 > d * odd**2
+
+    def visit(grid, depth):
+        if all(positive_endpoints(row) for row in grid.reshape(-1, g + 1)):
+            return 1
+        if depth >= 48:
+            raise ArithmeticError(("trace endpoints", q, g, n, pairs, depth))
+        axis = depth % g
+        data = np.moveaxis(grid, axis, -1)
+        return sum(
+            visit(np.moveaxis(data @ mat, -1, axis), depth + 1)
+            for mat in subdivision(data.shape[-1] - 1)
+        )
+
+    return visit(trace_controls(q, g, n, pairs), 0)
+
+
 def cover(grid, q, g, n, pairs):
     if grid[(0,) * g + (0,)] < 0:
         grid = -grid
@@ -225,8 +252,9 @@ def cover(grid, q, g, n, pairs):
             visit(np.moveaxis(data @ mat, -1, a), depth + 1)
 
     visit(grid, 0)
+    endpoints = check_endpoints(q, g, n, pairs)
     print(
-        f"q={q} g={g} n={n} quartets={pairs}: {leaves} boxes, depth {depthmax}",
+        f"q={q} g={g} n={n} quartets={pairs}: {leaves} matrix boxes, depth {depthmax}; {endpoints} endpoint boxes",
         flush=True,
     )
 
