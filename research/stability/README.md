@@ -22,6 +22,19 @@ latexmk -pdf -halt-on-error -outdir=build annulus-and-half-sum.tex
 
 The proofs and software were developed with AI. No part has been independently checked and understood by a human. The paper is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Certificate-free ranges and the determinant formula
+
+[Follow-up note (PDF)](determinants-and-contours.pdf) · [TeX source](determinants-and-contours.tex) · [Supplementary symbolic cross-check](check_determinants.py)
+
+The follow-up gives a certificate-free proof if the field order is at least 16, the rank is at least 48, or the genus is at least 56. It also handles every field and rank when a reciprocal pair is sufficiently close to the limiting pair, and gives closed positive formulas in elliptic ranks three and four. A Cauchy determinant encodes the signed composition sums. In genus one the cleared blocks have positive real zeros and satisfy a sharp bound at every positive integer shift. The small-field, low-rank cases outside the proved ranges still rely on the unified paper.
+
+Run the supplementary checks and build the follow-up from this directory.
+
+```sh
+uv run --with sympy==1.14.0 python check_determinants.py
+latexmk -pdf -halt-on-error -outdir=build determinants-and-contours.tex
+```
+
 ## Earlier versions
 
 The three notes preserve the development of the argument. The unified paper above gives the complete proof and the current certificate dependencies.
