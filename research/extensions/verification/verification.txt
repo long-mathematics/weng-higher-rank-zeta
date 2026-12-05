@@ -1,0 +1,60 @@
+
+check_sl4_middle.py
+Cleared Weyl residues at the two endpoints:
+874419005929104364618776363322502064783238546984432/1404936285716983196269646325481705419414375
+-791095199212654365457075080625234869190400/2016027420260619766950611764909569
+
+check_sl4_family.py
+t=q+q^(-2), translated polynomial degrees 126/108, sign +1
+t=q+q^(-1), translated polynomial degrees 106/88, sign -1
+
+check_weyl_residues.py
+group/special/clearing 24 14 {(1, 3): 1, (1, 4): 1}
+c=4, critical radius=81, interval=(181/20,19/2), signs +1,-1
+Exact A3 residues: 874419005929104364618776363322502064783238546984432/1404936285716983196269646325481705419414375 -791095199212654365457075080625234869190400/2016027420260619766950611764909569
+group/special/clearing 8 6 {(1, 3): 1, (2, 4): 1}
+c=3, critical radius=27, interval=(181/20,453/50), signs +1,-1
+group/special/clearing 12 8 {(1, 5): 1, (2, 6): 1}
+c=5, critical radius=243, interval=(8101/100,8103/100), signs +1,-1
+group/special/clearing 12 8 {(1, 3): 1, (2, 4): 1, (3, 6): 1}
+c=3, critical radius=27, interval=(901/100,91/10), signs +1,-1
+group/special/clearing 48 16 {(1, 5): 1, (2, 6): 1}
+c=5, critical radius=243, interval=(81001/1000,8101/100), signs +1,-1
+group/special/clearing 48 22 {(1, 3): 1, (1, 4): 1, (2, 6): 1}
+c=4, critical radius=81, interval=(90001/10000,9001/1000), signs -1,+1
+group/special/clearing 48 22 {(1, 3): 1, (1, 4): 1, (2, 6): 1}
+c=4, critical radius=81, interval=(91/10,10), signs +1,-1
+group/special/clearing 48 18 {(1, 4): 1, (1, 6): 1}
+c=6, critical radius=729, interval=(81001/1000,8101/100), signs +1,-1
+group/special/clearing 48 22 {(1, 4): 1, (1, 5): 1, (2, 6): 1}
+c=5, critical radius=243, interval=(901/100,91/10), signs +1,-1
+group/special/clearing 48 18 {(1, 4): 1, (2, 6): 1}
+c=4, critical radius=81, interval=(900001/100000,90001/10000), signs +1,-1
+
+check_trace_polynomials.py
+A2 node 1: 5 terms; trace degree, inside, real = (3, 3, 3)
+A2 node 2: 5 terms; trace degree, inside, real = (3, 3, 3)
+C2 node 1: 6 terms; trace degree, inside, real = (3, 3, 3)
+C2 node 2: 6 terms; trace degree, inside, real = (9, 7, 9)
+G2 node 1: 8 terms; trace degree, inside, real = (9, 7, 9)
+G2 node 2: 8 terms; trace degree, inside, real = (18, 13, 16)
+
+check_rank3_periods.py
+B 1 c 5 special 16 regular nonsimple Levi occurrences 48 normal {(1, 5): 1, (2, 6): 1} sign +
+B 2 c 4 special 22 regular nonsimple Levi occurrences 0 normal {(1, 3): 1, (1, 4): 1, (2, 6): 1} sign -
+B 2 c 4 special 22 regular nonsimple Levi occurrences 0 normal {(1, 3): 1, (1, 4): 1, (2, 6): 1} sign +
+B 3 c 6 special 18 regular nonsimple Levi occurrences 24 normal {(1, 4): 1, (1, 6): 1} sign +
+C 2 c 5 special 22 regular nonsimple Levi occurrences 0 normal {(2, 6): 1, (1, 4): 1, (1, 5): 1} sign +
+C 3 c 4 special 18 regular nonsimple Levi occurrences 24 normal {(2, 6): 1, (1, 4): 1} sign +
+
+check_short_identity.py
+q=2, genus=1, degree=2: two numerators agree
+q=2, genus=2, degree=4: two numerators agree
+q=3, genus=2, degree=4: two numerators agree
+q=2, genus=3, degree=6: two numerators agree
+q=3, genus=3, degree=6: two numerators agree
+q=9, genus=3, degree=6: two numerators agree
+q=5, genus=4, degree=8: two numerators agree
+
+check_curve_examples.py
+Artin-Schreier point counts, both trace cubics, the Hermitian trace discrepancy, and the pointless hyperelliptic curve all verified.

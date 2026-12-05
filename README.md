@@ -29,3 +29,7 @@ latexmk -pdf -halt-on-error -outdir=build weng-higher-rank-zeta.tex
 ```
 
 OpenAI ChatGPT and Codex developed the proofs, text and software under Christopher D. Long's direction. The preprint underwent internal AI audits and exact arithmetic checks. The contributor's Hexagon declaration records that no part has been checked and understood by a human. The manuscript is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Follow-up research
+
+[Extensions of Weng’s higher-rank Riemann hypothesis over finite fields](research/extensions/README.md) examines other maximal parabolics, spectral recovery, Brill–Noether masses, and derived positivity. The working note includes its own proofs and reproducible calculations.
