@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive Cauchy determinants and certificate-free ranges for Weng's canonical half-sum},pdfauthor={Christopher D. Long (contributor)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tauN}{\tau}
+\title{Positive Cauchy determinants and certificate-free ranges\\for Weng's canonical half-sum}
+\author{Contributed by Christopher D. Long}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The signed composition sums in Weng's formula have a determinantal generating function. After multiplication by one common series, their coefficients are positive averages of finite Blaschke products. In genus one a symmetric tridiagonal determinant gives positive real zeros for each cleared composition factor and a sharp signed-sum bound. We also give direct contour estimates that prove the canonical half-sum count for all genera and ranks over every field of order at least $16$, and over every field when one reciprocal pair lies in an explicit neighborhood of the limiting pair $\{1,q\}$. They give a certificate-free large-rank proof in all genera starting at rank $48$. In genus one the boundary test in ranks three and four reduces to positive polynomials. None of these results uses a finite-parameter certificate. A certificate-free proof for the entire annular class remains open.
+\end{abstract}
+
+\section{The half-sum and the ranges}
+Fix $q\ge2$ and a real polynomial $P$ with $P(0)=1$,
+$P(T)=q^gT^{2g}P(1/(qT))$, and inverse roots in $1<|\omega|<q$.
+Put $h=g-1$, $m=n-1$, $Q=q^n$, $r=Q^{-1/2}$, and $T=rz$. Use the masses and the rational composition sums of Weng and Zagier \cite[eqs.~(2)--(5)]{WZ},
+\[
+ Z(t)=\frac{P(t)}{(1-t)(1-qt)},\qquad
+ v_1=\frac{P(1)}{q-1},\qquad v_j=q^{hj}Z(q^{-j})v_{j-1}\quad(j\ge2).
+\]
+For $K=(a_1,\ldots,a_s)$ an ordered composition write $d(K)=a_s$ and set
+\[
+ W(K)=\frac{\prod_i v_{a_i}}{\prod_{i<s}(1-q^{a_i+a_{i+1}})},\qquad
+ w_{j,a}=\sum_{K\models j,\,d(K)=a}W(K),\qquad
+ B_j(y)=\sum_{a=1}^j\frac{w_{j,a}}{1-q^a y},\quad B_0=1 .
+\]
+Set $S_k=q^{-hk} B_k(q^{-k}/T)Z(q^kT)B_{m-k}(q^{k+1}T)$.
+Write $\sum^-$ for the sum over $2k<m$, with half weight at $2k=m$. The canonical half is
+\[
+ U(z)=\D(T)\sum\nolimits^- S_k(T),\quad
+ \D(T)=\prod_{j=0}^n(1-q^j T),\qquad \Pi(z)=\prod_{j=1}^{n-1}(1-q^jrz).
+\]
+The desired count is $\lfloor(n-1)/2\rfloor$ inside the open unit disk, with no boundary zero. The all-parameter proof in \cite{unified} uses certificates. Here its algebraic reflection, central residue, and deformation are used independently of that conclusion. The interval of field orders may also be treated as a real parameter.
+
+\begin{theorem}\label{main}
+The canonical count has a certificate-free proof in each of the following ranges.
+\begin{enumerate}
+\item For every $g\ge0$ and every $n\ge2$ if $q\ge16$.
+\item For all $q\ge2$ and $n\ge2$ if $g\ge1$ and one quadratic factor $1-at+qt^2$ satisfies $|q+1-a|\le(q-1)/2048$. The other reciprocal pairs are arbitrary. The count also follows for all inputs when $g\ge56$.
+\item For all $q\ge2$ and $g\ge0$ if $n\ge48$.
+\item For $g=1$, $n=3,4$, and all $q\ge2$.
+\end{enumerate}
+\end{theorem}
+
+In rank two $U=v_1P(z/q)$. In genus zero the full numerator is the positive constant $1/\prod_{j=1}^{n-1}(q^j-1)$. For prime powers this follows from the degree bound and the mass of nonzero sections of $\mathcal O^n$ on the projective line, using the normalization of \cite[\S1]{unified}. The constant term before normalization is $(q^n-1)/|\mathrm{GL}_n(\mathbb F_q)|$. Rational identity in $q$ gives the same formula for real $q>1$. The elementary deformation in \cite[\S2]{unified} then gives the disk count.
+
+\section{A determinant for all the signed composition sums}
+The identity below applies to arbitrary positive $v_j$ and $q>1$. For a finite set $I$ of positive integers put $|I|_+=\sum_{i\in I}i$, $v_I=\prod_{i\in I}v_i$, and
+\[
+ C_{ij}=\frac1{q^{i+j}-1},\qquad c_I=\det C_{I,I},\qquad
+ \tau(x)=\sum_I c_I v_I x^{|I|_+}.
+\]
+The empty determinant is one. All series in $x$ are formal. The Gram expansion $C_{ij}=\sum_{\ell\ge1}q^{-\ell i}q^{-\ell j}$ and linear independence of the monomials on the infinite sequence $q^{-\ell}$ give $c_I>0$.
+
+\begin{proposition}\label{det}
+Writing $\mathcal B(x,y)=\sum_{j\ge0} B_j(y)x^j$, one has
+\[
+ \tau(x)\mathcal B(x,y)=
+ \sum_I c_I v_I x^{|I|_+}\prod_{i\in I}
+             \frac{q^i(q^i-y)}{1-q^i y}.
+\]
+In particular, $\mathcal B(x,0)=\tau(q^2x)/\tau(x)$. For every $d\ge1$,
+\[
+ \frac{[x^d]\{\tau(x)\mathcal B(x,1/u)\}}
+      {q^d[x^d]\tau(x)}
+ =\sum_{|I|_+=d}\frac{c_Iv_I}{[x^d]\tau(x)}
+                 \prod_{i\in I}\frac{q^{-i}-u}{1-q^{-i}u}.
+\]
+This rational function maps the open unit disk into itself and has modulus at most one on its closure.
+\end{proposition}
+\begin{proof}
+Work through degree $d$ and keep indices $1,\ldots,d$. Set $V=\operatorname{diag}(v_i x^i)$ and $w_i=\sum_{j\ge i}w_{j,i}x^j$. Removing the last part gives $w=V(\mathbf1-Cw)$. With $b_i=(1-q^i y)^{-1}$ one has $\mathcal B=1+b^tw$ modulo $x^{d+1}$. The determinant lemma now gives the quotient
+\[
+ \mathcal B=\frac{\det(I+V(C+\mathbf1 b^t))}{\det(I+VC)}
+       \pmod{x^{d+1}}.
+\]
+The numerator entries of the update satisfy
+$(C+\mathbf1 b^t)_{ij}=(q^i-y)C_{ij}q^j/(1-q^j y)$.
+Expansion in principal minors proves the first identity, including the specialization at zero. Substitution of $y=1/u$ gives the second. Every factor there is a disk automorphism, and the weights are positive and sum to one.
+\end{proof}
+
+The denominator matters. In degree two the only subset of total size two is $\{2\}$, whereas $B_2(1/u)$ also has a pole at $u=q$ with nonzero coefficient from the composition $(1,1)$. Division by $\tau$ mixes lower degrees. Positivity of the displayed averages alone therefore does not give the required bound for the undressed factors in $U$.
+
+\section{A difference equation and the elliptic matrices}
+Set $s=q^{-1}$ and $\Sigma(X)=\mathcal B(X,0)$. The same formal series satisfies a second-order difference equation for \emph{all} mass sequences. Put $E(X)=\Sigma(qX)/\Sigma(X)$. Then
+\begin{equation}\label{jost}
+ y\mathcal B(X,y)-(1+y)\mathcal B(sX,y)+E(s^2X)\mathcal B(s^2X,y)=0.
+\end{equation}
+Indeed, writing $e_i=[X^i]E$, its coefficient in degree $m\ge1$ asserts
+\begin{equation}\label{rec}
+ (1-s^m)(y-s^m)B_m(y)=-s^{2m}\sum_{i=1}^m e_i B_{m-i}(y).
+\end{equation}
+To prove the identity inductively, the possible pole at $s^m$ on the left cancels. At $s^j$ for $1\le j<m$ the residue of $B_m$ is $-s^jv_j B_{m-j}(q^j)$ by the last-part recursion. Equality of residues is exactly \eqref{rec} in degree $m-j$ at $y=q^j$, multiplied by $-s^{3j}v_j$. The two sides differ by a bounded rational function without poles, hence by a constant. At $y=0$ equality follows from the definition of $E$. This proves \eqref{jost}.
+
+In genus one write $P(t)=1+(N-q-1)t+qt^2$. Here $E(X)=Z(X)$: the elliptic mass recurrence for $\Sigma$ gives $\Sigma(qX)/\Sigma(X)=Z(X)$ by multiplication of formal series \cite[eqs.~(36),(39)]{ell}. The transfer to formal inputs is algebraic \cite[\S5]{unified}. In fact \eqref{rec} now gives a symmetric matrix formula.
+
+\begin{proposition}\label{matrix}
+For $N>0$, $m\ge1$, let $H$ be the tridiagonal matrix of size $m-1$ with diagonal $s+s^2$ and off-diagonal $s^{3/2}$. Write $S=\operatorname{diag}(s^j)$ and $D_{jj}=\sqrt{Ns^{2j+2}/(1-s^j)}$ for $1\le j<m$, with $D$ diagonal. Then
+\[
+ B_m(y)=-v_1s^m\frac{\det(yI-S-DH^{-1}D)}
+                             {\prod_{j=1}^m(y-s^j)} .
+\]
+The cleared numerator has $m-1$ positive real zeros, counted with multiplicity. For every annular elliptic input with $q\ge2$ and every $y\ge q$,
+\[
+ |B_m(y)|\le\frac{v_1s^m}{y-s^m}.
+\]
+In particular $|B_m(q^d)|\le v_1/(q^{m+d}-1)$ for every $d\ge1$, with equality at $m=1$.
+\end{proposition}
+\begin{proof}
+Set $G_m=(1-s^m)(y-s^m)B_m$; $G_0=0$, $G_1=-Ns^2$. Multiplying \eqref{jost} by $(1-sX)(1-s^2X)$ gives, for $j\ge1$,
+\[
+ G_{j+1}=\left(s+s^2-\frac{Ns^{2j+2}}{(1-s^j)(y-s^j)}\right)G_j-s^3G_{j-1}.
+\]
+This is the leading-principal-minor recurrence for $H-D(yI-S)^{-1}D$. If $H_k$ has size $k$, its determinant is $s^k(1-s^{k+1})/(1-s)$ by the same recurrence without $D$. All leading minors are positive. Taking the determinant and clearing $yI-S$ proves the identity, since $v_1=Ns/(1-s)$. The asserted zeros are the eigenvalues of the positive definite real symmetric matrix $S+DH^{-1}D$. Empty matrices have determinant one.
+
+For $y\ge q$, factor the numerator as $\det(yI-S)\det(I-K)$ with
+$K=(yI-S)^{-1/2}DH^{-1}D(yI-S)^{-1/2}\succeq0$. The principal minors just calculated give
+\[
+ (H^{-1})_{jj}=\frac{(1-s^j)(1-s^{m-j})}
+                       {s(1-s)(1-s^m)}
+             \le\frac{1-s^j}{s(1-s)} .
+\]
+Consequently
+\[
+ \operatorname{tr}K\le
+ \frac{Ns^3}{(1-s)(1-s^2)(y-s)}
+ \le\frac{2s^3}{(1-s)^3(1+s)}\le\frac43 ,
+\]
+using $N<2(q+1)$ and $s\le1/2$. Every eigenvalue of $K$ is in $[0,4/3]$, so $|\det(I-K)|\le1$. This gives the bound.
+\end{proof}
+The inequality controls all elliptic signed composition evaluations at positive integer shifts with an elementary proof. In particular it can replace the hypergeometric signed-sum lemma in the elliptic large-rank argument: in a bound of the form $Cq^{-m-d}$ one may take $C=v_1/(1-q^{-2})\le8$ for $q\ge2$. It also gives an explicit endpoint comparison. At an upper full root let $w=QT$, so $|w|^2=Q$ and $\Re w=1-\delta_n/2<1$, with $\delta_n$ defined below. Write $J_j(w)=-(w-1)B_j(s^jw)/v_1$. Proposition~\ref{matrix} represents $J_j$ as a quotient of two monic characteristic polynomials. Its numerator eigenvalues are those of $s^{-j}(S+DH^{-1}D)$ and its denominator eigenvalues are $q,\ldots,q^{j-1}$. By the min--max principle each ordered numerator eigenvalue is at least the corresponding denominator eigenvalue. Since $\Re w<1$, every paired distance ratio is at least one. In particular $|J_j(w)|\ge1$, including $J_1=1$. The endpoint term $S_0$ is nonzero. For $l=n-1-k$ and $k\ge1$ direct substitution now gives
+\[
+ \frac{S_k}{S_0}=-\frac{v_1}{\bar w-1}
+    \frac{Z(q^kT)}{Z(T)}
+    \frac{\overline{J_k(w)}J_l(w)}{J_{n-1}(w)} .
+\]
+This identifies the comparison still needed at small elliptic ranks. Lower bounds on the three separate determinants do not bound their quotient from above.
+
+\section{A contour bound uniform in genus and rank}
+Write $\M=\sup_{i,j\ge1}v_iv_j/v_{i+j}$. We first show how a single quadratic controls this quantity. Pair the inverse roots using $T^{-g}P(T)$ as a polynomial in $T^{-1}+qT$; a trace $a$ may be complex. Write $N=|q+1-a|$ for one chosen pair and $\gamma=4q/(q+1)^2$. Then
+\begin{equation}\label{split}
+ \M\le \frac{N}{q-1}
+  \exp\!\left(\frac{N}{(q-1)^2(1-q^{-2})}\right)\gamma^{g-1},
+ \qquad N\le2(q+1).
+\end{equation}
+For the chosen pair considered alone, $Z(t)=1+(q+1-a)t/((1-t)(1-qt))$ and $\Re(q+1-a)\ge0$. Hence the moduli of its genus-one masses are nondecreasing. Their supremum is at most the prefactor in \eqref{split}, by multiplying over $t=q^{-s}$, $s\ge2$, and bounding $1+x\le e^x$.
+
+An additional pair $p$ multiplies the modulus of a split ratio ($i\le j$) by
+$q^{-ij}\prod_{s=1}^i|p(q^{-s})/p(q^{-s-j})|$. Indeed the mass recursion gives
+\[
+ v_b=\frac{q^{hb(b+1)/2}\prod_{s=1}^bP(q^{-s})}
+ {\prod_{s=1}^b(1-q^{-s})\prod_{s=1}^{b-1}(1-q^{-s})}.
+\]
+For each inverse root and $s\ge1$, the single radial step costs at most $2/(1+1/q)$, by squaring the factor quotient and maximizing at negative real phase. Thus the additional pair costs at most $\gamma^{ij}\le\gamma$. This proves \eqref{split}, including for conjugate nonreal traces.
+
+Suppose $c=(1-q^{-2})^{-1}$ and $c\M<q-1$. Set $D=c\M/(1-c\M/(q-1))$. Then
+\begin{equation}\label{row}
+ |w_{j,a}|/v_j\le D q^{-j}\quad(a<j),\qquad w_{j,j}=v_j.
+\end{equation}
+Indeed a composition with fixed last part, first part and $p$ internal parts has $p+1$ adjacency denominators. Their total exponent is $j$ plus the sum of the internal parts. Splitting the masses costs at most $\M^{p+1}$. Summing over the internal parts freely (the first part is determined) gives the geometric series for $D$.
+
+Use $|z|=1$ in odd rank. In even rank take $R=|z|\in\{3/4,5/4\}$ for $q\ge2$, or $\{1/2,2\}$ for $q\ge16$. Put $t=rR$ and $J(y)=(1+y)/|1-y|$. Each contour lies strictly between $q^{-1/2}$ and $q^{1/2}$ in the $z$-plane. For $n\ge3$, the singleton of $S_0$ gives $v_m\Pi(z)H(T)$, where $H=P(T)/(1-qT)$ is analytic and zero-free on and inside the outer contour.
+
+For $1\le k\le m/2$, $q^{1+k/2}t\le1$ on these contours (in even rank $k\le n/2-1$). For one reciprocal pair of moduli $b,q/b$, the quotient $|p(q^kT)/p(T)|$ is at most
+\[
+ \frac{(1+q^{k+1}t)(1+q^kt)}{(1+qt)(1+t)} .
+\]
+Indeed the two single-factor maxima occur at negative radial phase, and their product is increasing in $b+q/b$ up to $q+1$, since $q^{k+1}t^2\le1$. For each remaining pair, the same single-factor bound gives the simpler estimate $q^k$, since $q^{1+k/2}t\le1$. Consequently
+\begin{equation}\label{Js}
+ q^{-hk}\left|\frac{(1-T)(1-qT)P(q^kT)}
+ {P(T)(1-q^kT)(1-q^{k+1}T)}\right|
+ \le J(q^kt)J(q^{k+1}t).
+\end{equation}
+
+Let $A$ bound $\max(1,y)/|1-y|$ at all denominator radii $y$ of the two $B$ factors or the endpoint; let $A_-$ bound the same quantity just for the left $B$ factor. Write $J_*$ for an upper bound for the product in \eqref{Js}. The relative error on the comparison contour is at most
+\begin{equation}\label{bound}
+ \frac{AD(1+r/R)}{q-1}
+ +A_-A J_*\,\M\left(1+\frac D{q-1}\right)^2
+                  \frac{n-2}{2}(r^2+t).
+\end{equation}
+For the endpoint sum, use \eqref{row} and bound each reciprocal denominator by $A/(q^{a+1}t)$. Multiplying by $1+Qt$ and summing $a\ge1$ gives the first term. For $l=m-k$ the two $B$ factors divided by $v_k,v_l$ are bounded by
+$A_- t(1+D/(q-1))$ and $Ar^2(1+D/(q-1))/t$.
+The singletons have denominator radii $1/t$ and $Qt$. For the other parts sum $q^{k-a}t$ on the left and $q^{-k-1-a}/t$ on the right, using \eqref{row}. Now multiply by $1+Qt$, use \eqref{Js}, and sum the interior weights, whose total is $(n-2)/2$.
+
+Whenever \eqref{bound} is less than one, Rouché gives the model count on each comparison circle. In even rank $n=2j$ the model has one simple root between the contours. At the outer positive radius $U$ has the sign of $\Pi$, namely $(-1)^j$. At $1$ the central-residue sum of squares gives the opposite sign $(-1)^{j+1}$ \cite[\S2, eq.~(S)]{unified}. Thus the unique root between the contours is real and greater than one. This proves the disk count, including boundary exclusion.
+
+\paragraph{Small split ratios.}
+Take $q\ge2$ and $\M\le 1/1024$. Then $D<2\M$. Use $A=5$, $A_-=2$ and $J_*=81$. In odd rank the radii are nonintegral half powers of $q$; in even rank they are integral powers times $R$ or $R^{-1}$. For the left factor $q^{a-k}/t\ge2$. Thus the indicated gap bounds hold, and each $J$ is at most nine. Also $(n-2)r\le1$ for $n\ge3$, since $n-2\le2^{n/2}$, and $r+R<2$. The sum in \eqref{bound} is less than $8D+810\M(1+D)^2<1$. In \eqref{split}, $N\le(q-1)/2048$ gives $\M\le1/1024$. For a sharper genus bound, the mass of the first pair is at most that for the comparison pair $(1+t)(1+qt)$: in each factor $Z(q^{-j})$ take $N=2(q+1)$. The resulting individual factors are maximized at $q=2$, since they are products of $(1+u)/(1-u)$ at $u=q^{-j},q^{1-j}$, and $2(q+1)/(q-1)$ decreases. At $q=2$ the comparison masses in degrees one through four are $6,30,450/7$ and $(450/7)(51/35)<94$. For $j\ge5$ the sum of the logarithms of the remaining factors is at most
+$6(1/16)/((31/32)(15/16))<1/2$. Thus the first-pair bound is less than $160$. Every additional pair costs at most $4/5$ uniformly: if $ij\ge2$ use $(8/9)^2<4/5$, and if $i=j=1$ the paired radial bound gives $2q/(q^2+1)\le4/5$.
+As $(4/5)^5<1/3$ and $160\cdot1024<3^{11}$, $g\ge56$ suffices.
+
+\paragraph{Large fields.}
+For $q\ge16$, \eqref{split} gives $\M<3$: the prefactor is at most $(34/15)e^{1/6}<3$. Hence $D<4$. Take $A=2$, $A_-=9/8$. The left denominator radii are at least $q^{3/2}$ in odd rank and $q^2/2$ in even rank. The other radii are at most $1/2$ or at least $2$. For the $J$ factors, in odd rank both are at most $5/3$. In even rank $q^k t\le2/q$, so the first is at most $9/7$ and the second at most $3$. Thus $J_*\le4$. Also $(n-2)t/2\le1/128$: for odd ranks the maximum is at $n=3$; for even ranks it is at $n=4$ with $R=2$. Along either parity increasing $n$ by two divides $r$ by $q$. Since $r/R\le1/32$, \eqref{bound} is at most
+\[
+ \frac{8}{15}\frac{33}{32}
+ +9\cdot3\left(\frac{19}{15}\right)^2\frac{33}{32\cdot128}<1.
+\]
+
+\section{Removing the finite initialization in the large-rank bound}
+Assume $g\ge2$, $q\ge2$. The mass calculation in \cite[\S3, eq.~(2)]{unified} gives $v_i v_l/v_{i+l}\le Cq^{-il}$ with $C=2^{16}$. This estimate is analytic: extra pairs cost at most $\gamma^{il}$, so it suffices to bound the genus-two ratio. The numerator factors contribute at most $\exp(4\sum_{s\ge1}2^{1-s})=e^8$ after discarding the radial denominators. The remaining mass prefactor is at most $1/\prod_{s\ge1}(1-2^{-s})^2<16$.
+
+Let $M_b=\sum_{K\models b}(4/3)^{s(K)-1}\prod_{a\in K}v_a/v_b$, where the product runs over parts with multiplicity. For $p+1$ parts the sum of products of distinct-position pairs is at least $p(b-(p+1)/2)\ge pb/2$. The minimum occurs when all but one part are one. Splitting the masses successively and counting compositions gives the closed bound
+\[
+ M_b\le \sum_{p=0}^{b-1}\binom{b-1}{p}
+       \big((4/3)Cq^{-b/2}\big)^p
+       =\big(1+(4/3)Cq^{-b/2}\big)^{b-1}.
+\]
+In particular $M_b\le2^{18(b-1)}$ for all $b$, and $M_b<2^8$ for $b\ge40$, since $(b-1)2^{17-b/2}\le39/8<5$. The total absolute nonsingleton weight relative to $v_b$ is at most $q^{-b}M_b$ by the adjacency denominators.
+
+Take $n\ge48$ and the $3/4,5/4$ contours and odd unit contour. The endpoint error is at most $5(1+5/(4r))q^{-m}M_m$. For an interior term the ratios $|B_k|/v_k$ and $|B_l|/v_l$ are at most $5t q^{k-1}M_k$ and $5M_l$, using the left denominator radius $q^{a-k}/t$. By \eqref{Js}, $(1+Qt)t=t+R^2<5/2$, and $J_*\le81$. Its error is therefore at most $5100 C M_k M_l q^{-k(l-1)}$.
+
+If $l\ge40$, then $M_l<2^8$ and $k(l-1)-(m-2)=(k-1)(l-2)\ge18(k-1)$ absorbs $M_k$. The endpoint and all these interior terms together cost at most
+\[
+  15\cdot 2^8 q^{1-n/2}+5100 C\,2^8 n q^{-(n-3)}<1/4 .
+\]
+Both terms decrease in $q,n$ on this range, and the inequality follows at $(2,48)$. If $l<40$, then $24\le l\le39$, $k\ge47-l\ge8$.
+The closed binomial bound gives $M_k\le2^{14(k-1)}$ and $M_l\le2^{138}$. For the latter, if $24\le l\le34$ use $(l-1)(18-l/2)\le138$, and otherwise use $M_l\le2^{l-1}$. Also
+\[
+ k(l-15)\ge(47-l)(l-15)\ge192
+\]
+by concavity and the two endpoint values. Thus $M_kM_l q^{-k(l-1)}\le2^{-68}$. There are fewer than 40 such terms, giving a total less than $1/4$. This proves the higher-genus tail.
+
+In genus one Proposition~\ref{matrix} gives $|B_m(q^d)|\le8q^{-m-d}$ and the mass bound above gives $v_m<160$. At either full trace root \cite[\S5]{unified} gives $|\cos\theta|\le(n-1)(q+1)r\le3n2^{-n/2}<1/2$, with $qr<1/2$. For clarity, the signed-row estimates of that section, before any interval tests, bound the endpoint and interior errors there by
+\[
+ 2(1+r^{-1})\,8(n-2)q^{-m},\qquad
+ \lfloor n/2\rfloor\,16(1+r)^2\frac{1+qr}{(1-qr)^2}
+           \,160\left(1+\frac8{q-1}\right)^2r .
+\]
+Here $(1+r)^2(1+qr)/(1-qr)^2<2$, since $r\le2^{-24}$ and $qr\le2^{-23}$. The sum is at most
+$(64+16\cdot160\cdot81)n2^{-n/2}<1$ at $n=48$ and decreases thereafter. This excludes the two possible nonreal boundary zeros. Real endpoints and the deformation are handled as in the next section.
+
+\section{An explicit elliptic boundary test}
+Let $g=1$, $P(t)=1+(N-q-1)t+qt^2$ and $0<N<2(q+1)$. Put
+\[
+ \delta_2=N,\qquad
+ \delta_j=N+\frac{(q^{j-1}-q)\delta_{j-1}}{q^{j-1}-1+\delta_{j-1}} .
+\]
+The elliptic mass identity \cite[eqs.~(39),(54)]{ell}, extended by polynomial identity in \cite[\S5]{unified}, gives full trace $Y_*=2-\delta_n$, strictly between $-2\sqrt Q$ and $2\sqrt Q$. The strict bound follows algebraically by induction on $\delta_j<2(1+q^{j/2})$. By reflection any nonreal boundary zero of the half occurs on this quadratic. Real circle zeros are excluded by reflection and the even central-residue sign. Write $\widetilde U(T)=U(T/r)$ and $L=\lfloor(n+1)/2\rfloor$. In $QT^2-YT+1=0$ put
+\[
+ T^{-L}\widetilde U(T)=a_n(Y)+T b_n(Y).
+\]
+Thus $b_n(Y_*)\ne0$ excludes both remaining candidates. The deformation in \cite[\S2]{unified} then proves the count, without a zero-location assumption on the canonical half.
+
+For $n=3$ this obstruction is strictly positive for every $q>1$ and $N>0$,
+\[
+ b_3(Y_*)=\frac{Nq^3}{q-1}(N+q^2+q-2).
+\]
+For $n=4$ set $x=q-1$. The value is
+\[
+ b_4(Y_*)=\frac{Nq^2\sum_{j=0}^{4}d_jN^j}
+ {x^2\{N^2+x(x+2)(x+3)N+x^2(x+2)(x^2+3x+3)\}},
+\]
+where
+\begin{align*}
+ d_0&=x^5(x+2)^2(x^2+3x+3)(x^2+3x+4),\\
+ d_1&=x^4(x+2)(3x^4+22x^3+65x^2+91x+52),\\
+ d_2&=x^2(x+2)(3x^4+21x^3+48x^2+41x+2),\\
+ d_3&=x(x^4+10x^3+29x^2+30x+5),\qquad
+ d_4=x^2+3x+1 .
+\end{align*}
+Here are direct expansion instructions for the identities. Put $p(t)=P(t)$ and $\lambda=v_1^2/((q^2-1)v_2)$. The three compositions in rank three, with the middle weighted by $1/2$, give
+\[
+ \widetilde U_3(t)=v_2\big\{p(t)[1-\lambda-q^2(1-q\lambda)t]
+                     -(q^2-1)\lambda t\, p(qt)/2\big\}.
+\]
+In rank four set $z=q^2t$, $y=v_1v_2/v_3$, $\mu=y/(q^3-1)$ and
+$\eta=\mu(1-\lambda(q^3-1)/(q^2-1))$. Then
+\begin{align*}
+ \widetilde U_4(t)&=v_3\{p(t)A(z)-yt\,p(qt)B(z)\},\\
+ A(z)&=(1-z)(1-qz)-\mu(1-z)(1-q^2z)-\eta(1-qz)(1-q^2z),\\
+ B(z)&=1-qz-\lambda(1-q^2z).
+\end{align*}
+In both ranks $L=2$. Writing $u_i=[t^i]\widetilde U(t)$, the requested coefficient is
+$-QY_*u_0-Qu_1+u_3+(Y_*/Q)u_4$, where $u_4=0$ in rank three. Substitution of the mass and trace recurrences gives the displayed factorizations. Positivity on the entire parameter range is immediate from $x,N>0$.
+
+\section{What remains}
+For the unrestricted theorem, the open step in this approach concerns small fields and intermediate ranks with substantial split ratios. For example, $q=2$, $P=1+2t^2$ gives $v_1^2/v_2=1$, so the geometric majorant leading to \eqref{row} fails its convergence test even for this Weil input. This is an obstruction to the estimate, and the all-parameter theorem of \cite{unified} still applies. The determinant identity retains the signs discarded in that estimate. To finish this route one needs a bound after deconvolving by $\tau$ and combining the two $B$ factors at the spectral arguments in the canonical half. The positive polynomial obstruction in genus one suggests a different possibility: an all-degree sign formula for $b_n(2-\delta_n)$.
+
+\paragraph{Provenance.} OpenAI Codex developed this follow-up under the direction of Christopher D. Long. The symbolic and computational cross-checks accompanying the note are supplementary. The arguments above use the displayed identities and inequalities. No independent human review is claimed. This note uses \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{WZ} L.~Weng and D.~Zagier, Higher-rank zeta functions and $\mathrm{SL}_n$-zeta functions for curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 6398--6408. \href{https://doi.org/10.1073/pnas.1912501117}{doi:10.1073/pnas.1912501117}.
+\bibitem{ell} L.~Weng and D.~Zagier, Higher-rank zeta functions for elliptic curves, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 4546--4558. \href{https://doi.org/10.1073/pnas.1912023117}{doi:10.1073/pnas.1912023117}.
+\bibitem{unified} C.~D.~Long (contributor), \emph{An annulus theorem and the canonical half-sum for Weng's higher-rank zeta functions}, 2026. \href{https://hexagonmath.org/abs/2612.00498v1}{Hexagon 2612.00498v1}.
+\end{thebibliography}
+\end{document}
