@@ -1,0 +1,1374 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{215274}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,pdfauthor={Research working note},pdftitle={Extensions of Weng's higher-rank Riemann hypothesis}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\title{\bfseries Extensions of Weng's higher-rank\\ Riemann hypothesis over finite fields}
+\author{Research working note}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which parts of the endpoint theorem for $\mathrm{SL}_n$ survive a change of parabolic, and what further information is already present in the geometric zeta function? The short-node parabolic of $\mathrm{Sp}_4$ has simple zeros on the critical circle in every positive genus. The Hermitian quartic gives exact off-circle zeros for the middle node of $A_3$, the long node of $C_2$, and both nodes of $G_2$. For the geometric zeta, a rank-two spectrum determines the ordinary Weil polynomial, and sufficiently high rank recovers it even from a single normalized central value. A finite Toeplitz matrix detects every reciprocal pair off the circle. A nonintegral trace and an explicit failure under quadratic base change obstruct two proposed cohomological interpretations. Ordered frames determine the full degree-zero distribution of sections of semistable bundles. We also obtain an all-degree mass asymptotic, a criterion for eventual interlacing, and higher-rank statistics with the ordinary trace distribution in several precise limits.
+\end{abstract}
+\tableofcontents
+\section{Scope and dependence on the geometric RH}
+Let $X/\mathbb F_q$ be smooth, projective and geometrically connected, of genus $g$. Write
+$P_X(T)$ for the constant-one numerator of its ordinary zeta function, $N_m=\#X(\mathbb F_{q^m})$, and $P_{X,n}(T)$ for the geometric rank-$n$ numerator in $T=q^{-ns}$. Set
+\[
+ Q=q^n,\quad r=Q^{-1/2},\qquad
+ C_n(T)=\frac{P_{X,n}(T)}{P_{X,n}(0)}
+       =\prod_{a=1}^{2g}(1-\omega_aT),\qquad
+ Z_{X,n}(T)=\frac{P_{X,n}(T)}{(1-T)(1-QT)}.
+\]
+The input for $g\ge3$ is Theorem~1.1 of the submitted preprint \cite{LongRH}: $|\omega_a|=\sqrt Q$, with simplicity for every $n\ge2$. Statements using this theorem or its estimates inherit its preprint status. For the formal power-sum bounds in positive genera outside this range, the elliptic theorem is \cite[Theorem~7]{WZelliptic} and the all-rank genus-two result is the preprint \cite{Graham}. Rank one is the ordinary Weil theorem \cite{Weil}. Results on bundle masses below use the established mass formula and extensions of bundles directly. Group counterexamples use only the ordinary zeta of one explicit curve and the defining Weyl periods. No human verification of these follow-up arguments is claimed.
+
+The analysis uses three limits with different answers. Increasing rank at fixed curve leads to $2g$ equally spaced angles. Increasing field size at fixed rank transfers fluctuations of the ordinary Frobenius trace. Increasing the degree of a field extension of a \emph{fixed} curve raises its ordinary Frobenius eigenvalues to powers, but in general its higher-rank eigenvalues fail this compatibility. All three statements admit explicit tests below.
+
+
+\section{Which maximal parabolics satisfy the circle theorem?}
+
+For a smooth projective curve over a finite field, Weng and Zagier
+identify the geometric pure rank-$n$ zeta with the group zeta for
+$(\mathrm{SL}_n,P_{n-1,1})$
+(\href{https://doi.org/10.1073/pnas.1912501117}{Theorem~1}).
+The period, the residues and the factors clearing their zeta denominators
+in their \S2, (6)--(8), are unchanged by an isomorphism of marked
+based root systems. Indeed this just reindexes the Weyl group, simple
+roots and coroots in their products and carries the distinguished
+fundamental weight to the distinguished fundamental weight. Diagram
+reversal therefore gives the same result for $P_{1,n-1}$, and split
+centrally isogenous semisimple groups have the same normalized group
+zeta under this root-system convention. This includes the $A_1$ cases
+$\mathrm{Sp}_2$ and split $\mathrm{SO}_3$. In type
+$D_3=A_3$ it covers the two spinor parabolics of split
+$\mathrm{Spin}_6$ and its split orthogonal quotient: these correspond
+to the two endpoint nodes of $A_3$. The parabolic of isotropic lines
+corresponds to the middle node. In type $B_2=C_2$ the identification
+respects long and short roots and supplies no identification with
+$A_n$. An equality of unmarked Weyl groups alone does not preserve
+the marked coroot data in the period.
+
+\paragraph{An off-line zero for $P_{2,2}$.}
+Take the smooth Hermitian quartic $X:x^4+y^4+z^4=0$ over $\mathbb F_9$.
+The norm $t\mapsto t^4$ to $\mathbb F_3$ has fiber sizes $1,4,4$.
+This gives $24$ affine and four infinite points. Since the genus is
+three, Weil's bound is attained and the ordinary numerator is
+$(1+3Y)^6$. Its completed zeta in the variable $Y$ is
+\[
+ L(Y)=\frac{(1+3Y)^6}{Y^2(1-Y)(1-9Y)}.
+\]
+For the group period use the original coordinate $u$ in
+\href{https://arxiv.org/abs/1202.3183v2}{Weng, \S2.2, Main Definitions~2--3}.
+For $P_{2,2}$ the omitted root is $\alpha_2$,
+$\rho_P=(\alpha_1+\alpha_3)/2$ and
+$c_P=2\langle\omega_2-\rho_P,\alpha_2^\vee\rangle=4$.
+The functional equation in Theorem~4 sends $u$ to $-4-u$.
+Thus the critical circle in $t=9^{-u}$ is $|t|=81$, or
+$\Re(s)=1/2$ in $s=1+u/4$.
+
+Here are details of an exact double-residue computation. They also
+specify the signs well enough to reproduce the example from the defining
+Weyl sum. Set $v_1=v_3=e$, $v_2=t$. For $i<j$ put
+$Y_{ij}=9^{i-j}\prod_{i\le k<j}v_k$, and set $Y_{ji}=Y_{ij}^{-1}$.
+For each $w\in S_4$ form
+\[
+ A_w(e,t)=\prod_{d=1}^3\frac{1}{1-9Y_{w^{-1}(d),w^{-1}(d+1)}}
+ \prod_{\substack{i<j\\w(i)>w(j)}}\frac{L(Y_{ij})}{L(Y_{ij}/9)}.
+\]
+This substitutes $\lambda=\rho+\sum s_i\omega_i$,
+$9^{-s_1}=9^{-s_3}=e$, $9^{-s_2}=t$ in Main Definition~2.
+When $9<t<10$, every root involving $\alpha_2$ has nonzero marked
+exponent and its factors have no singularity at $e=1$: any such positive
+rational pole requires $t$ to be an integral power of 9. The remaining
+positive roots are the two isolated simple roots $\alpha_1,\alpha_3$.
+For either unmarked coordinate, a rational denominator can contribute
+a simple pole if $w\alpha_i$ is a positive simple root; a zeta numerator
+can contribute a simple pole if $w\alpha_i<0$. These cases are
+disjoint. All zeta-denominator zeros are excluded because $L(Y)$ has
+no positive real zero. This justifies multiplication by
+$(e-1)^2$ and passage to the diagonal: the limit agrees with the
+iterated residue in the two $s_i$ coordinates up to the positive factor
+$(\log9)^2$. It also proves continuity in $9<t<10$.
+
+In the $u$-dependent factors the crossing roots
+$e_i-e_j$, $i\le2<j$, have respective heights $1,2,2,3$.
+For the $14$ contributing permutations, the triples of inversion
+counts at heights $(1,2,3)$, followed by their frequencies, are
+$(0,0,0):4$, $(0,1,1):4$, $(1,2,1):4$, $(0,0,1):1$,
+and $(0,2,1):1$. By the maximum-over-permutations definition in
+Weng--Zagier (6), the clearing exponents are one at heights $3,4$
+and zero at all other heights.
+The remaining clearing factors are constant and nonzero.
+It is therefore enough to compute
+\[
+ B(t)=L(t/9^3)L(t/9^4)\sum_{w\in S_4}
+                   \lim_{e\to1}(e-1)^2 A_w(e,t).
+\]
+The clearing factors are finite and positive throughout the interval.
+The signs from the 24 permutations, of which 14 contribute a nonzero
+double residue, are
+\[
+\begin{aligned}
+ B(181/20)
+ &=\frac{874419005929104364618776363322502064783238546984432}
+ {1404936285716983196269646325481705419414375}>0,\\
+ B(19/2)&=
+ -\frac{791095199212654365457075080625234869190400}
+ {2016027420260619766950611764909569}<0 .
+\end{aligned}
+\]
+The accompanying \texttt{check\_sl4\_middle.py} evaluates these
+fractions using integer and rational arithmetic. For example the
+leading order and coefficient of $1-ce^m$ at $e=1$ are $(0,1-c)$ for
+$c\ne1$ and $(1,-m)$ for $c=1$ and $m\ne0$. Multiplication and
+division of these pairs give the required double residues directly.
+There is a zero in $(181/20,19/2)$ and its reflection has
+$t'=9^4/t$. Neither lies on $|t|=81$. This disproves the assertion
+that all maximal parabolics satisfy the same finite-field circle
+theorem. Weng's Conjecture~9(2) in the cited paper concerns the pure
+geometric rank zeta, which is the endpoint case.
+
+\paragraph{Persistence in odd-degree extensions.}
+For every positive odd integer $d$, the same curve over $\mathbb F_{9^d}$
+also gives off-critical zeros. Indeed, put $b=3^d$, $q=b^2$. The six
+ordinary Frobenius eigenvalues become $(-3)^d=-b$, so the completed
+ordinary zeta is now $L(Y)=(1+bY)^6/[Y^2(1-Y)(1-qY)]$.
+In the calculation just made, replace $9$ by $q$ throughout. With
+$t_-=q+q^{-2}$ and $t_+=q+q^{-1}$, the two resulting values of $B$
+belong to $\mathbb Q(b)$. Write each as $A(b)/C(b)$ in lowest terms
+with monic denominator. The exact checks are
+\[
+\begin{array}{c|cc|cc}
+ t&\deg A&\deg C&\text{coefficients of }A(x+3)&
+                         \text{coefficients of }C(x+3)\\ \hline
+ t_-&126&108&\text{all positive}&\text{all positive}\\
+ t_+&106&88&\text{all negative}&\text{all positive}.
+\end{array}
+\]
+The accompanying \texttt{check\_sl4\_family.py} verifies every
+coefficient over $\mathbb Q$. It keeps exactly the permutations with
+$w\alpha_i\in\Delta\cup\Phi^-$ for $i=1,3$. In taking the residue
+each unmarked simple root mapped to a positive simple root contributes
+a rational pole, and each mapped to a negative root contributes a
+zeta pole. Relative to the former, the latter has coefficient
+$(1+b)^6/((q-1)L(q^{-2}))$. All other factors can be evaluated
+directly. This gives the two table entries by operations in the
+one-variable rational function field.
+Since $b\ge3$, the signs are opposite. No power of $q$ lies between
+$t_-$ and $t_+$, and $t_+<q^2$, the critical radius. The intermediate
+value theorem proves the assertion for every such extension.
+
+\subsection{Symplectic and exceptional counterexamples}
+On the same genus-three curve over $\mathbb F_9$, a computation with
+the based Euclidean root systems gives the following additional
+pole-free sign changes. The marked root is numbered in the order
+shown below. A listed pair $(k,h)$ contributes a single clearing
+factor $L(t^k/9^h)$; constant factors are suppressed.
+\[
+\begin{array}{c|c|c|c|c|c}
+ (\Phi,p)&c_P&|W|&\#\text{ surviving}&
+       (k,h)&\text{interval in }t\\ \hline
+ (C_2,2)&3&8&6&(1,3),(2,4)&(181/20,453/50)\\
+ (G_2,1)&5&12&8&(1,5),(2,6)&(8101/100,8103/100)\\
+ (G_2,2)&3&12&8&(1,3),(2,4),(3,6)&(901/100,91/10)
+\end{array}
+\]
+In each row the cleared residue is strictly positive at the left
+endpoint and strictly negative at the right one. Each interval is
+strictly below the critical radius $9^{c_P/2}$. The roots obtained
+are positive real roots in the $t$-coordinate; each has a distinct
+off-critical reciprocal partner under $t\mapsto9^{c_P}/t$.
+
+For verification, take the simple roots of $C_2$ to be
+$(1,-1),(0,2)$ and those of $G_2$ to be $(1,-1,0),(-2,1,1)$.
+In each case the first root is short. In rank two,
+$c_P=2-\langle\alpha_{3-p},\alpha_p^\vee\rangle$.
+Generate the Weyl group by the two reflections in the Euclidean
+simple roots and construct their coroots as
+$\alpha^\vee=2\alpha/(\alpha,\alpha)$.
+For a coroot $v=\sum c_i\alpha_i^\vee$ put
+$k=c_p$, $h=\sum c_i$, $Y_v=t^k9^{-h}$.
+The surviving Weyl elements have
+$w\alpha_{3-p}\in\Delta\cup\Phi^-$.
+Each ordinary rational denominator, indexed by
+$v=w^{-1}\alpha_i^\vee$, contributes $(1-9Y_v)^{-1}$.
+Each inverted positive coroot contributes $L(Y_v)/L(Y_v/9)$.
+Remove the transverse singular factor with $v=\alpha_{3-p}^\vee$;
+its normalized residue is $1$ for a rational denominator, and
+$4^6/(8L(9^{-2}))$ for a zeta ratio. These rules are the
+one-transverse-coordinate version of the preceding calculation,
+with the common factor $1/\log(9)$ omitted.
+The program \texttt{check\_weyl\_residues.py} takes the defining
+maximum of the missing zeta exponents, evaluates the resulting sum
+by fractions, and checks singularities throughout each interval.
+On the positive axis $L$ never vanishes, and the only locations to
+test for a factor involving $t$ have $t^k=9^a$, with integral $a$
+from its indicated shift; clearing factors introduce no new candidate
+locations beyond these shifts. The program compares integer powers
+of the rational endpoints to each such value.
+
+For split $\mathrm{Sp}_4$ this establishes a counterexample at the
+long node, the Lagrangian parabolic. Under $C_2=B_2$ this is also a
+counterexample for the long-node (isotropic-line) parabolic of split
+$\mathrm{SO}_5$. The calculation treats both maximal parabolics of
+$G_2$. Other interior nodes in type $A$ and higher-rank classical and exceptional systems require separate arguments.
+
+\paragraph{An independent count of off-circle zeros.}
+A second calculation in the simple-coroot basis forms the reduced rational function in $t$ before testing any signs. For each rank-two example set $t=3^{c_P}z$, and for the reduced reciprocal numerator $f(z)$ of degree $2s$ compute $R(x)$ from $f(z)=z^s R(z+z^{-1})$, up to a constant. The recurrence for $z^j+z^{-j}$ has initial values $2,x$ and next value $xD_j-D_{j-1}$. The exact counts below use polynomial Euclidean division and real-root counting. The script \texttt{check\_trace\_polynomials.py} also verifies coprimality after reduction, squarefreeness and nonvanishing at $x=\pm2$.
+\[
+\begin{array}{lrrrr}
+ \text{marked node}&s&\#\{x\in[-2,2]\}&\#\{x\in\mathbb R\}&
+ \#\{z:|z|\ne1\}\\ \hline
+ C_2\text{ short}&3&3&3&0\\
+ C_2\text{ long}&9&7&9&4\\
+ G_2\text{ short}&9&7&9&4\\
+ G_2\text{ long}&18&13&16&10
+\end{array}
+\]
+Every trace root outside the real interval contributes two off-circle zeros, including each nonreal trace root. This verifies the counterexamples independently of the real sign changes.
+
+\paragraph{The split groups $\mathrm{SO}_7$ and $\mathrm{Sp}_6$.}
+For the same Hermitian quartic, each maximal parabolic of $B_3$,
+and the last two maximal parabolics of $C_3$, have an off-circle
+positive real zero. Number the nodes along the chain, starting at the
+end opposite the double bond. With $r=9^{c_P/2}$ the critical radius,
+the following table gives exact data for each marked group. Each
+listed clearing factor has exponent one. The cleared period is
+strictly positive at $t_-$ and strictly negative at $t_+$.
+\[
+\begin{array}{c|r|r|r|l|l}
+ (\Phi,p)&c_P&r&\#\text{ surviving}& (k,h)\text{ in the normalizer}
+       &(t_-,t_+)\\\hline
+ (B_3,1)&5&243&16&(1,5),(2,6)&(81.001,81.01)\\
+ (B_3,2)&4&81&22&(1,3),(1,4),(2,6)&(9.1,10)\\
+ (B_3,3)&6&729&18&(1,4),(1,6)&(81.001,81.01)\\
+ (C_3,2)&5&243&22&(1,4),(1,5),(2,6)&(9.01,9.1)\\
+ (C_3,3)&4&81&18&(1,4),(2,6)&(9.00001,9.0001)
+\end{array}
+\]
+Both Weyl groups have order $48$. Use simple roots $e_1-e_2,e_2-e_3$,
+followed by $e_3$ for $B_3$ and $2e_3$ for $C_3$. The shift is
+$c_P=2-\langle 2\rho_{\rm Levi},\alpha_p^\vee\rangle$, where
+$2\rho_{\rm Levi}$ sums the \emph{roots} of the positive Levi system.
+For the residue computation use \emph{coroots} throughout. At a fixed
+$t$ in any displayed interval, a rational Weyl factor with zero
+marked coefficient has a pole only at coroot height one, hence only
+at a positive simple Levi coroot. The same holds for the numerator
+of each inversion ratio on a Levi coroot: its height is positive,
+and for height $h\ge2$ one retains the finite nonzero constant
+$L(9^{-h})/L(9^{-h-1})$. The two transverse hyperplanes therefore
+have only ordinary individual simple poles. Their factors cannot
+coincide in a rational and an inversion factor for the same Levi
+simple root $\beta$, since $w\beta$ would have to be both positive
+simple and negative. Within each list the coroot indices are distinct.
+Consequently a term survives precisely when both Levi simple coroots
+supply a pole; its double residue is their product times the
+evaluation of every remaining factor. This justifies either order
+of residues, including for nonorthogonal Levi simple roots.
+All potential poles from factors with nonzero marked coefficient
+are tested as in the rank-two computation. The code
+\texttt{check\_rank3\_periods.py} checks continuity throughout
+each closed interval by exact integer-power comparisons, computes
+both signs by fractions, and verifies $t_+<r$. Thus each
+sign change gives a genuine zero off the critical circle. This
+leaves the isotropic-line parabolic of $C_3$ open.
+
+For the middle node of $B_3$ there is a second disjoint bracket,
+$(9.0001,9.001)$, with endpoint signs $(-,+)$. Both exact implementations
+check it. The two sign changes below $r=81$ and their two reflected
+partners give at least four distinct off-circle zeros for this parabolic.
+
+\paragraph{Number-field comparison.}
+Weng proved RH in rank two over general number fields; Hayashi
+derived the formula and gave another proof
+(\href{https://arxiv.org/abs/math/0412009}{Weng} and
+\href{https://doi.org/10.1016/j.jnt.2006.12.007}{Hayashi}).
+For the rational number field, Ki proved full RH and simplicity for
+the ten marked examples corresponding to $\mathrm{SL}_n$
+($2\le n\le5$), $\mathrm{Sp}_4$, and $G_2$, including each maximal
+parabolic up to diagram symmetry
+(\href{https://doi.org/10.1093/imrn/rnp220}{H.~Ki, IMRN 2010}).
+Ki, Komori and Suzuki's general Chevalley-group theorem over
+$\mathbb Q$ gives all but finitely many zeros simple on the critical
+line under their volume hypothesis
+(\href{https://arxiv.org/abs/1011.4583}{Theorem~1.1}).
+The $P_{2,2}$ example above shows a difference over the two global
+fields for the very same marked root system. It also shows why the
+endpoint composition proof cannot establish a general reductive-group
+or arbitrary-parabolic RH over finite fields.
+
+
+
+\subsection{The short-node symplectic zeta}
+\label{sec:c2short}
+Let $X/\mathbb F_q$ be a smooth projective geometrically connected curve
+of genus $g$, with ordinary Weil numerator $P(0)=1$. Consider split
+$\mathrm{Sp}_4$ with the maximal parabolic stabilizing an isotropic line.
+Use the simple roots $(1,-1),(0,2)$, marking the first. The corresponding
+coroot system has positive vectors $(1,0),(0,1),(1,1),(1,2)$ in its
+simple-coroot basis. Its reflection constant is $c_P=4$. For Weng's
+residue coordinate $u$ put $t=q^{-u}$, $T=t/q^4$, and $z=q^2T$.
+Thus the critical line corresponds to $|z|=1$.
+
+\paragraph{Theorem.} If $g\ge2$, the short-node group zeta has exactly
+$2g$ distinct numerator zeros in the $z$-plane. All lie on $|z|=1$ and
+none is real. Its only poles in $\mathbb C^\times$ are the two simple
+poles at $z=q^{\pm2}$.
+
+\paragraph{The six residues.}
+Write $h=g-1$ and $L(Y)=Y^{-h}P(Y)/[(1-Y)(1-qY)]$, so
+$L(Y)=L(1/(qY))$. A rational factor indexed by $(k,j)$ means
+$d_{k,j}=1-q^{1-j}t^k$. Removing the common residue-coordinate scalar,
+the contribution of an inverted Levi simple root is
+\[
+ m=\frac{P(1)}{(q-1)L(q^{-2})}=(q^2-1)\lambda,\qquad
+ \lambda=q^{-g-1}\frac{P(q^{-1})}{P(q^{-2})}.
+\]
+The powers of the regularizing zeta factors in the Weyl period
+telescope: the required common factor is $L(t/q^4)$. After this
+multiplication, each surviving row has the form
+$m^e L(t/q^j)/\prod d_{k,a}$ as follows:
+\[
+\begin{array}{c|c|c|l}
+ w&e&j&(k,a)\\\hline
+ 1&0&4&(1,1)\\
+ s_2&1&4&(1,3),(0,-1)\\
+ s_1s_2&1&3&(-1,-3),(1,2)\\
+ s_2s_1s_2&1&2&(1,1),(-1,-2)\\
+ s_1s_2s_1&0&1&(-1,-3)\\
+ w_0&1&1&(-1,-1),(0,-1)
+\end{array}
+\]
+For example, the coroot reflections act by $(a,b)\mapsto(b-a,b)$
+and $(a,b)\mapsto(a,2a-b)$ respectively. For each word take the
+images under $w^{-1}$ of the two simple coroots in the rational factors,
+and one ratio $L(t^a/q^{a+b})/L(t^a/q^{a+b+1})$ for each positive
+$(a,b)$ inverted by $w$. The $(0,1)$ pole must occur in one of these
+two lists, giving, respectively, $1$ or $m$ in its residue.
+This also shows directly why $s_1$ and $s_2s_1$ contribute zero.
+
+The last three rows are the images of the first three in a suitable
+order under $T\mapsto T'=1/(q^4T)$. Indeed, by the rows above and the
+functional equation of $L$, the full sum is $G(T)+G(T')$ with
+\[
+ G(T)=L(T)\left(\frac1{1-q^4T}-\frac{\lambda}{1-q^2T}\right)
+       +\frac{m L(qT)}{(1-1/T)(1-q^3T)} .
+\]
+Set $D(T)=\prod_{j=0}^4(1-q^jT)$. Clearing the first half gives
+$T^hD(T)G(T)=U(z)$, where
+\[
+\begin{split}
+ U(z)={}&P(z/q^2)(1-qz)\big[(1-z)-\lambda(1-q^2z)\big]\\
+        &-m q^{-g-1}z(1-q^2z)P(z/q).
+\end{split}
+\]
+Since $D(T')=-q^{-10}T^{-5}D(T)$, the cleared full numerator is
+\[
+ H(z)=U(z)-z^{2g+3}U(1/z).
+\]
+In particular this formula retains all three potential interior
+denominator factors before their cancellation.
+
+\paragraph{Bounds for the residue.}
+Put $\rho=q/(q-\sqrt q+1)^2$. For $|z|=1$, pairing the factors of $P$,
+or bounding them one at a time, gives
+\[
+ \left|\frac{P(z/q)}{P(z/q^2)}\right|\le(q\rho)^g,
+ \qquad 0<\lambda\le\rho^g/q .
+\]
+Indeed the maximum of $|1-\omega/\sqrt q|/|1-\omega/q^{3/2}|$ on
+$|\omega|=1$ is $q/(q-\sqrt q+1)$, attained at $-1$.
+The function $\rho=(\sqrt q-1+1/\sqrt q)^{-2}$ is decreasing for
+$q\ge2$, so $\rho<4/5$, and for $q\ge3$ we have $\rho<3/5$.
+Also $\rho\le16/(9q)$ because $1-x+x^2\ge3/4$.
+We will use
+\[
+  \lambda<3/10 \quad(q=2),\qquad
+  (1+q^2)\lambda<1 \quad(q\ge3).                       \tag{*}
+\]
+For $q\ge4$ the second inequality follows for every $g\ge2$ from
+$(1+q^2)\rho^2/q\le(256/81)(q^2+1)/q^3<1$.
+For $q=2,3$ and $g\ge3$, use the respective bounds $\rho<4/5,3/5$.
+For $g=2$, the canonical degree-two morphism to $\mathbb P^1$
+gives $\#X(\mathbb F_q)\le2(q+1)$. Write
+$P(Y)=\prod_{i=1}^2(1-a_iY+qY^2)$. The average of the $a_i$ is at
+least $-(q+1)/2$. With $f(a)=q(q+1-a)/(q^2+q^{-1}-a)$,
+the function $\log f$ is decreasing and concave on the Hasse interval
+$[-2\sqrt q,2\sqrt q]$, since $q+1<q^2+q^{-1}$. Jensen's inequality
+bounds $\lambda=q^{-3}f(a_1)f(a_2)$ by $9/32$ at $q=2$ and by
+$q^{-3}(27/17)^2$ at $q=3$, proving both assertions.
+
+\paragraph{The disk count.}
+The first line of $U$ has exactly one zero in $|z|<1$, the root $1/q$.
+Indeed $P(z/q^2)$ has no zeros there, and $|1-q^2\lambda|<1-\lambda$
+by $(*)$ and $(1+q^2)\lambda<2$ at $q=2$.
+On the boundary, write $V=(1-z)/(1-q^2z)$. We claim
+\[
+       |1-qz|\,|V-\lambda|\ \ge\ (q-1)\lambda.            \tag{**}
+\]
+The identity $|V-\lambda|^2=\lambda^2+
+[1-(1+q^2)\lambda]|V|^2$ proves this for $q\ge3$.
+For $q=2$ put $x=1-\Re z$. The difference of the squared sides of
+$(**)$ equals $2xB(x)/[(q^2-1)^2+2q^2x]$ with
+\[
+ B(x)=q\lambda^2[(q^2-1)^2+2q^2x]
+      +[1-(1+q^2)\lambda][(q-1)^2+2qx].
+\]
+The affine function $B$ has $B(0)=18\lambda^2-5\lambda+1>0$.
+At $x=2$, the unsquared inequality reads
+$3(2/5-\lambda)\ge\lambda$, which follows from $(*)$.
+This proves $(**)$ throughout $0\le x\le2$.
+
+The ratio of the modulus of the second line of $U$ to that of the
+first is therefore bounded on the circle by
+\[
+   \frac{(q^2-1)\lambda q^{-g-1}(q\rho)^g}{(q-1)\lambda}
+   =\frac{q+1}{q}\rho^g
+   <\tfrac32(4/5)^2<1.
+\]
+Rouch\'e's theorem shows that $U$ has exactly one zero in the unit
+disk and none on its boundary.
+
+\paragraph{The three cancellations.}
+The polynomial $H$ has degree $2g+3$, since $U(0)=1-\lambda>0$
+and $\deg U\le2g+2$. On the unit circle the continuous phase
+$(2g+3)\theta-2\arg U(e^{i\theta})$ winds $2g+1$ times by the
+argument principle. Each full turn supplies a distinct solution of
+$H(e^{i\theta})=0$, so $H$ has at least $2g+1$ distinct unit zeros.
+Using $P(1)=q^gP(1/q)$ in the displayed formula for $U$ gives
+\[
+ U(q)=(q-1)(q^2-1)P(1/q),\qquad
+ U(1/q)=m q^{-g-2}(q-1)P(q^{-2}).
+\]
+The formula for $m$ now gives $U(q)=q^{2g+3}U(1/q)$, so $H$
+also vanishes at $q$ and $1/q$. The degree is exhausted. Every
+zero is simple, including the forced root $H(1)=0$, while
+$H(-1)=2U(-1)\ne0$. Cancelling the three roots $q,1,1/q$ from
+$D(z/q^2)$ proves the theorem.
+
+
+\paragraph{The elliptic short node.}
+The same short-node conclusion holds for $g=1$. In the six-term identity above take $P(y)=1-a y+q y^2$, with $|a|\le2\sqrt q<q+1$, and $\lambda=(q+1-a)/(q^3-aq+1)$. After removing the three displayed linear factors and normalizing the constant coefficient, the polynomial is $1+c z+z^2$. Put $D=q^2(q^2+q-a)>0$. Expansion gives
+\begin{align*}
+ D(2-c)&=(a+q+1)(q^3-q^2+2q-a),\\
+ D(2+c)&=a^2-a(q^3+3q^2+q-1)+3q^4+4q^3-q^2-2q .
+\end{align*}
+The first product is strictly positive. The second expression is bounded below by $(q+1)^2(2q^2-4q+1)>0$ using $a^2\ge0$ and $a\le q+1$. Thus $-2<c<2$ and the roots are distinct, nonreal and on the unit circle. Together the two arguments cover every positive genus.
+At genus zero $P=1$ and $\lambda=1/q$. The same three cancellations exhaust the cubic $H$ since its leading coefficient is $-(1-\lambda)\ne0$. The reduced group zeta has no zero in $\mathbb C^\times$.
+
+
+\section{Formal point counts, positivity and cohomological obstructions}
+For $m\ge1$ write $S_{n,m}=\sum_a\omega_a^m$ and $L_{n,m}=Q^m+1-S_{n,m}$. The latter are the logarithmic coefficients of $Z_{X,n}(T)/P_{X,n}(0)$, in the convention $\log Z=\sum_{m\ge1} L_{n,m}T^m/m$ for the normalized series.
+The triangle inequality gives
+\[
+ |L_{n,m}-(Q^m+1)|=|S_{n,m}|\le2g Q^{m/2}.
+\]
+For real reciprocal numerators equality requires all $(\omega_a/\sqrt Q)^m$ to have the same value $+1$ or $-1$. With $2g$ distinct roots equality is impossible for $1\le m<2g$. Simplicity also gives $0<C_n(\pm r)<4^g$, since each conjugate pair contributes $2\mp2\cos\theta$ and a reciprocal polynomial of even degree has even multiplicity at $z=\pm1$ after scaling. Thus both endpoints are nonzero for $g\ge3$ and every $n\ge2$. The value at $T=r$ of the uncompleted zeta is strictly negative. Rank one can have a central zero, for example after an even extension of the Hermitian quartic.
+
+\begin{proposition}[A finite test for the circle theorem]
+Consider any real reciprocal normalized numerator of degree $D=2g$ with the above functional equation and nonzero constant term. Let $\lambda_a=\omega_a/\sqrt Q$, $m_k=D^{-1}\sum_a\lambda_a^k$ for $k\in\mathbb Z$. The Hermitian matrix $T=(m_{i-j})_{0\le i,j<D}$ has exactly one negative eigenvalue for each distinct unordered off-circle pair $\{\lambda,1/\bar\lambda\}$. It is positive semidefinite exactly when all roots have the predicted modulus. Positive definiteness is equivalent to RH with simple roots.
+\end{proposition}
+\begin{proof}
+Index the distinct nodes by $\nu$, let $d_\nu$ be their multiplicities, and let $\sigma$ be the involution $\lambda_{\sigma(\nu)}=1/\bar\lambda_\nu$. The Vandermonde matrix $V_{i\nu}=\lambda_\nu^i$ has full column rank. One has
+\[
+ D T=V\,\operatorname{diag}(d_\nu)\Pi_\sigma V^*,\qquad
+ (\Pi_\sigma)_{\nu\mu}=\mathbf{1}_{\mu=\sigma(\nu)} .
+\]
+A fixed point gives one positive eigenvalue in the middle form. Each transposition gives one positive and one negative eigenvalue since the exchanged multiplicities agree. Full column rank preserves this inertia and adds only null directions. Under RH the corresponding truncated matrices of size $d+1$ have rank $\min(d+1,\#\{\lambda_\nu\})$ by Vandermonde independence.
+\end{proof}
+
+There is a rational version requiring only the weighted bundle counts. Conjugating $DT$ by the positive diagonal matrix with entries $Q^{i/2}$ on both sides gives entries $Q^{\min(i,j)}S_{n,|i-j|}$, with $S_{n,0}=2g$; Newton's identities compute these from $C_n$. Thus a single matrix of order $2g$ suffices even without assuming RH. An independent geometric positivity proof would have to establish the signs of this explicit form by geometric means. The Gram factorization at known unit roots alone cannot supply that additional input.
+
+\begin{proposition}[Rank-two inversion and failure of base change]
+At every field size, the pure rank-two spectrum and $(q,g)$ determine $P_X$. For $g\ge2$,
+\[
+ S_{2,1}=1-N_1+q^{1-g}\notin\mathbb Z,\qquad
+ S_{2,2}(X)-S_{2,1}(X_{\mathbb F_{q^2}})
+   =2(q-1)q^{1-g}(N_1-q-1).
+\]
+\end{proposition}
+\begin{proof}
+Let $\delta=q^{1-g}$ and $p_i=[T^i]P_X$. The rank-two special uniformity formula (\cite{MR,WZ}, equivalently the rank-two identity in \cite{LongRH}) is
+\[
+ (1-qT)C_2(T)=P_X(T)-\delta T P_X(qT).
+\]
+The left side is known from the zero spectrum since $C_2(0)=1$. Recursively $p_0=1$ and
+$p_j=[T^j]((1-qT)C_2(T))+\delta q^{j-1}p_{j-1}$ recover the coefficients.
+In particular $[T]C_2=p_1+q-\delta=N_1-1-\delta$.
+Applying Newton's second identity gives
+\[
+ S_{2,2}=p_1^2-2p_2-q^2+\delta^2+2(q-1)\delta p_1 .
+\]
+On the quadratic extension the rank-two first trace is
+$1-N_2+\delta^2=p_1^2-2p_2-q^2+\delta^2$, as claimed.
+\end{proof}
+For the Hermitian quartic $q=9$, $N_1=28$, the discrepancy is $32/9$. A rational sum of algebraic integers is an integer. The first obstruction therefore rules out these unnormalized inverse roots as the eigenvalues of an ordinary integral Frobenius characteristic polynomial, in particular an untwisted smooth proper cohomological summand with integral eigenvalues \cite{Deligne}. The second obstruction even rules out a putative assignment with the usual Frobenius power rule for every extension. The search for a geometric explanation can still allow rational weights, denominators or dependence on the specified base field. None of these possibilities on its own proves the positivity of the matrix.
+
+The failure of the Frobenius power rule in fact occurs for \emph{every} positive-genus curve in rank two. Let $j\ge1$ be the first index with $p_j\ne0$, so $j\le2g$. The first rank-two trace actually obtained over $\mathbb F_{q^m}$ is $V_m=1-N_m+\delta^m$. Its formal characteristic series is
+\[
+ G(T)=\exp\!\left(-\sum_{m\ge1}V_m T^m/m\right)
+     =P_X(T)\frac{1-\delta T}{1-qT}.
+\]
+Hence $C_2(T)-G(T)=-\delta T(P_X(qT)-P_X(T))/(1-qT)$. Comparing the first differing coefficient in the logarithms gives
+\[
+ S_{2,m}=V_m\quad(1\le m\le j),\qquad
+ S_{2,j+1}-V_{j+1}=(j+1)\delta(q^j-1)p_j\ne0.
+\]
+In particular an extension of degree at most $2g+1$ always witnesses the obstruction, even if the ordinary trace already vanishes over $\mathbb F_q$.
+
+
+\section{Large-rank masses and Brill--Noether strata}\label{sec:mass-asymptotic}
+
+Fix a smooth projective geometrically connected curve $X/\mathbb F_q$
+of genus $g\ge2$. Write $h=g-1$, $N_k=\#X(\mathbb F_{q^k})$,
+$J=\#\operatorname{Jac}(X)(\mathbb F_q)$, and let $Z(t)$ be the
+ordinary uncompleted zeta function. Let $\beta_n(d)$ and
+$\beta_n^{\mathrm{all}}(d)$ be the masses of semistable bundles and
+of all bundles, respectively, in rank $n$ and degree $d$. Each mass
+uses the weight $1/|\operatorname{Aut}(E)|$ and sums over all
+determinants. Set $B_n(d)=q^{-hn^2}\beta_n(d)$, and use
+$\beta_0(0)=B_0(0)=1$. The total mass includes unstable bundles. The following estimates apply independently
+of higher-rank RH. In degree zero, Shi's Corollary~15 gives qualitative
+convergence of the ratio of the two masses \cite{Shi}. The exact
+all-degree mass formula is \cite[Theorem~9]{WZelliptic}, also stated
+in \cite[Theorem~3.3]{WengRH}. The elliptic common product limit is
+\cite[Corollary~19]{WZelliptic}.
+
+\begin{proposition}\label{prop:degree-masses}
+Put $t=q^{-n}$, $v_1=J/(q-1)$, and
+\[
+ W=q^{-h}v_1\prod_{i=2}^{\infty} Z(q^{-i})>0,\qquad
+ L(t)=\exp\!\left(-\sum_{k=1}^{\infty}\frac{N_kt^k}{k(q^k-1)}\right).
+\]
+For all $d$ one has $q^{-hn^2}\beta_n^{\mathrm{all}}(d)=W L(t)$.
+For $r_+,r_-\in\{0,\ldots,n-1\}$ congruent to $d,-d$ modulo $n$,
+respectively, set $U_n(d)=1-\beta_n(d)/\beta_n^{\mathrm{all}}(d)$.
+Uniformly in $d$, as $n\to\infty$ one has
+\[
+ U_n(d)=\frac{v_1t^h}{(1-t)Z(t)}
+        \bigl(q^{r_+-n}+q^{r_--n}\bigr)
+      + O_{X,q}\bigl(\epsilon_n(d)n^2t^{2h}\bigr),
+ \qquad \epsilon_n(d)=\begin{cases}t,&n\mid d,\\1,&n\nmid d.\end{cases}
+\]
+The displayed main term is a relative asymptotic uniformly in $d$.
+In particular $B_n(d)\to W$ uniformly in $d$, and
+\[
+ U_n(0)\sim 2v_1q^{-gn},\qquad
+ B_n(0)=W\left(1-\frac{N_1}{q-1}q^{-n}+O_{X,q}(q^{-2n})\right).
+\]
+\end{proposition}
+\begin{proof}
+Define $v_j=q^{hj}Z(q^{-j})v_{j-1}$ for $j\ge2$ and put
+$w_j=q^{-hj(j+1)/2}v_j$. Thus $w_1=q^{-h}v_1$ and
+$w_j=w_1\prod_{i=2}^j Z(q^{-i})$ increases to $W$, since $Z$ counts
+effective divisors and $Z(u)=1+O_X(u)$ as $u\to0$. Siegel's total
+mass formula in the normalization of \cite[Section~5, immediately
+before Corollary~19]{WZelliptic} gives
+$\beta_n^{\mathrm{all}}(d)=q^{hn(n-1)/2}v_n$.
+Taking logarithms of the product tail with
+$\log Z(u)=\sum_{k\ge1}N_k u^k/k$ gives $w_n=WL(t)$ exactly.
+The sums converge absolutely by $N_k\le q^k+1+2gq^{k/2}$.
+
+For a composition $K=(k_1,\ldots,k_{c+1})$ of $n$, put
+$s_i=k_1+\cdots+k_i$, $a_i=k_i+k_{i+1}$, and
+$S=\sum_{i<j}k_i k_j$. The mass formula expresses
+$\beta_n(d)/\beta_n^{\mathrm{all}}(d)$ as the sum of
+\[
+ \frac{\prod_i v_{k_i}}{v_n}\prod_{i=1}^c
+ \frac{q^{a_i\{d s_i/n\}}}{1-q^{a_i}},
+\]
+where braces denote fractional part in $[0,1)$. The singleton is $1$.
+For $n\ge4$ the compositions $(1,n-1)$ and $(n-1,1)$ give the
+negative of the stated main term, since
+$v_1v_{n-1}/v_n=v_1 t^h/Z(t)$.
+
+Here is an explicit remainder estimate. Put $A=W/(1-q^{-2})$.
+Since $w_j$ is increasing and bounded by $W$, the mass ratio in an
+individual summand is at most $W^c q^{-hS}$. Every adjacency contributes
+an absolute factor at most $(1-q^{-2})^{-1}$. When $n\mid d$ the
+adjacencies together contribute the additional factor
+$q^{-\sum_i a_i}\le q^{-n}$ in each nonsingleton. The remaining
+compositions of length two have $S\ge2(n-2)$. With $c\ge2$ cuts,
+concentrating all excess above one in a single part minimizes $S$,
+so
+\[
+ S\ge c\bigl(n-(c+1)/2\bigr)
+ \ge 2n-3+(c-2)(n-2)/2.
+\]
+There are $\binom{n-1}{c}$ such compositions. The absolute remainder
+is consequently at most $\epsilon_n(d)$ times
+\begin{align*}
+ &(n-3)Aq^{-2h(n-2)}\\
+ &\quad+\binom{n-1}{2}A^2q^{-h(2n-3)}
+ (1+Aq^{-h(n-2)/2})^{n-3}.
+\end{align*}
+This gives the claimed error term. For $n\nmid d$ the sum of the two
+powers in the main term is at least $2\sqrt t$, because $r_++r_-=n$.
+For $n\mid d$ the sum equals $2t$ and the error has the extra factor
+$t$. Thus both relative errors tend uniformly to zero even for $h=1$.
+Expanding $L(t)$ through its linear term proves the last assertion.
+\end{proof}
+
+We next endow the isomorphism classes of semistable bundles of degree
+zero and rank $n$ with probability $1/(\beta_n(0)|\operatorname{Aut}E|)$.
+Write $H=\dim_{\mathbb F_q}H^0(X,E)$ and $\alpha_n(0)=\beta_n(0)\mathbb E(q^H-1)$.
+
+\begin{proposition}\label{prop:brill-noether-moments}
+For $0\le j\le n$ the ordered-frame moments satisfy
+\[
+ M_j:=\mathbb E\prod_{i=0}^{j-1}(q^H-q^i)
+  =q^{hj(n-j)}\frac{\beta_{n-j}(0)}{\beta_n(0)}
+  =q^{-hjn}\frac{B_{n-j}(0)}{B_n(0)}.
+\]
+In particular $q^{-hn(n-1)}\alpha_n(0)=B_{n-1}(0)$, and
+\[
+ \mathbb E(q^H-1)=\frac{q^{-hn}}{Z(q^{-n})}
+                      \bigl(1+O_{X,q}(q^{-gn})\bigr).
+\]
+For each fixed $j\ge1$, as $n\to\infty$,
+\[
+ \Pr(H=j)\sim\Pr(H\ge j)\sim
+ \frac{q^{-hjn}}{|\operatorname{GL}_j(\mathbb F_q)|}.
+\]
+\end{proposition}
+\begin{proof}
+A nonzero section embeds $\mathcal O_X$ as a saturated subbundle.
+Indeed, a nonzero effective zero divisor would produce a positive-degree
+saturation, contradicting semistability. The quotient is semistable
+of slope zero. After dividing out one section, the remaining members
+of an independent tuple stay independent by left exactness of global
+sections. Induction shows that $j$ independent sections give a saturated
+copy of $\mathcal O_X^j$. Conversely a framed such copy gives an
+independent tuple. For each isomorphism class of quotient $F$, the
+mass of these framed injections with quotient isomorphic to $F$ equals
+\[
+ \frac{|\operatorname{Ext}^1(F,\mathcal O_X^j)|}
+ {|\operatorname{Hom}(F,\mathcal O_X^j)|\,|\operatorname{Aut}F|}
+ =\frac{q^{hj(n-j)}}{|\operatorname{Aut}F|}.
+\]
+Here extension classes specify exact sequences with fixed ends, their
+automorphisms fixing both ends are $\operatorname{Hom}(F,\mathcal O_X^j)$,
+and the last equality is Riemann--Roch. Extensions at equal slope are
+semistable. Summation and normalization give the exact moments. For
+$j=1$ this is the counting miracle \cite[Theorem~3.5]{WengRH}. The
+explicit estimate follows by applying Proposition~\ref{prop:degree-masses}
+at $n$ and $n-1$, using $w_{n-1}/w_n=1/Z(q^{-n})$.
+
+On $H=j$ the integrand for $M_j$ equals $|\operatorname{GL}_j(\mathbb F_q)|$.
+On $H>j$ the next integrand multiplies it by a factor at least
+$q^j(q-1)$. Thus, writing $G_j=|\operatorname{GL}_j(\mathbb F_q)|$,
+for $j<n$ one has
+\[
+ 0\le M_j/G_j-\Pr(H=j)\le M_{j+1}/(G_jq^j(q-1)),
+ \qquad \Pr(H>j)\le M_{j+1}/G_{j+1}.
+\]
+The positive mass limit gives the claimed asymptotics.
+\end{proof}
+
+There is an equal-slope form for arbitrary degrees. Let $S$ be a
+stable bundle of rank $r$ and degree $e$, simple in the category of
+semistable bundles of its slope over $\mathbb F_q$. Write
+$D=\operatorname{End}(S)$, a finite field, and $s=|D|$. For a
+semistable $E$ of rank $n$ and degree $d$ with $d/n=e/r$, let
+$H_S=\dim_D\operatorname{Hom}(S,E)$. For $jr\le n$ the same
+framed-extension proof gives
+\[
+ \mathbb E\prod_{i=0}^{j-1}(s^{H_S}-s^i)
+ =q^{hjr(n-jr)}\frac{\beta_{n-jr}(d-je)}{\beta_n(d)}
+ =q^{-h jrn}\frac{B_{n-jr}(d-je)}{B_n(d)}.
+\]
+Indeed, nonzero maps from the simple object $S$ are monomorphisms
+in the equal-slope category. After taking one quotient, the kernel
+on $\operatorname{Hom}(S,-)$ is a copy of $D$. The evaluation map
+$S^j\to E$ for a $D$-independent frame is therefore again a
+monomorphism, with a bundle quotient of the same slope. Riemann--Roch
+has the same exponent because the two slopes coincide. In particular
+for fixed $S,j$ the two strata $H_S=j$ and $H_S\ge j$ both have mass
+probability asymptotic to $q^{-h jrn}/|\operatorname{GL}_j(D)|$
+as $n$ grows through ranks with $d=ne/r$ integral. This specializes
+to ordinary sections in degree zero. For a line bundle $S$ of degree
+$e$ it counts sections of $E\otimes S^{-1}$ in degree $ne$.
+
+\subsection{The mass ratio at finite and large rank}
+Throughout the statements using higher-rank RH suppose $g\ge3$.
+Write $Q=q^n$ and $D_n=\beta_n(0)/\alpha_n(0)$. For $x>1$ put
+\[
+ \ell_g(x)=\frac{(x-1)^{2g-1}}{x+1},\qquad
+ u_g(x)=\frac{(x+1)^{2g-1}}{x-1}.
+\]
+The residue bound of \cite[Corollary~3.4]{WengRH} reads
+$\ell_g(q^{n/2})\le D_n\le u_g(q^{n/2})$. In ranks $n\ge2$ both
+bounds are strict, by simplicity: neither endpoint of the critical
+circle can be a simple zero of an even-degree reciprocal polynomial.
+Indeed, if $f(z)=z^{2g}f(1/z)$ and $z=\pm1$, a zero there gives
+$f'(z)=-f'(z)$. Thus each factor in
+$(Q-1)D_n=P_{X,n}(1)/P_{X,n}(0)$ has modulus strictly between
+$\sqrt Q-1$ and $\sqrt Q+1$ in the product over inverse roots.
+The counting miracle then gives the finite product identity and bounds
+of \cite[Theorems~3.5--3.6, (86)--(89)]{WengRH}:
+\begin{align*}
+ q^{-h\binom n2}\beta_n(0)&=\prod_{k=1}^n D_k,\\
+ \prod_{k=1}^n\ell_g(q^{k/2})
+ &\le q^{-h\binom n2}\beta_n(0)\le\prod_{k=1}^n u_g(q^{k/2}).
+\end{align*}
+Again both inequalities are strict if $n\ge2$. In both products one
+may replace the first factor by its exact value $D_1=J/(q-1)$.
+
+For fixed $X$ the preceding mass expansion gives a sharper relative
+estimate. With $t=q^{-n}$ and $v_1=J/(q-1)$, it gives
+\begin{equation}\label{geom:ratio}
+ D_n=q^{hn} Z(t)
+ \left(1+2v_1(q^g-1)t^g+O_{X,q}(t^{g+1})\right).
+\end{equation}
+Indeed $D_n=q^{hn}B_n(0)/B_{n-1}(0)$, the corresponding all-bundle
+ratio is $w_n/w_{n-1}=Z(t)$, and
+$U_n(0)=2v_1t^g+O(t^{g+1})$ by Proposition~\ref{prop:degree-masses}.
+The latter expansion follows since $n^2t^{2g-1}=O(t^{g+1})$ for
+$g\ge3$. Substitution of $qt$ at rank $n-1$ gives \eqref{geom:ratio}.
+
+In the notation of the initial question this also gives, for fixed $X$,
+\[
+ \frac{\beta_n(0)}{\beta_{n-1}(0)}
+ =q^{(2n-1)h}\left(1+N_1 q^{-n}+O_{X,q}(q^{-2n})\right).
+\]
+Indeed $\alpha_n(0)=q^{h(n-1)}\beta_{n-1}(0)$ and $Z(t)=1+N_1t+O_X(t^2)$.
+
+\subsection{Section counts in positive degree}
+For any degree $d$, put $H(E)=\dim H^0(X,E)$ and
+$\alpha_n(d)=\sum_E(q^{H(E)}-1)/|\operatorname{Aut}E|$.
+For nonnegative multiples $d=nm$, define $S_j=(Q^{j+1}-1)/(Q-1)$
+for $j\ge0$ and put $S_j=0$ for $j<0$. If
+$P_{X,n}(T)/P_{X,n}(0)=\sum_{i=0}^{2g}c_iT^i$, coefficient extraction
+from the pure zeta function gives the identity and estimate
+\begin{align*}
+ \frac{\alpha_n(nm)}{\alpha_n(0)}&=\sum_{i=0}^{2g}c_i S_{m-i},\\
+ \left|\frac{\alpha_n(nm)}{\alpha_n(0)}-S_m\right|
+ &\le\sum_{i=1}^{\min(m,2g)}\binom{2g}{i}Q^{i/2}S_{m-i}.
+\end{align*}
+The second follows from $|c_i|\le\binom{2g}{i}Q^{i/2}$ on expanding
+in inverse roots. This convolution gives a short version of the
+coefficient bounds considered in \cite[Proposition~3.1]{WengRH}.
+Since $S_{m-i}\le Q^{-i}S_m$ whenever $0\le i\le m$, the relative
+error with respect to $S_m$ is at most $(1+Q^{-1/2})^{2g}-1$,
+uniformly in $m$. Tensoring by a rational line bundle of degree $m$
+gives $\beta_n(nm)=\beta_n(0)$. Such line bundles exist by Lang's
+theorem for the Picard torsor and $\operatorname{Br}(\mathbb F_q)=0$.
+Consequently for fixed $g\ge3$ and $X$, as $n\to\infty$,
+\[
+ \mathbb E_{nm}(q^{H(E)}-1)
+ =Q^{m-h}\bigl(1+O_{X,q}(Q^{-1/2})\bigr)
+ \qquad(m\ge0),
+\]
+with error uniform in $m$, by \eqref{geom:ratio} and
+$1\le S_m/Q^m\le(1-Q^{-1})^{-1}$. For any $j\ge1$ and any $d$,
+\[
+ \Pr_d(H(E)\ge j)\le\frac{\alpha_n(d)}{(q^j-1)\beta_n(d)}.
+\]
+In particular, the positive-degree strata of slope $m<h$ admitting
+at least one section have mass probability $O_{X,q}(Q^{m-h})$.
+
+For all integer degrees, Serre duality and Riemann--Roch give exactly
+\[
+ \alpha_n(d)-q^{d-nh}\alpha_n(2nh-d)=(q^{d-nh}-1)\beta_n(d).
+\]
+Indeed $E\mapsto E^\vee\otimes K_X$ preserves semistability and
+automorphism counts, and subtracting $d-nh$ from $H(E)$ gives the
+dimension of the sections of the dual twist. At $d<0$ there is no
+section. At $d>2nh$ every bundle has $H(E)=d-nh$, so the corresponding
+Brill--Noether distribution is concentrated at that value. At $d=2nh$
+the distribution is the rank-$n$ degree-zero distribution translated
+by $nh$. For example $K_X$ itself has $g$ sections, which shows that
+the high-slope cutoff cannot be weakened to $d\ge2nh$ even in rank one.
+For $d\ge0$ one also has $H(E)\le n(\lfloor d/n\rfloor+1)$:
+after extension to $\overline{\mathbb F}_q$, evaluation on a divisor
+of degree $\lfloor d/n\rfloor+1$ is injective because its kernel is
+the section space of a negative-slope semistable twist. These last
+bounds apply also to residues $d\not\equiv0\pmod n$.
+
+\subsection{Exact section distributions and determinants}
+For degree zero let $M_k$ be the frame moments of
+Proposition~\ref{prop:brill-noether-moments}, $G_k=|\mathrm{GL}_k(\mathbb F_q)|$,
+and $G_0=1$. With Gaussian binomial coefficients one has exactly
+\begin{equation}\label{geom:q-inverse}
+ \Pr_0(H=j)=\sum_{k=j}^n(-1)^{k-j}q^{\binom{k-j}{2}}
+ \genfrac{[}{]}{0pt}{}{k}{j}_q\frac{M_k}{G_k} \qquad(0\le j\le n),
+\end{equation}
+where $\genfrac{[}{]}{0pt}{}{a}{b}_q$ denotes the number of $b$-dimensional subspaces
+of $\mathbb F_q^a$. Indeed $M_k/G_k=\mathbb E\genfrac{[}{]}{0pt}{}{H}{k}_q$. For a
+fixed value $H=a\ge j$, the inner sum on substitution is
+\[
+ \genfrac{[}{]}{0pt}{}{a}{j}_q\sum_{b=0}^{a-j}(-1)^bq^{\binom b2}\genfrac{[}{]}{0pt}{}{a-j}{b}_q
+ =\genfrac{[}{]}{0pt}{}{a}{j}_q\prod_{i=0}^{a-j-1}(1-q^i)=\mathbf1_{a=j}.
+\]
+This proves the inversion, and replacing $q$ by $|D|$ gives the same
+inversion for the equal-slope stable object discussed after
+Proposition~\ref{prop:brill-noether-moments}.
+
+For a rational line bundle $L$ of degree $d$, fix the isomorphism
+class of the determinant and keep the weight $1/|\operatorname{Aut}E|$.
+Then $\beta_n(L)=\beta_n(d)/J$. Here are the ingredients needed for
+this refinement. The fixed-determinant total mass is independent of
+$L$ by the Desale--Ramanan mass formula (Proposition~1 in
+\href{https://doi.org/10.1007/BF01430963}{Math. Ann. 216 (1975),
+233--244}, used in \cite[Section~5, before Corollary~19]{WZelliptic}).
+One can then induct on the rank. For each nontrivial Harder--Narasimhan
+type, its canonical filtration expresses its mass at determinant $L$
+as the sum over $L_1\otimes\cdots\otimes L_a\simeq L$ of the product
+of the semistable quotient masses at $L_i$, multiplied by the extension
+factor. That factor is a power of $q$ depending only on the ranks and
+degrees by Riemann--Roch and extension groupoid counting. Each quotient
+mass is independent of $L_i$ by induction. The number of such determinant
+tuples is $J^{a-1}$ since each rational Picard torsor has $J$ elements.
+Thus each unstable type has mass independent of $L$. Summing its
+nonnegative masses and subtracting from the finite total mass proves
+the claim. The rank-one base is $1/(q-1)$ at each $L$.
+
+In degree zero, normalize to a probability measure at each $L$. The
+quotient of a framed injection $\mathcal O_X^k\hookrightarrow E$ has
+determinant $L$. For $k<n$ its mass and the ambient mass are each
+$1/J$ of the all-determinant value, so the conditional $k$th moment
+is exactly $M_k$. At $k=n$ a frame is possible only when
+$E\simeq\mathcal O_X^n$. The conditional top moment is therefore
+$J\mathbf1_{L\simeq\mathcal O_X}M_n$. Substitution in
+\eqref{geom:q-inverse} gives the exact conditional distribution,
+including the exceptional top term. In particular, for fixed $j$ the
+degree-zero stratum asymptotics in Proposition~\ref{prop:brill-noether-moments}
+hold uniformly in the determinant, because $M_j$ and $M_{j+1}$ have
+the original values as soon as $n>j+1$.
+
+
+% Standalone section body. The label 'LongRH' denotes the genus-at-least-three preprint.
+\section{The spectrum in large rank}
+Let $g\ge3$, $h=g-1$, $Q=q^n$, $r=q^{-n/2}$, and use
+\[
+ F_n(z)=\frac{P_{X,n}(rz)}{P_{X,n}(0)},\qquad
+ H(t)=\frac{P_X(t)}{1-qt}=\sum_{j\ge0}b_jt^j,
+ \qquad N_j=\#X(\mathbb F_{q^j}).
+\]
+Thus $b_0=1$, all $b_j$ are integers, and
+$\log H(t)=\sum_{j\ge1}(N_j-1)t^j/j$ near zero.
+The roots of $F_n$ are $e^{i\theta_{n,j}}$ in increasing order,
+$0\le j<2g$, $0<\theta_{n,j}<2\pi$. Put $t_j=(j+1/2)\pi/g$.
+
+\begin{proposition}\label{prop:spectral-expansion}
+For fixed $q,g$, uniformly in $X$ and $|z|=1$, as $n\to\infty$,
+\begin{equation}\label{eq:phase-expansion}
+ F_n(z)=H(rz)+z^{2g}H(r/z)+O_{q,g}(n r^{2g-2}).
+\end{equation}
+The polynomial obtained by cutting off each series on the right after
+power $2g-3$ approximates $F_n$ to the same accuracy coefficientwise.
+\end{proposition}
+
+\begin{proof}
+We give the details needed to use this estimate even at $z=1$, where
+individual summands in the composition formula can have poles.
+Use the mass and composition majorants $R_{ij}$, $L_{s,p}$ of the
+rank-$\ge5$ proof in \cite[eqs.~(5.4), (5.7), Lemmas~5.2--5.3]{LongRH}, and put
+$E_s=\sum_{p<s}L_{s,p}$, $L_{s,s}=1$. Their definitions and the
+initial-row and tail bounds proved there give
+\begin{align*}
+ R_{ij}&\le C_g q^{-hij},\quad C_g=13(10/3)^{2g},
+ &1+E_s&\le2,\\
+ L_{s,p}&=R_{p,s-p}\sum_{a=1}^{s-p}
+                 \frac{L_{s-p,a}}{q^{a+p}-1} &&(p<s).
+\end{align*}
+Indeed $\kappa_{ij}<13$, the infinite product of the radial numerator
+factors is less than $10/3$, and the rows decrease with $q,g$ from
+$(3,2)$. In particular $E_s\ll_g s q^{-h(s-1)}$. Retaining the
+singleton predecessor in each row improves this to
+\begin{equation}\label{eq:small-E}
+ E_m\ll_g m^2 q^{-h(m-1)-m}.
+\end{equation}
+In fact, with $p+s=m$, the sum defining $L_{m,p}$ is at most
+$(q^m-1)^{-1}+E_s/(q^{p+1}-1)$. For its second term use
+$hps+h(s-1)+p+1-h(m-1)-m=(s-1)(hp-1)\ge0$.
+For its first use $ps\ge m-1$. Summing over $p$ proves the bound.
+
+Fix $2g+1$ distinct nodes on the unit circle, all different from $1$,
+and let $d>0$ be their minimum distance to $1$. At these nodes every
+denominator of the form $1-q^e z^{\pm1}$, $e\in\tfrac12\mathbb Z$,
+has modulus at least $c\max(1,q^e)$, where
+$c=\min(d,1-2^{-1/2})$. This replaces the critical denominator bound
+from the phase samples in \cite[Proposition~5.5, eqs.~(5.14)--(5.17)]{LongRH}. The same proof of the
+interior and endpoint majorants then applies at every node. Set
+$m=n-1$, $N=n/2$. In a paired interior cut put
+$k=\min(k_0,m-k_0)$ and $l=m-k$. The left final-part factor is
+$O_g(q^{k-N})$ since its final-part radius is $q^{j-k+N}>1$.
+The right factor is $O_g(q^N)$ since its numerator radius is $q^N$.
+The other two reciprocals are bounded by constants: $q^{k-N}\le2^{-1/2}$
+and the remaining exponent uses the bound $c$ above. The ordinary
+polynomial quotient is at most $2^{2g}$ since
+$q^k\sqrt q\,r\le1$. The reciprocal normalization $(1-E_m)^{-1}$
+is bounded for sufficiently large $n$ (also for fixed $n\ge3$ and
+sufficiently large $q$), by~\eqref{eq:small-E}. With the nodes chosen
+in terms of $g$, the respective relative interior and endpoint errors
+therefore satisfy
+\begin{align}
+ \mathcal I&\ll_g n q^{1-h(n-1)}, &
+ \mathcal E&\ll_g n^2 q^{1-h(n-2)-n/2}.\label{eq:spectral-errors}
+\end{align}
+Indeed a single interior cut is
+$O_g(q^{k-hk(n-k)})$, with exponent at most $1-h(n-1)$ since
+$(k-1)(1-h(n-k-1))\le0$. At the endpoints the singleton cancels
+and the remaining numerator is at most $q^N$, giving
+$O_g(q^N E_m)$. Also $H(rz)$ is bounded in both limits. For fixed
+$q,g$ the sum of the errors is $O_{q,g}(n r^{2h})$, since $nr$ is
+bounded.
+
+Cut off both series for $H$ after $2g-3$. The difference is
+$O_{q,g}(r^{2g-2})$ on the whole circle by the coefficient bound
+$|b_j|\le(1+q^{-1/2})^{2g}q^j$, obtained by multiplying the ordinary
+numerator by $(1-qt)^{-1}$. The truncated model is a polynomial of
+degree $2g$. Its difference from $F_n$ is $O_{q,g}(n r^{2g-2})$
+at all $2g+1$ nodes. Lagrange interpolation transfers this bound to
+each coefficient and to the entire unit circle. Restoring the tails
+proves~\eqref{eq:phase-expansion}.
+\end{proof}
+
+\begin{corollary}[Recovering the ordinary zeta function]\label{cor:recovery}
+For fixed $q,g$ one sufficiently high-rank zero spectrum determines
+$P_X$ among all curves of that genus over $\mathbb F_q$. Explicitly,
+\[
+ b_j=\lim_{n\to\infty}r^{-j}[z^j]F_n\quad(0\le j<g),\qquad
+ b_g=\tfrac12\lim_{n\to\infty}r^{-g}[z^g]F_n.
+\]
+At sufficiently large rank the respective quantities recover the
+integers by rounding. The threshold may depend on $q,g$.
+\end{corollary}
+\begin{proof}
+The coefficientwise assertion of Proposition~\ref{prop:spectral-expansion}
+shows the limits, since $2g-2>g$, a reflected term for $j<g$ has
+order $r^{2g-j}=o(r^j)$, and at $j=g$ the identical terms add.
+The spectrum determines $F_n$ by $F_n(0)=1$. The coefficients of
+$P_X$ through degree $g$ are $b_j-qb_{j-1}$, with $b_{-1}=0$;
+reciprocity supplies the remaining coefficients.
+\end{proof}
+
+\begin{corollary}[Central value]
+Uniformly over curves at fixed $q,g$, for $\varepsilon=\pm1$,
+\[
+ F_n(\varepsilon)=2 H(\varepsilon r)+O_{q,g}(n r^{2g-2}).
+\]
+In particular the uncompleted central zeta value is
+\[
+ \frac{Z_{X,n}(r)}{P_{X,n}(0)}
+ =-\frac{2r H(r)}{(1-r)^2}+O_{q,g}(n r^{2g-1}).
+\]
+\end{corollary}
+\begin{proof}
+Substitute $z=\pm1$ into~\eqref{eq:phase-expansion} and use
+$(1-r)(1-Qr)=-(1-r)^2/r$. The coefficientwise proof above avoids
+evaluating any pole of an individual composition term.
+\end{proof}
+
+\begin{proposition}[First displacement and interlacing]\label{prop:interlacing}
+For fixed $q,g$ let $d$ be the first positive index with $N_d\ne1$.
+Then $d\le g$, and for each $j$,
+\[
+ \theta_{n,j}-t_j
+ =\frac{N_d-1}{gd}\sin(d t_j)r^d+o_{q,g}(r^d).
+\]
+The $g$ real trace roots $2\cos\theta_{n,j}$, $0\le j<g$, at ranks
+$n$ and $n+1$ strictly interlace for all sufficiently large $n$
+exactly when $N_1\ne1$.
+\end{proposition}
+\begin{proof}
+The angular location theorem in \cite[Corollary~7.1]{LongRH} gives
+$\theta_{n,j}\to t_j$. At each zero,~\eqref{eq:phase-expansion}
+gives $\cos(g\theta_{n,j}-\operatorname{Im}\log H(re^{i\theta_{n,j}}))
+=O_{q,g}(n r^{2g-2})$. Selecting the branch approaching $gt_j$
+yields
+\[
+ g(\theta_{n,j}-t_j)=
+ \sum_{a=1}^{2g-3}\frac{N_a-1}{a}r^a\sin(a\theta_{n,j})
+ +O_{q,g}(n r^{2g-2}).
+\]
+If $N_a=1$ for $1\le a\le g$, then $b_1=\cdots=b_g=0$ and
+reciprocity would give $P_X(T)=1-qT-q^gT^{2g-1}+q^gT^{2g}$,
+contradicting $P_X(1)>0$. Thus $d\le g$ and the displayed
+first displacement follows. The same expansion allows the counts
+$N_1,\dots,N_g$ to be recovered recursively from the sequence of
+first zero angles, since $\sin(a t_0)>0$ for $1\le a\le g$.
+
+Replacing $n$ by $n+1$ multiplies the leading displacement by
+$q^{-d/2}$. At $d=1$ every sine has the same strict sign on the
+upper semicircle, so the two nearby roots move in the same direction
+in each of the $g$ disjoint neighborhoods. This is strict interlacing.
+At $d\ge2$ some $\sin(dt_j)$ is positive and some negative: $j=0$
+works for the first, and for the second choose $j+1/2$ strictly
+between $g/d$ and $2g/d$. That interval has length greater than one
+if $d<g$ and has integer endpoints if $d=g$. Thus the order of the
+two ranks reverses in two neighborhoods, which precludes strict
+interlacing. The argument concerns the trace roots; strict alternating
+interlacing of the full $2g$ roots around the circle is impossible
+for any two such simple spectra without real zeros, because the arc
+of one spectrum straddling $1$ contains an even number of zeros of
+the other.
+\end{proof}
+
+For an explicit example with $N_1=1$, take the smooth projective
+model of $y^2+y=x^7+x+1$ over $\mathbb F_2$. The Artin--Schreier
+cover has one pole of odd order seven, hence genus three and one
+rational point at infinity. Over $\mathbb F_2$ the right side is
+always one and there are no affine points. Over $\mathbb F_4$ it is
+again always one, and there are two $y$ values for each $x$. Thus $N_2=9$ and the first displacement changes sign within the upper semicircle. The single-pole genus formula is \cite[Proposition~3.7.8]{Stichtenoth}.
+
+The same curve already fails trace interlacing at ranks two and three.
+Over $\mathbb F_8$ the right side is $x$ for $x\ne0$ and is $1$ at
+zero; three nonzero values have trace zero. Thus $N_3=7$ and Newton's
+identities give $P_X(T)=1-2T+4T^2-6T^3+8T^4-8T^5+8T^6$.
+For the normalized trace variable $y=2\cos\theta$ the rank-two
+cubic, multiplied by eight, is $8y^3-y^2-15y+1$, by the rank-two
+identity. Its signs alternate at $-\sqrt2,-1,1,\sqrt2$, so every
+root belongs to $(-\sqrt2,\sqrt2)$. At rank three the composition
+formula gives the trace cubic in $x=\sqrt8\,y$,
+\[
+ R_3(x)=x^3+\frac{731}{5264}x^2-\frac{24841}{1316}x+\frac{295}{329}.
+\]
+Its values at $-4$ and $4$ are $4811/329$ and $-2759/329$,
+respectively. Thus two rank-three trace roots lie outside the
+interval containing all rank-two roots, one on each side.
+
+
+\paragraph{One central value as an inverse invariant.}
+At fixed $q,g$, Proposition~\ref{prop:spectral-expansion} gives
+\[
+ C_n(r)/2=\sum_{j=0}^g b_j r^j+o_{q,g}(r^g).
+\]
+The terms in the omitted Taylor tail have a uniform bound, since $|b_j|\le(1+q^{-1/2})^{2g}q^j$. Starting with $b_0=1$, subtract each known term, divide by the next power of $r$, and round to the nearest integer. For every sufficiently large $n$ all $g$ steps recover the $b_j$ from this single exact real value. Hence the value determines the ordinary zeta function and every $N_m$ at that field size. This is an identifiability result and its threshold depends on $q,g$. It concerns the Weil polynomial; distinct curves can have the same Weil polynomial.
+
+For fixed $g,q,m$, the limiting normalized power sum from the regular polygon is
+\[
+ \lim_{n\to\infty}Q^{-m/2}S_{n,m}
+  =\begin{cases}2g(-1)^{m/(2g)}&2g\mid m,\\0&2g\nmid m.\end{cases}
+\]
+This follows by summing the $m$th powers of the limiting roots. The absolute error before passage to the limit is at most $2gm\max_j|\theta_{n,j}-t_j|$ by the mean value bound for $e^{im\theta}$.
+
+\begin{corollary}[Uniform cyclic spacing]
+For $n\ge20$ retain $a=q^{(1-n)/2}$, $b=q^{1-n/2}$, and the
+uniform tail error $\eta_n$ in \cite[eqs.~(5.10), (5.21)--(5.22),
+Corollary~7.1]{LongRH}. Set $\delta_n=\arcsin(\eta_n/2)$ and
+\[
+ L=g\frac{1-a}{1+a}-\frac{b}{1-b},\qquad
+ M=g\frac{1+a}{1-a}+\frac{b}{1+b}.
+\]
+For every cyclic gap $s_j=\theta_{n,j+1}-\theta_{n,j}$, taking
+$\theta_{n,2g}=2\pi+\theta_{n,0}$, one has
+\[
+ \frac{\pi-2\delta_n}{M}\le s_j\le\frac{\pi+2\delta_n}{L}.
+\]
+In particular $g s_j/\pi\to1$ uniformly over all $g\ge3$, $q$ and
+curves as $n\to\infty$. For fixed genus the limiting angular measure
+is the uniform measure on the $2g$ roots of $z^{2g}=-1$.
+If both genus and rank tend to infinity, the angular measures converge
+weakly to Haar measure on the circle.
+\end{corollary}
+\begin{proof}
+At each root the proof of the angular-location theorem gives
+$|\phi(\theta_{n,j})-(j+1/2)\pi|\le\delta_n$.
+The difference of two neighboring phase values thus belongs to
+$[\pi-2\delta_n,\pi+2\delta_n]$, also for the closing gap by
+$\phi(\theta+2\pi)=\phi(\theta)+2g\pi$. Integrate
+$L\le\phi'\le M$ between these roots. The uniform limit follows
+from $L/g,M/g\to1$ and $\eta_n\to0$ uniformly. The angular-location
+theorem pairs all angles with those of the regular polygon with
+uniformly vanishing displacement. The limiting measure statements
+follow by uniform continuity of test functions and Riemann sums.
+\end{proof}
+
+\section{Trace distributions as field size grows}
+\begin{corollary}[Horizontal trace transfer]
+Fix $g\ge3$, $n\ge2$. As $q\to\infty$, uniformly over curves of
+genus $g$,
+\[
+ q+q^{n/2}\sum_{j=0}^{2g-1}e^{i\theta_{n,j}}
+ =\operatorname{Tr}(\operatorname{Frob}_q\mid H^1(X))+o_{g,n}(1).
+\]
+In particular the classical trace can eventually be recovered by
+rounding at fixed rank. For any such family satisfying a classical
+limiting distribution for its trace divided by $\sqrt q$, the
+correspondingly scaled spectral statistic has that same distribution.
+At rank two the error is exactly $q^{1-g}$, and the entire ordinary
+zeta function is recoverable from that spectrum at every field size.
+\end{corollary}
+\begin{proof}
+At $n=2$ the exact identity from the rank-two winding argument is
+$(1-qT)C_2(T)=P_X(T)-q^{1-g}TP_X(qT)$, with
+$C_2(T)=F_2(qT)$. Comparing coefficients recursively determines
+$P_X$ from the spectrum. Its first coefficient gives the stated error.
+
+Suppose $n\ge3$. At fixed nodes,~\eqref{eq:spectral-errors} applies
+also for $n=3,4$: $k\le(n-1)/2$ assures $q^{k-N}\le q^{-1/2}$ and
+$q^k\sqrt q\,r\le1$, and the proof never uses monotonicity of the
+phase. Truncating $H(rz)$ after degree $g$ incurs error
+$O_g((qr)^{g+1})$ by the coefficient bound. Interpolate as above.
+The coefficient of $z$ in this model is just $b_1 r$, since the lowest
+reflected power is $g>1$. After division by $r$, the truncation error
+is $O_{g,n}(q^{g+1-ng/2})$, and the two composition errors are
+$O_{g,n}(q^{1-h(n-1)+n/2}+q^{1-h(n-2)})$. All three exponents
+are negative for $g,n\ge3$. Since $b_1=q-\operatorname{Tr}
+(\operatorname{Frob}_q\mid H^1(X))$ and $[z]F_n=-\sum_j e^{-i\theta_{n,j}}
+=-\sum_j e^{i\theta_{n,j}}$, the claim follows.
+\end{proof}
+
+
+\subsection{The joint rank-two angle law}
+Let $X/\mathbb F_q$ have fixed genus $g\ge1$, put $m=2g+1$, and
+write $a_X=(q+1-\#X(\mathbb F_q))/\sqrt q$. The upper-half-circle
+angles of its rank-two normalized numerator can be indexed so that,
+with $\theta^0_j=2\pi j/m$,
+\begin{equation}
+ -\frac{m\sqrt q}{2\sin\theta^0_j}(\theta_j-\theta^0_j)
+   =a_X+O_g(q^{-1/2}),\qquad 1\le j\le g .
+\end{equation}
+Indeed the exact rank-two anti-reciprocal identity gives
+$m\theta-2\arg P(e^{i\theta}/q)=2\pi j$ with the continuous
+argument zero at $0$. For all sufficiently large $q$ its derivative
+is positive, since
+$|\frac{d}{d\theta}\arg P(e^{i\theta}/q)|\le
+2g/(\sqrt q-1)$. The logarithm of each ordinary Frobenius factor
+gives $\arg P(e^{i\theta}/q)=-q^{-1/2}a_X\sin\theta+O_g(q^{-1})$
+uniformly. Substitution first gives $\theta_j-\theta_j^0=O_g(q^{-1/2})$,
+and a second substitution gives the displayed estimate.
+
+Thus every equidistribution theorem for the ordinary normalized
+trace immediately gives a joint limiting law for the $g$ rescaled
+rank-two angle shifts. The limit is the pushforward by
+$x\mapsto(x,\ldots,x)$. For good reductions of a fixed curve over
+a number field this conclusion is conditional on the relevant ordinary
+trace law whenever that law is open. There are unconditional genus-three
+examples for twists of the Fermat and Klein quartics
+(\href{https://doi.org/10.1007/s40687-018-0162-0}{F.~Fit\'e,
+E.~Lorenzo Garc\'ia and A.~V.~Sutherland}).
+For the hyperelliptic family with monic squarefree polynomial of degree
+$2g+1$ in odd characteristic and field size tending to infinity, the
+ordinary trace has the trace distribution of Haar $\mathrm{USp}(2g)$
+by Katz--Sarnak's vertical equidistribution theorem
+(\href{https://web.math.princeton.edu/~nmk/RMFEM.pdf}{\emph{Random
+Matrices, Frobenius Eigenvalues, and Monodromy}, Theorem~10.8.2}). This statement concerns varying curves over varying finite
+fields, in contrast with reduction of one curve at varying primes.
+In genus one Shi and Weng already prove Sato--Tate laws for explicitly
+centered and scaled rank-$n$ statistics of a fixed non-CM elliptic
+curve over $\mathbb Q$
+(\href{https://arxiv.org/abs/2501.10220}{Theorems~1--2, 13--15});
+the raw angles do not themselves give the classical Sato--Tate law.
+
+
+\section{Positivity of derived invariants}
+Write $b$ for the parameter of a stage of Weng's construction, the
+product of the entries being $d$ and $b=q^d$. After removing the
+completion factor let
+\[
+ Z(t)=\frac{P(t)}{(1-t)(1-bt)},\qquad A=P(0).
+\]
+By \cite[Corollary~2.5, equation~(15)]{Derived}, the derived
+$\alpha(\ell)$, $0\le\ell\le g-1$, are the coefficients $[t^\ell]Z$;
+the derived $\beta$ equals $P(1)/(b-1)$ by the residue formula.
+Multiplying the input by a positive constant multiplies the rank-$n$
+output by its $n$th power and preserves these signs. An entry $1$
+preserves the zeta function \cite[Example~1.2]{Derived}.
+
+\begin{proposition}\label{prop:positiveQ}
+Suppose $A>0$, the normalized numerator has $2g$ inverse roots
+of modulus $\sqrt b$, and $\sqrt b+1/\sqrt b>2g$. Then $\beta>0$
+and every Taylor coefficient of $Z$ is strictly positive. These
+conclusions apply to all derived tuples in genus $g\ge3$ satisfying
+the displayed bound.
+\end{proposition}
+\begin{proof}
+Conjugate pairs contribute positive factors to $P(1)/A$; real
+inverse roots $\pm\sqrt b$ have even multiplicities by reciprocity
+of the even-degree polynomial. Hence $P(1)>0$. If $\omega_j$ are
+the inverse roots, then
+\[
+ \log(Z(t)/A)=\sum_{m\ge1}\frac{1+b^m-\sum_j\omega_j^m}{m}\,t^m.
+\]
+The real numerator of every coefficient is at least
+$b^{m/2}(b^{m/2}+b^{-m/2}-2g)>0$. Exponentiation proves coefficient positivity. The same conclusion holds at equality if the inverse roots are simple and $2g>1$: at $m=1$ equality of all normalized phases is then impossible, and at $m>1$ the numerical bound is strict. For the derived application, positivity of the constant
+term at each stage and the derived RH are proved in
+\cite[Corollary~7.2 and its proof]{LongRH}. For $d=1$ the input is
+the ordinary zeta function and the same hypotheses follow from Weil.
+\end{proof}
+
+\begin{proposition}[Appending an entry two]\label{prop:two-positive}
+Normalize a real reciprocal numerator $P$ by $P(0)=1$ and put
+$a_j=[t^j]Z(t)$. Suppose its inverse roots have modulus $\sqrt b$.
+If $a_j\ge0$ for $0\le j\le g-1$, appending an entry two makes all
+derived $\alpha(\ell)$, $0\le\ell\le g-1$, and $\beta$ strictly
+positive. The assertion persists under further entries two.
+\end{proposition}
+\begin{proof}
+Set $h=g-1$. The new numerator $P'$ has positive constant term:
+apart from positive scale factors it is $P(1)/(b-1)>0$.
+For normalized $P'$ the rank-two identity
+$(1-bt)P'(t)=P(t)-b^{-h}tP(bt)$, obtained by taking the two cuts of
+the composition formula, gives for the normalized uncompleted output
+\[
+ Z'(t)=\frac{Z(t)}{1-b^2t}-b^{-h}t\frac{Z(bt)}{1-t}.
+\]
+Thus
+\[
+ [t^\ell]Z'=a_\ell+\sum_{j=0}^{\ell-1}
+               \bigl(b^{2(\ell-j)}-b^{j-h}\bigr)a_j.
+\]
+For $1\le\ell\le h$ all multipliers on the right are positive, and
+$a_0=1$; the zeroth coefficient of $Z'$ is one. The rank-two winding
+argument in \cite[Proposition~2.2]{LongRH} applies to the real Weil
+input, equivalently one may invoke \cite[Theorem~4.1]{Derived}.
+The output has RH and therefore positive residue by the same conjugate
+pair argument. Undo the positive normalization and iterate.
+\end{proof}
+
+\begin{corollary}\label{cor:genuinepositive}
+In every positive genus the geometric one-entry invariant
+$\alpha_{X,n}(n\ell)$ is strictly positive for every rank $n\ge2$
+and $0\le\ell\le g-1$. In genera three and four, every derived tuple
+with at least one entry greater than one has all its conjectured
+$\alpha,\beta$ invariants strictly positive. For an all-ones tuple in
+these genera this strict positivity holds exactly when $X(\mathbb F_q)$
+is nonempty.
+\end{corollary}
+\begin{proof}
+The ordinary zeta coefficients count effective divisors and hence
+are nonnegative. Appending two gives positive
+$\alpha_{X,2}(2\ell)$ by Proposition~\ref{prop:two-positive}.
+Therefore at least one semistable rank-two vector bundle $E$ of
+slope $\ell$ over $\mathbb F_q$ has a section. There exists an
+$\mathbb F_q$-line bundle $L$ of degree $\ell$. Indeed, for every
+sufficiently large $k$, Weil's bound gives a point over
+$\mathbb F_{q^k}$, whose trace is a rational divisor of degree $k$;
+subtract divisors of consecutive degrees and take a tensor power.
+Then $E\oplus L^{\oplus(n-2)}$ is semistable of slope $\ell$ and
+has a nonzero rational section. It contributes positively to the
+geometric invariant in every stated rank. For $\ell>g-1$, Riemann--Roch already gives $h^0(E)\ge n(\ell-g+1)>0$, and $L^{\oplus n}$ is a semistable example. Thus one-entry geometric $\alpha_{X,n}(n\ell)$ is positive for every $n\ge2$, $\ell\ge0$. The geometric beta is a positive mass.
+
+Delete all entries one. A tuple with just one remaining entry is
+geometric. More generally any tuple $(n,2,\ldots,2)$ with at least
+one appended two is strictly positive whenever the initial rank-$n$
+RH is known, by Proposition~\ref{prop:two-positive}. If at least two
+entries remain, a product $d=4$ forces the tuple $(2,2)$; all other
+products satisfy $d\ge6$. Thus $b=q^d\ge64$ and
+$\sqrt b+1/\sqrt b\ge8+1/8>2g$ for $g=3,4$.
+Proposition~\ref{prop:positiveQ} finishes these cases. For all ones
+the coefficient at degree one is $\#X(\mathbb F_q)$, and a rational
+point, when present, has an effective multiple in every degree.
+\end{proof}
+
+For an elliptic curve there is just one $\alpha$ invariant, $\alpha(0)$.
+Both it and $\beta$ are strictly positive for every tuple. Here is
+one way to check the sign of the unnormalized output. Normalize a
+prefix by its positive constant term and write its numerator as
+$1-at+bt^2$. By \cite[Theorem~4.3]{Derived}, $|a|\le2\sqrt b$.
+Its zeta function is
+\[
+ Z(t)=1+\frac{(1+b-a)t}{(1-t)(1-bt)},
+\]
+so every Taylor coefficient is positive. The derived elliptic product
+formula \cite[Theorem~3.4, equation~(34)]{Derived} identifies the
+normalized mass sequence $\beta_{\mathrm{prefix},n}$ with the
+coefficients of $\prod_{k\ge1}Z(b^{-k}u)$. All are positive: each
+factor has constant one and positive higher coefficients, and the
+product converges coefficientwise (or analytically near $u=0$).
+The constant-term formula \cite[Theorem~2.7]{Derived} then gives
+positive $\alpha(0)$ at the next stage, including the case $n=1$
+with zeroth mass one. Starting with the ordinary elliptic zeta and
+restoring the positive normalizations proves the assertion.
+
+\begin{proposition}\label{prop:literalpositivity}
+The unrestricted strict assertion in \cite[Conjecture~2.1]{Derived}
+includes derived tuples for which $\alpha(1)=0$.
+\end{proposition}
+\begin{proof}
+Over $\mathbb F_3$ take the smooth projective model of
+\[
+ y^2=2(x^8-x^6+1).
+\]
+The derivative of the right side is $x^7$ in characteristic three,
+and its value at zero is nonzero. The polynomial is therefore
+squarefree of degree eight. This double cover of the projective line
+is branched at its eight geometric finite roots and unramified at
+infinity, so Riemann--Hurwitz gives genus three. At every element
+$x$ of $\mathbb F_3$ the right side is $2$, a nonsquare. At infinity
+the coordinate $y/x^4$ would have to square to the same nonsquare.
+Thus $\#X(\mathbb F_3)=0$. The tuple $(1,1)$ gives the ordinary
+zeta function by \cite[Examples~1.1--1.2]{Derived}. Its coefficient
+at $t$ is $\#X(\mathbb F_3)=0$, and $1\le g-1$.
+\end{proof}
+
+
+\section{Which questions remain?}
+The group calculations give a sharper target than a universal circle conjecture. Both endpoints of type $A$ and the short node of type $C_2$ have the circle property in the ranges above. The middle node of $A_3$, the long node of $C_2$, both nodes of $G_2$, all three nodes of $B_3$, and nodes two and three of $C_3$ fail it. The isotropic-line parabolic of $C_3$ is the next small test of the positive symplectic phenomenon. A classification of the remaining marked root systems, or of the curves for which a particular failing parabolic still has the property, would extend these results. The Weyl-residue calculation is a way of disproving proposed cases; a uniform positive result still needs an estimate on an entire circle.
+
+For geometric zeta functions, the unresolved questions have different inputs. Direct geometric positivity of the finite moment form requires a construction compatible with its rational entries. An ordinary integral, base-change-compatible Frobenius interpretation meets the explicit obstructions above. Positive-degree Brill--Noether dimensions and irreducible components require geometric information beyond stack masses. For an arbitrary fixed curve over a number field, the transfer of its trace law supplies no missing proof of ordinary Sato--Tate. For number-field RH the finite-degree winding count and finite list of Frobenius factors have no counterpart in the argument here.
+
+The exact group computations and the inversion and distribution formulas give independently checkable follow-up work. A geometric proof of positivity, a classification of parabolics, strict positivity for the remaining small-parameter derived tuples in higher genus, and unconditional horizontal Sato--Tate in new families remain research questions.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Graham}
+P.~Graham, \emph{Riemann hypothesis for higher-rank zeta functions of
+curves of genus two}, Hexagon preprint 2612.00439v1, 2026.
+\url{https://hexagonmath.org/abs/2612.00439v1}.
+
+\bibitem{MR}
+S.~Mozgovoy and M.~Reineke,
+\emph{Moduli spaces of stable pairs and non-abelian zeta functions of
+curves via wall-crossing}, J.~\'Ec. polytech. Math. \textbf{1} (2014),
+117--146. \url{https://doi.org/10.5802/jep.6}.
+
+\bibitem{Shi}
+Z.~Shi, \emph{Riemann hypothesis for non-abelian zeta functions of
+genus 2 curves}, arXiv:2511.06729v1, 2025.
+\url{https://arxiv.org/abs/2511.06729v1}.
+
+\bibitem{Weil}
+A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui
+s'en d\'eduisent}, Actualit\'es Sci. Indust. 1041, Hermann, Paris, 1948.
+
+\bibitem{Derived}
+L.~Weng, \emph{Derived zeta functions for curves over finite fields},
+arXiv:2203.11488v1 (2022). \url{https://arxiv.org/abs/2203.11488v1}.
+
+\bibitem{WengRH}
+L.~Weng, \emph{Riemann hypothesis for non-abelian zeta functions of
+curves over finite fields}, arXiv:2201.03703v1, 2022,
+Sections 1 and 4.
+\url{https://arxiv.org/abs/2201.03703v1}.
+
+\bibitem{WZelliptic}
+L.~Weng and D.~Zagier, \emph{Higher-rank zeta functions for elliptic
+curves}, Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 4546--4558.
+\url{https://doi.org/10.1073/pnas.1912023117}.
+
+\bibitem{WZ}
+L.~Weng and D.~Zagier,
+\emph{Higher-rank zeta functions and $SL_n$-zeta functions for curves},
+Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 6398--6408.
+\url{https://doi.org/10.1073/pnas.1912501117}.
+Author-hosted preprint, \emph{Higher rank zeta functions of curves II:
+Equality with $SL_n$-zeta functions}, Theorems 1--2 and
+equations (2), (4), (5):
+\url{https://people.mpim-bonn.mpg.de/zagier/files/preprints/HigherRankII.pdf}.
+\bibitem{LongRH} C.~D.~Long, \emph{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, Hexagon preprint 2612.00486v1 (2026). \url{https://hexagonmath.org/abs/2612.00486v1}. Source and certificates: \url{https://github.com/long-mathematics/weng-higher-rank-zeta}.
+\bibitem{Stichtenoth} H.~Stichtenoth, \emph{Algebraic function fields and codes}, 2nd ed., Springer (2009). \url{https://doi.org/10.1007/978-3-540-76878-4}.
+\bibitem{Deligne} P.~Deligne, \emph{La conjecture de Weil. I}, Publ. Math. IHÉS \textbf{43} (1974), 273--307, Théorème 1.6. \url{https://numdam.org/articles/10.1007/BF02684373/}.
+
+
+\end{thebibliography}
+
+\end{document}
