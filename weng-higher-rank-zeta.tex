@@ -1,0 +1,1630 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,array,microtype}
+\usepackage{needspace,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdftitle={The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fq}{\mathbb F_q}
+\title[Pure higher-rank zeta functions of curves]{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}
+\author{Christopher D. Long}
+\thanks{ORCID \url{https://orcid.org/0009-0002-7614-381X}.}
+\subjclass[2020]{Primary 11G20; Secondary 14H60, 11M41}
+\keywords{Curves over finite fields, semistable vector bundles, higher-rank zeta functions, Riemann hypothesis}
+\date{December 4, 2026}
+\begin{document}
+\begin{abstract}
+Let $X$ be a smooth projective geometrically connected curve of genus $g\ge3$ over $\mathbb F_q$.
+We prove that every zero of the numerator of Weng's pure rank-$n$ zeta function, in the variable $T=q^{-ns}$, has modulus $q^{-n/2}$.
+For every $n\ge2$ the $2g$ zeros are simple.
+In ranks two through four we use the winding number of a polynomial obtained from the composition formula of Mozgovoy, Reineke, Weng and Zagier.
+For larger ranks we compare the two endpoint terms with the full numerator on the critical circle.
+Bounds for quotients of ordinary Frobenius factors control the error uniformly in genus, field size and rank.
+The finite remainder consists of 215 candidate ordinary Weil polynomials over $\mathbb F_2$ in four ranks.
+We also give individual angular bounds at large rank and prove the corresponding RH for Weng's iterated derived zeta functions in these genera.
+\end{abstract}
+\maketitle
+
+\section{The zeta function and its zeros}\label{sec:intro}
+Let $X/\Fq$ be a smooth projective geometrically connected curve of genus $g$.
+Weng's pure zeta function \cite[\S1.2, after Theorem~2]{WengPure} counts sections of semistable vector bundles
+in degrees divisible by the rank. If $n\ge1$, write $Q=q^n$ and set
+\[
+ \alpha_n(d)=\sum_{\substack{[E]\text{ semistable over }\Fq\\
+                 \operatorname{rk} E=n,\ \deg E=d}}
+ \frac{q^{h^0(X,E)}-1}{|\operatorname{Aut}_{\Fq}(E)|},
+ \qquad Z_{X,n}(T)=\sum_{\ell\ge0}\alpha_n(n\ell)T^\ell .
+\]
+The sum runs over isomorphism classes and $h^0$ denotes dimension over $\Fq$.
+Rationality and duality give a polynomial $P_{X,n}$ satisfying
+\begin{equation}\label{eq:geometric-rationality}
+ Z_{X,n}(T)=\frac{P_{X,n}(T)}{(1-T)(1-QT)},\qquad
+ P_{X,n}(T)=Q^gT^{2g}P_{X,n}(1/(QT)).
+\end{equation}
+Its constant coefficient is positive by the contribution of the trivial
+rank-$n$ bundle. Its degree is therefore $2g$. If $\beta_n(0)$ denotes
+the sum of $1/|\operatorname{Aut}_{\Fq}(E)|$ over the degree-zero bundles
+of the same rank and semistability, the rationality formula gives
+$P_{X,n}(1)=(Q-1)\beta_n(0)>0$ and $P_{X,n}(Q^{-1})=Q^{-g}P_{X,n}(1)$
+\cite[Theorem~1.2]{WengRH}. Both denominator poles are genuine.
+
+\begin{theorem}\label{thm:main}
+Suppose $g\ge3$. For every $n\ge1$ all zeros of $P_{X,n}(T)$ have
+modulus $q^{-n/2}$. For $n\ge2$ these zeros are simple.
+\end{theorem}
+
+Under $T=q^{-ns}$ the circle in Theorem~\ref{thm:main} is the line
+$\operatorname{Re}s=1/2$. For $n\ge2$ the zeros form $g$ distinct
+conjugate pairs. Indeed a real zero on the circle would be an endpoint
+$z=\pm1$ of the normalized variable $z=\sqrt Q\,T$. Differentiation of
+$F(z)=z^{2g}F(1/z)$ shows that $F'(z)=0$ at either such zero.
+Rank one can have repeated zeros, as the quartic over $\mathbb F_9$
+discussed in Section~\ref{sec:rank-three} illustrates.
+
+At rank one the assertion is Weil's theorem \cite{Weil}. Yoshida
+proved the rank-two RH \cite[appendix, Theorem~3]{Yoshida}, and Weng
+stated the rank-three result in \cite[Theorem~4.3]{WengRH}. We give direct
+arguments for both that also establish simplicity. In genus one,
+Weng and Zagier proved the all-rank theorem \cite[Theorem~7]{WZelliptic}.
+In genus two, Shi treated all sufficiently large ranks on each fixed
+curve \cite[Theorem~20]{Shi}, and Graham's preprint treats all ranks
+\cite[Theorem~1]{Graham}. Graham's use of the composition formula and
+exact finite comparisons motivated the present study. Combining those
+genus-one and genus-two results with Theorem~\ref{thm:main} gives the
+pure higher-rank RH in every positive genus.
+
+The geometric input is a composition formula expressing $Z_{X,n}$ in terms
+of the ordinary zeta function of $X$. For ranks two through four a partial
+sum, reflected by the functional equation, gives a polynomial whose
+boundary winding determines the number of circle zeros. For $n\ge5$ the
+two extreme terms instead give phase samples with alternating signs.
+The estimates improve with genus because the same Frobenius factors
+occur at two different radii. Seventeen comparisons for three boundary
+pairs $(g,q)$ and a decreasing bound for all $n\ge20$ control the phase
+argument. Only ranks $3,4,5,6$ at $(g,q)=(3,2)$ require a separate
+calculation with actual polynomial coefficients.
+
+
+\subsection{The composition identity and normalization}
+
+Let
+\[
+ Z(T)=\frac{P(T)}{(1-T)(1-qT)},\qquad
+ P(T)=\prod_{a=1}^{2g}(1-\omega_aT),\qquad |\omega_a|=\sqrt q,
+\]
+be the ordinary zeta function and its Weil factorization \cite{Weil}.
+The functional equation and the real coefficients pair the inverse roots as
+$\omega,q/\omega$ with multiplicity. Real roots $\pm\sqrt q$ also
+occur in pairs: in the variable $z=\sqrt q\,T$, the real reciprocal
+polynomial of even degree equals $z^g$ times a polynomial in
+$z+z^{-1}$, and $z+z^{-1}\mp2=(z\mp1)^2/z$.
+Set
+\[
+ h=g-1,\quad m=n-1,\quad s_n=q^{h n(n-1)/2},\quad
+ v_1=\frac{P(1)}{q-1},\quad
+ v_j=q^{hj}Z(q^{-j})v_{j-1}\quad(j\ge2).
+\]
+For an ordered composition $K=(k_1,\ldots,k_\ell)$ of a positive
+integer $j$, write $K\models j$ and define
+\[
+ W(K)=\frac{\prod_{a=1}^{\ell}v_{k_a}}
+ {\prod_{a=1}^{\ell-1}(1-q^{k_a+k_{a+1}})},\quad
+ \sigma_j=\sum_{K\models j}W(K),\quad
+ B_j(x)=\sum_{K\models j}\frac{W(K)}{1-q^{k_\ell}x},
+ \qquad B_0(x)=\sigma_0=1.
+\]
+The formula of Weng and Zagier, identified with the geometric bundle
+sum by their theorem using Mozgovoy and Reineke's result, is
+\begin{equation}\label{eq:WZ}
+ \frac{Z_{X,n}(T)}{s_n}
+ =\sum_{k=0}^{m}q^{-hk} B_k(q^{-k}/T)
+     Z(q^kT)B_{m-k}(q^{k+1}T).
+\end{equation}
+The exact inputs are \cite[Theorems 1--2, equations (2), (4), (5)]{WZ}
+and \cite[Theorem 7.2]{MR}. The identification is credited jointly
+to these four authors in \cite{WZ}.
+To make the convention explicit, their completed functions are
+\[
+ \widehat Z_{X,n}(T)=T^{-h}Z_{X,n}(T),\qquad
+ \widehat Z(q^kT)=(q^kT)^{-h}Z(q^kT).
+\]
+Multiplication of their completed composition identity by $T^h$
+therefore produces precisely the factor $q^{-hk}$ in~\eqref{eq:WZ}.
+
+For a nonempty left factor, $B_k(q^{-k}/T)=O(T)$ at $T=0$.
+Thus only $k=0$ contributes to the constant term, and
+\begin{equation}\label{eq:constant-term}
+ P_{X,n}(0)=s_n\sigma_m>0.
+\end{equation}
+Define
+\begin{equation}\label{eq:C-terms}
+ \begin{aligned}
+ C_n(T)&=\frac{P_{X,n}(T)}{P_{X,n}(0)}=\sum_{k=0}^{m}C_{n,k}(T),\\
+ C_{n,k}(T)&=\frac{(1-T)(1-QT)}{\sigma_m}
+ q^{-hk} B_k(q^{-k}/T)Z(q^kT)B_{m-k}(q^{k+1}T).
+ \end{aligned}
+\end{equation}
+The ordinary functional equation and the interchange of the two
+$B$-factors give the termwise symmetry
+\begin{equation}\label{eq:term-symmetry}
+ C_{n,k}(T)=Q^gT^{2g}C_{n,m-k}(1/(QT)).
+\end{equation}
+Indeed, with $T'=1/(QT)$ one has
+$(1-T')(1-QT')=(1-T)(1-QT)/(QT^2)$ and
+$Z(1/(qt))=q^{-h}t^{-2h}Z(t)$. Substituting these identities into
+\eqref{eq:C-terms} proves \eqref{eq:term-symmetry}.
+
+With $r=Q^{-1/2}$, the normalized polynomial
+$F_n(z)=C_n(rz)$ is real and reciprocal of degree $2g$.
+In particular
+\begin{equation}\label{eq:centered-real}
+ e^{-ig\theta}F_n(e^{i\theta})\in\mathbb R.
+\end{equation}
+Individual summands in \eqref{eq:C-terms} can have apparent poles;
+the sum is the geometric polynomial, and the arguments below either
+clear these poles or evaluate away from them.
+
+
+
+
+\section{Boundary winding and rank two}
+\label{sec:winding}
+\begin{lemma}\label{r4:winding}
+Let $D$ be a positive integer and $u$ a real polynomial of degree
+less than $D$, with $u(0)\ne0$ and no zeros on the unit circle.
+Let $k$ be its number of zeros, counted with multiplicity, in the open
+unit disk. If $D>2k$, then for either $\epsilon\in\{-1,1\}$ the polynomial
+\[
+ H(z)=u(z)+\epsilon z^D u(1/z)
+\]
+has at least $D-2k$ distinct zeros on the unit circle.
+\end{lemma}
+\begin{proof}
+Choose a continuous argument $\alpha(\theta)$ of $u(e^{i\theta})$.
+By the argument principle $\psi(\theta)=\alpha(\theta)-D\theta/2$
+changes by $-(D-2k)\pi$ in one turn. After division by
+$2 e^{iD\theta/2}|u(e^{i\theta})|$ the boundary value of $H$ is
+$\cos\psi$ if $\epsilon=1$ and $i\sin\psi$ otherwise. Start at any point
+where $H\ne0$, which exists since its coefficient of $z^D$ is
+$\epsilon u(0)\ne0$. The two endpoint phases straddle $D-2k$ distinct
+levels where the appropriate trigonometric function vanishes. Continuity
+gives one point of the open turn for each level.
+\end{proof}
+
+\begin{proposition}\label{prop:rank-two}
+For rank two in every positive genus the numerator has $2g$ simple
+zeros of modulus $q^{-1}$.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:WZ} put $B_1(x)=v_1/(1-qx)$. The two terms give
+\[
+ (1-qT)C_2(T)=P(T)-q^{-h}T P(qT).
+\]
+Set $z=qT$ and $u(z)=P(z/q)$. Ordinary reciprocity rewrites the
+right side as $u(z)-z^{2g+1}u(1/z)$. All roots of $u$ have modulus
+$\sqrt q>1$. Lemma~\ref{r4:winding} with $k=0$ gives $2g+1$ distinct
+circle roots. Removing the factor $1-z$ proves the assertion.
+\end{proof}
+
+
+\section{Rank three}\label{sec:rank-three}
+\begin{proposition}\label{prop:rank-three}
+For $g\ge3$ the rank-three numerator has $2g$ simple zeros of modulus $q^{-3/2}$.
+\end{proposition}
+\begin{proof}
+Put $r=q^{-3/2}$, $h=g-1$ and
+\[
+ a=v_1,\quad b=v_2,\quad
+ \lambda=\frac{a^2}{(q^2-1)b},\qquad
+ \rho=\frac{q}{(q-\sqrt q+1)^2},\qquad C=\frac{4q}{(q+1)^2}.
+\]
+In \eqref{eq:WZ} take all of the $k=0$ term and half of the $k=1$
+term, and multiply by $D(T)=\prod_{j=0}^3(1-q^jT)$. The resulting
+polynomial $U(T)$ is given by
+\[
+ \frac{U(T)}{b} = P(T)\big[(1-\lambda)-q^2(1-q\lambda)T\big]
+ -\frac{(q^2-1)\lambda}{2q^{g-1}}T P(qT).
+\]
+Indeed, $B_2(t)=b/(1-q^2t)-b\lambda/(1-qt)$ and
+$B_1(q^{-1}/T)=aT/(T-1)$. Under the reflection $T'=1/(q^3 T)$
+the two halves interchange and $D(T')=q^{-6} T^{-4}D(T)$.
+Thus, for $z=T/r$, $u(z)=U(rz)/b$, and $s_3=q^{3h}$,
+\begin{equation}\label{eq:rank3-reflection}
+ u(z)+z^{2g+2}u(1/z)=\frac{P_{X,3}(rz)}{s_3 b}
+              (1-z/\sqrt q)(1-\sqrt q\,z).
+\end{equation}
+We show first that the sufficient condition
+\begin{equation}\label{eq:rank3-criterion}
+ \sqrt q-1>(q\sqrt q-1)\lambda+
+           \frac{(q^2-1)\lambda}{2\sqrt q}\, C^g
+\end{equation}
+implies the result. The linear factor
+$(1-\lambda)-\sqrt q(1-q\lambda)z$ has a single zero in $(0,1)$:
+indeed $0<q\lambda<1$ follows from the bound below, and
+\eqref{eq:rank3-criterion} gives
+$\sqrt q(1-q\lambda)>1-\lambda$.
+On $|z|=1$ its modulus is therefore bounded below by
+$\sqrt q-1-(q\sqrt q-1)\lambda$.
+Dividing the Frobenius factors at radii $q^{-1}$ and $1$, and using
+$|1-e^{it}|/|1-q^{-1}e^{it}|\le 2/(1+q^{-1})$, gives
+\[
+ \left|\frac{P(qrz)}{P(rz)}\right|
+ \le \left(\frac{2q}{q+1}\right)^{2g}.
+\]
+It follows from \eqref{eq:rank3-criterion} that the second term of
+$u(z)$ has smaller modulus on the unit circle than the first.
+All the zeros of $P(rz)$ have modulus $q$.
+Rouch\'e's theorem consequently gives one interior zero for $u$ and
+none on the circle. Also $u(0)=1-\lambda>0$ and $\deg u\le2g+1$.
+By the plus-sign case of Lemma~\ref{r4:winding} with $D=2g+2$, the left side of
+\eqref{eq:rank3-reflection} has at least $2g$ distinct circle zeros.
+It also vanishes at the distinct off-circle points $q^{\pm1/2}$.
+The degree is $2g+2$, so the $2g$ zeros of $P_{X,3}(rz)$ are simple
+and on the unit circle.
+
+To check \eqref{eq:rank3-criterion}, ordinary reciprocity gives
+\[
+ \lambda=q^{-g-1}\frac{P(q^{-1})}{P(q^{-2})}
+ \le q^{-1}\rho^g.
+\]
+For the inequality, take the quotient of each of the $2g$ Frobenius
+factors and use $|1-Be^{it}|/|1-Ae^{it}|\le(1+B)/(1+A)$ for
+$0\le A\le B\le1$. The function
+$\sqrt\rho=\sqrt q/(q-\sqrt q+1)$ decreases for $q>1$.
+For $q\ge3$ we have $\rho\le\rho(3)<3/5$ and $C\le1$.
+The right side of \eqref{eq:rank3-criterion} divided by $\sqrt q$ is
+at most $\tfrac32 q\lambda\le\tfrac32(3/5)^3<1-1/\sqrt3$.
+
+For $q=2$, $C=8/9$, $\rho<4/5$. When $g\ge5$ use
+$L=(4/5)^5/2$ as an upper bound for $\lambda$.
+For $g=4$ there is a sharper bound from the geometric point counts.
+Write $P(T)=\prod_{i=1}^4(1-t_iT+2T^2)$ and $m=\sum_i t_i/4$.
+The inclusion $X(\mathbb F_2)\subseteq X(\mathbb F_4)$ implies
+$\sum_i(t_i^2-t_i)\le18$, hence
+$m\ge(1-\sqrt{19})/2>-17/10$. The function
+$\log (2(3-t)/(9/2-t))$ is concave and decreasing on
+$[-2\sqrt2,2\sqrt2]$. By the product expression for $\lambda$ and
+Jensen's inequality we may therefore use $L=(47/31)^4/32$:
+\[
+ \lambda=2^{-5}\prod_{i=1}^4\frac{2(3-t_i)}{9/2-t_i}
+ \le 2^{-5}\left(\frac{2(3-m)}{9/2-m}\right)^4<L.
+\]
+For transparency, in either case the required comparison is just
+\[
+ 2(1-2L)^2>
+ \left(1-L+\frac{3L}{2\sqrt2}(8/9)^e\right)^2,
+ \qquad (L,e)=\big((4/5)^5/2,5\big)
+       \quad\text{or}\quad \big((47/31)^4/32,4\big).
+\]
+One can avoid quadratic arithmetic entirely by checking
+$\frac{140}{99}(1-2L)>1-L+\frac{297}{280}L(8/9)^e$ in each case;
+$140/99<\sqrt2$ follows by squaring. Both sides are positive.
+Thus \eqref{eq:rank3-criterion} holds throughout these ranges.
+
+Only $(q,g,n)=(2,3,3)$ remains. Apply the genus-three finite
+certificate of Proposition~\ref{prop:finite-three} with $Q=8$ to the same 215 ordinary
+inputs as in rank four over $\mathbb F_2$. Its five scaled margins
+exceed $(2,26,4/5,47,2)$ componentwise. This proves simplicity and
+the asserted moduli in this last case.
+
+\end{proof}
+
+\begin{remark}
+There is a distinction between the Riemann hypothesis in rank three
+and the stronger assertion about one half of the sum in
+\cite[\S4.1, Propositions~4.1 and~4.8]{WengRH}.
+For example, let $X$ be the smooth plane quartic
+$x^4+y^4+z^4=0$ over $\mathbb F_9$. The norm map
+$\mathbb F_9\to\mathbb F_3$, $t\mapsto t^4$, has fiber sizes $1,4,4$,
+so direct counting gives $24$ affine and $4$ infinite points.
+Thus $g=3$ and equality in Weil's bound gives $P(T)=(1+3T)^6$.
+Here $\lambda=81/117649$. For the half-sum denoted
+$\widehat\zeta^{\ge2}_{X/\mathbb F_q;3}$ in that reference the
+cleared polynomial just computed is
+\[
+ \frac{117649}{b}U(T)=(1+3T)^6(117568-9470520T)
+                        -40T(1+27T)^6 .
+\]
+It is positive at $T=1/81$ and negative at $2/81$.
+Inside that interval, $D(T)\ne0$, so the half-sum has a zero with
+$|T|<1/9$. The corresponding real zero has $\operatorname{Re}s>1/3$, whereas the cited propositions place all zeros of this half-sum on $\operatorname{Re}s=1/3$. The argument above uses only its number of zeros in the disk.
+\end{remark}
+
+
+\section{Rank four}
+\label{r4:sec}
+
+This section proves the rank-four case by grouping the composition
+formula into two halves.  The numerator of one half has exactly one
+zero inside the critical circle.  Its winding number then determines
+enough zeros of the full numerator to prove the Riemann hypothesis.
+
+\begin{theorem}\label{r4:theorem}
+Let $X/\mathbb F_q$ be a smooth projective geometrically connected
+curve of genus $g\ge3$ with $(g,q)\ne(3,2)$. Every zero of the geometric rank-four zeta
+numerator $P_{X,4}(T)$ has absolute value $q^{-2}$, and all its
+$2g$ zeros are simple.
+\end{theorem}
+
+\subsection{The exact half-sum numerator}
+
+Write $h=g-1$ and
+\[
+ Z(T)=\frac{P(T)}{(1-T)(1-qT)},\qquad
+ P(T)=\prod_{j=1}^{2g}(1-\alpha_jT),\qquad
+ |\alpha_j|=\sqrt q.
+\]
+The last equality is the ordinary Weil theorem~\cite{Weil}.
+Set
+\[
+ a=v_1=\frac{P(1)}{q-1},\qquad
+ b=v_2=a q^{2h}Z(q^{-2}),\qquad
+ c=v_3=b q^{3h}Z(q^{-3}),\qquad
+ s_4=q^{6h}.
+\]
+These quantities are positive.  The composition functions needed
+for rank four are
+\begin{align*}
+ B_1(x)&=\frac a{1-qx},\\
+ B_2(x)&=\frac b{1-q^2x}
+       +\frac{a^2}{(1-q^2)(1-qx)},\\
+ B_3(x)&=\frac c{1-q^3x}
+ +\frac{ab}{1-q^3}
+       \left(\frac1{1-q^2x}+\frac1{1-qx}\right)
+ +\frac{a^3}{(1-q^2)^2(1-qx)}.
+\end{align*}
+
+Apply \eqref{eq:WZ} with $n=4$. Let $G(T)$ be the sum of the terms $k=0,1$ on the right.
+Put
+\[
+ D(T)=\prod_{j=0}^{4}(1-q^jT),\qquad
+ d=\frac{ab}{1-q^3},\qquad
+ e=\frac{a^3}{(1-q^2)^2}.
+\]
+Direct multiplication gives $G(T)=U(T)/D(T)$, where
+\begin{equation}\label{r4:U}
+\begin{split}
+ U(T)={}&P(T)\bigl[
+ c(1-q^2T)(1-q^3T)
+ +d(1-q^2T)(1-q^4T)\\
+ &\hspace{35mm}+(d+e)(1-q^3T)(1-q^4T)\bigr]\\
+ &-a q^{-h}T P(qT)
+ \left[b(1-q^3T)+\frac{a^2}{1-q^2}(1-q^4T)\right].
+\end{split}
+\end{equation}
+Indeed the two summands are $Z(T)B_3(qT)$ and
+$q^{-h}B_1(q^{-1}/T)Z(qT)B_2(q^2T)$, with
+$B_1(q^{-1}/T)=aT/(T-1)$.
+
+The two other rank-four terms in~\eqref{eq:WZ} are the
+functional-equation reflection of $G$.  For $T'=1/(q^4T)$,
+\[
+ \frac{Z_{X,4}(T)}{s_4}
+ =G(T)+q^{4h}T^{2h}G(T'),\qquad
+ D(T')=-q^{-10}T^{-5}D(T).
+\]
+Consequently
+\begin{equation}\label{r4:anti-reciprocal-T}
+ \frac{P_{X,4}(T)}{s_4}\prod_{j=1}^{3}(1-q^jT)
+ =U(T)-q^{4g+6}T^{2g+3}U(1/(q^4T)).
+\end{equation}
+Define $z=q^2T$ and $u(z)=U(z/q^2)/c$.  Then
+\begin{equation}\label{r4:anti-reciprocal-z}
+ H(z):=u(z)-z^{2g+3}u(1/z)
+ =\frac{P_{X,4}(z/q^2)}{s_4c}
+ (1-z/q)(1-z)(1-qz).
+\end{equation}
+In particular $\deg u\le2g+2$.
+
+\subsection{Uniform bounds for two mass ratios}
+
+Introduce
+\begin{equation}\label{r4:parameters}
+ x=\frac{a^2}{b},\quad y=\frac{ab}{c},\quad
+ \lambda=\frac{x}{q^2-1},\quad
+ \mu=\frac{y}{q^3-1},\quad
+ K=\frac{q^3-1}{(q^2-1)^2},\quad
+ \eta=\mu(1-Kx).
+\end{equation}
+Set also
+\begin{align}
+ \rho&=\frac1q
+ \left(\frac{1+q^{-1/2}}{1+q^{-3/2}}\right)^2
+ =\frac q{(q-\sqrt q+1)^2},\label{r4:rho}\\
+ \tau&=\frac1{q^2}
+ \left(\frac{1+q^{-1/2}}{1+q^{-5/2}}\right)^2,
+ \qquad
+ \kappa=\frac{q^3-1}{q(q^2-1)}
+ =1+\frac1{q(q+1)}.\label{r4:tau}
+\end{align}
+
+\begin{lemma}\label{r4:mass-bounds}
+For $g\ge3$ and prime powers $q\ge2$ with $(g,q)\ne(3,2)$,
+\begin{align}
+ x&\le\frac{q^2-1}{q}\rho^g,
+ &y&\le\frac{(q^3-1)(q+1)}{q^2}\tau^g,
+ \label{r4:xy-bounds}\\
+ Kx&\le\kappa\rho^g\le\frac{896}{1875}<\frac12,
+ &\lambda&\le\frac1q\le\frac2{q+1},
+ \label{r4:small-parameters}\\
+ \mu(q^2+1)&<\frac13.
+ \label{r4:mu-bound}
+\end{align}
+In particular $0<\eta<\mu$ and
+\begin{equation}\label{r4:distance-parameters}
+ \mu(q+1)\le\frac15,\qquad
+ (1-\mu(q+1))^2\ge\frac{16}{25}
+ >\eta(q^2+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ordinary functional equation gives $P(1)=q^gP(q^{-1})$.
+Substitution into the definitions of $a,b,c$ yields
+\[
+ x=(q^2-1)q^{-g-1}
+       \frac{P(q^{-1})}{P(q^{-2})},\qquad
+ y=\frac{(q^3-1)(q+1)}{q^{2g+2}}
+       \frac{P(q^{-1})}{P(q^{-3})}.
+\]
+Group the Frobenius factors into pairs
+$1-2\sqrt q\,t_jT+qT^2$, with $-1\le t_j\le1$.
+For $0<B<A<1$, the derivative with respect to $t$ of
+\[
+ \frac{1-2tA+A^2}{1-2tB+B^2}
+\]
+has the sign of $(B-A)(1-AB)$ and is negative.  Its maximum is
+therefore attained at $t=-1$.  Applying this to each pair proves
+\eqref{r4:xy-bounds}.
+
+For $t=\sqrt q>1$, the function
+$\sqrt\rho=t/(t^2-t+1)$ decreases with $t$.  At $q=2$,
+\[
+ \rho=\frac{22+12\sqrt2}{49}
+ <\frac{39}{49}<\frac45,
+\]
+using $\sqrt2<17/12$.  For $q=2$ we have $g\ge4$ and $\kappa=7/6$, hence
+\[
+ Kx\le\kappa\rho^g
+ \le\frac76\left(\frac45\right)^4
+ =\frac{896}{1875}<\frac12.
+\]
+For $q\ge3$, $\rho\le\rho(3)<3/5$ and $\kappa\le13/12$, so
+$\kappa\rho^g\le(13/12)(3/5)^3<896/1875$. In both ranges
+$\lambda\le\rho^g/q\le1/q$, proving
+\eqref{r4:small-parameters}.
+
+For $q=2$,
+\[
+ \tau=\frac{4(3+2\sqrt2)}{33+8\sqrt2}<\frac8{15};
+\]
+the final comparison reduces to $\sqrt2<3/2$.  Thus
+\[
+ \mu(q^2+1)
+ \le\frac{15}{4}\left(\frac8{15}\right)^4
+ =\frac{1024}{3375}<\frac13.
+\]
+For $q\ge3$, the inequality $(1+q^{-1/2})^2<3$ gives
+$\tau<3/q^2\le1/3$, whence
+\[
+ \mu(q^2+1)
+ \le\frac{27(q+1)(q^2+1)}{q^{8}}
+ \le\frac{40}{243}<\frac13.
+\]
+The middle expression is
+$27(q^{-5}+q^{-6}+q^{-7}+q^{-8})$, which decreases with $q$.
+This proves~\eqref{r4:mu-bound}.
+Finally $(q+1)/(q^2+1)\le3/5$ for $q\ge2$, and
+$0<\eta<\mu$.  These facts give
+\eqref{r4:distance-parameters}.
+\end{proof}
+
+\subsection{A quadratic with one interior zero}
+
+With~\eqref{r4:parameters}, equation~\eqref{r4:U} becomes
+\begin{equation}\label{r4:u-model}
+ u(z)=P(z/q^2)A(z)
+       -yq^{-h-2}zP(z/q)B(z),
+\end{equation}
+where
+\begin{align}
+ A(z)&=(1-z)(1-qz)-\mu(1-z)(1-q^2z)
+             -\eta(1-qz)(1-q^2z),\label{r4:A}\\
+ B(z)&=(1-qz)-\lambda(1-q^2z).\label{r4:B}
+\end{align}
+
+\begin{lemma}\label{r4:A-roots}
+The polynomial $A$ has one root in $(1/q,1)$ and its other root
+in $(1,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Its leading coefficient is
+\[
+ q-\mu q^2-\eta q^3
+ \ge q-\mu(q^2+q^3)>q/3>0,
+\]
+because $\eta<\mu$, $\mu(q^2+1)<1/3$, and
+$q(q+1)\le2(q^2+1)$.  Moreover,
+\[
+ A(1/q)=\frac{\mu(q-1)^2}{q}>0,
+ \qquad
+ A(1)=-\eta(q-1)(q^2-1)<0.
+\]
+The intermediate value theorem supplies a root in $(1/q,1)$ and,
+using the positive leading coefficient, another in $(1,\infty)$.
+These exhaust the two roots of $A$.
+\end{proof}
+
+\subsection{A boundary estimate retaining the cancellation}
+
+\begin{lemma}\label{r4:boundary}
+For every $|z|=1$,
+\begin{equation}\label{r4:B-over-A}
+ \frac{|B(z)|}{|A(z)|}\le\frac1{\eta(q^2-1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ U_1(z)=\frac{1-z}{1-qz},\qquad
+ U_2(z)=\frac{1-z}{1-q^2z},\qquad
+ F(z)=U_2(z)-\mu U_1(z).
+\]
+Then
+\begin{equation}\label{r4:A-factor}
+ A(z)=(1-qz)(1-q^2z)(F(z)-\eta).
+\end{equation}
+For $z=e^{i\theta}$,
+\[
+ \operatorname{Re}U_j(z)
+ =\frac{(1+q^j)(1-\cos\theta)}{|1-q^jz|^2}\ge0,
+ \qquad
+ \operatorname{Re}U_2=\frac{1+q^2}{2}|U_2|^2.
+\]
+The elementary circle inequality
+$|1-q^2z|/|1-qz|\le q+1$ gives
+$|U_1|\le(q+1)|U_2|$.  Consequently
+\[
+ |F|\ge(1-\mu(q+1))|U_2|,\qquad
+ \operatorname{Re}F\le\operatorname{Re}U_2
+ =\frac{1+q^2}{2}|U_2|^2.
+\]
+It follows that
+\begin{align*}
+ |F-\eta|^2
+ &=\eta^2+|F|^2-2\eta\operatorname{Re}F\\
+ &\ge\eta^2+
+ \bigl((1-\mu(q+1))^2-\eta(1+q^2)\bigr)|U_2|^2
+ \ge\eta^2,
+\end{align*}
+where the last step uses~\eqref{r4:distance-parameters}.
+
+For the second required estimate, set
+$f=1/(1-q^2z)$ and $v=1/(1-qz)$.  On the unit circle,
+\begin{equation}\label{r4:real-ratio}
+ \operatorname{Re}\frac f v
+ =\operatorname{Re}\frac{1-qz}{1-q^2z}
+ \ge\frac1{q+1}.
+\end{equation}
+After multiplication by $(q+1)|1-q^2z|^2$, the difference in
+\eqref{r4:real-ratio} is
+$q(q^2+1)(1-\cos\theta)\ge0$.  Since
+$\lambda\le2/(q+1)$,
+\[
+ |f-\lambda v|^2
+ =|f|^2-\lambda|v|^2
+      \left(2\operatorname{Re}\frac f v-\lambda\right)
+ \le|f|^2.
+\]
+It follows that
+\[
+ \left|\frac{B(z)}{(1-qz)(1-q^2z)}\right|
+ =\left|\frac1{1-q^2z}-\frac\lambda{1-qz}\right|
+ \le\frac1{q^2-1}.
+\]
+Together with~\eqref{r4:A-factor} and $|F-\eta|\ge\eta$,
+this proves~\eqref{r4:B-over-A}.
+\end{proof}
+
+\begin{proposition}\label{r4:u-one-root}
+The polynomial $u$ has exactly one zero, counted with multiplicity,
+in the open unit disk and no zero on the unit circle.
+\end{proposition}
+
+\begin{proof}
+For $0\le A\le B<1$, direct comparison of squared absolute values
+gives
+\[
+ \frac{|1-Be^{it}|}{|1-Ae^{it}|}
+ \le\frac{1+B}{1+A}.
+\]
+Apply this to each Frobenius factor with
+$A=q^{-3/2}$ and $B=q^{-1/2}$ to obtain
+\begin{equation}\label{r4:polynomial-ratio}
+ \left|\frac{P(z/q)}{P(z/q^2)}\right|
+ \le\left(\frac{1+q^{-1/2}}{1+q^{-3/2}}\right)^{2g}
+ =(q\rho)^g\qquad(|z|=1).
+\end{equation}
+The ratio of the second term of~\eqref{r4:u-model} to the first
+is therefore at most
+\begin{align}
+ \frac{yq^{-h-2}(q\rho)^g}{\eta(q^2-1)}
+ &=\frac{q^3-1}{q(q^2-1)}\frac{\rho^g}{1-Kx}\notag\\
+ &\le\frac{896/1875}{1-896/1875}
+ =\frac{896}{979}<1.\label{r4:rouche-gap}
+\end{align}
+Here we used $h=g-1$ and
+Lemma~\ref{r4:mass-bounds}.  The roots of $P(z/q^2)$ have absolute
+value $q^{3/2}>1$.  By Lemma~\ref{r4:A-roots}, the polynomial
+$P(z/q^2)A(z)$ has exactly one zero in the open disk and none on
+the circle.  Rouch\'e's theorem and~\eqref{r4:rouche-gap} give the
+assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{r4:theorem}]
+Apply Lemma~\ref{r4:winding} with $\epsilon=-1$, $D=2g+3$ and $k=1$, using
+Proposition~\ref{r4:u-one-root}.  Its remaining hypothesis follows
+from
+\[
+ u(0)=1-\mu-\eta>0,
+\]
+because $\eta<\mu$ and
+$\mu<1/(3(q^2+1))\le1/15$.
+Thus $H$ in~\eqref{r4:anti-reciprocal-z} has at least $2g+1$
+distinct circle zeros.  The same identity supplies the two
+additional distinct off-circle zeros $z=q$ and $z=1/q$.
+Since $H$ has degree exactly $2g+3$, these exhaust all its zeros
+and each is simple.  Its explicit factor $1-z$ accounts for one
+of the circle zeros.  The other $2g$ are precisely the zeros of
+$P_{X,4}(z/q^2)$.  They are simple and lie on $|z|=1$, as required.
+\end{proof}
+
+
+
+\section{Ranks at least five}
+\label{r5:section}
+
+\begin{proposition}\label{r5:main}
+Suppose $g\ge3$ and $n\ge5$. Except possibly when $g=3$, $q=2$
+and $n\in\{5,6\}$, all $2g$ zeros of $P_{X,n}$ are simple and
+have modulus $q^{-n/2}$.
+\end{proposition}
+
+We compare the two endpoint terms of the composition identity with
+all of its interior terms on the critical circle. The estimates below
+reduce every rank $n\ge7$ to the single pair $(g,q)=(3,2)$.
+For $n=5,6$ two boundary pairs suffice, $(3,3)$ and $(4,2)$.
+
+We use the notation of Section~\ref{sec:intro}. The normalized summands are those of \eqref{eq:C-terms}, and their symmetry is \eqref{eq:term-symmetry}.
+
+\subsection{A uniform bound for the exact mass ratios}
+\label{r5:mass}
+
+Set
+
+\[
+H_j(q)=\prod_{a=1}^j(1-q^{-a}),\qquad D_j(q)=H_j(q)H_{j-1}(q),\qquad H_0=D_0=1.
+\]
+
+Writing \(v_j=q^{hj(j+1)/2}w_j\), reciprocity of \(P_X\) gives
+
+\begin{equation}
+w_j=\frac{\prod_{a=1}^jP(q^{-a})}{D_j(q)}.
+\label{r5:eq3}
+\end{equation}
+
+For \(i\le j\), let \(K_{ij}(q)=D_{i+j}(q)/(D_i(q)D_j(q))\). Pairing conjugate Frobenius roots yields
+
+\[
+\frac{v_iv_j}{v_{i+j}}
+=q^{-hij}K_{ij}(q)
+\prod_{\nu=1}^g\prod_{s=1}^i
+\frac{1-2c_\nu q^{1/2-s}+q^{1-2s}}
+ {1-2c_\nu q^{1/2-j-s}+q^{1-2j-2s}},\quad -1\le c_\nu\le1.
+\]
+
+For \(0<y<x<1\), the ratio
+\((1-2cx+x^2)/(1-2cy+y^2)\) decreases with \(c\): its logarithmic derivative is
+\(-2x/(1-2cx+x^2)+2y/(1-2cy+y^2)<0\), because \(u/(1-2cu+u^2)\) increases for \(0<u<1\). Its maximum is therefore attained at \(c=-1\).
+
+Fix \(\lambda_0=5/7\); then \(q^{-1/2}<\lambda_0\) for every \(q\ge2\). The quotient \((1+x)/(1+q^{-j}x)\) increases with \(x\), so
+
+\begin{equation}
+\frac{v_iv_j}{v_{i+j}}
+\le K_{ij}(q)q^{-hij}
+\prod_{s=1}^i\left(
+\frac{1+\lambda_0 q^{1-s}}{1+\lambda_0 q^{1-j-s}}
+\right)^{2g}.
+\label{r5:eq4}
+\end{equation}
+
+We replace \(K_{ij}(q)\) by a constant independent of \(q\). With \(t=q^{-1}\),
+
+\[
+K_{ij}(q)=(1-t^{i+j-1})
+\genfrac{[}{]}{0pt}{}{i+j}{i}_t\genfrac{[}{]}{0pt}{}{i+j-2}{i-1}_t.
+\]
+
+Here
+\[
+ \genfrac{[}{]}{0pt}{}{a}{b}_t
+ =\frac{\prod_{s=1}^{a}(1-t^s)}
+ {\prod_{s=1}^{b}(1-t^s)\prod_{s=1}^{a-b}(1-t^s)}.
+\]
+These are polynomials with nonnegative coefficients, as follows
+inductively from the recurrence
+\[
+ \genfrac{[}{]}{0pt}{}{a}{b}_t
+ =\genfrac{[}{]}{0pt}{}{a-1}{b-1}_t
+ +t^b\genfrac{[}{]}{0pt}{}{a-1}{b}_t
+\]
+and the boundary values equal to one. Dropping the factor
+$1-t^{i+j-1}$ and evaluating the two polynomials at $t=1/2$
+therefore gives a bound for every $q\ge2$. Also
+$D_{i+j}(q)\le D_j(q)$ and $D_i(q)\ge D_i(2)$, so
+$K_{ij}(q)\le1/D_i(2)$. Consequently the following is a universal
+upper bound:
+
+\begin{equation}
+\kappa_{ij}=
+\min\left\{\frac1{D_i(2)},
+\frac{K_{ij}(2)}{1-2^{-(i+j-1)}}\right\},\qquad i\le j,
+\label{r5:eq5}
+\end{equation}
+
+with the further improvement \(\kappa_{11}=1\), since \(K_{11}(q)=1-q^{-2}\). Extend \(\kappa\) symmetrically.
+
+Define the positive bound
+
+\begin{equation}
+R_{ij}(g,q)=\kappa_{ij}q^{-(g-1)ij}
+\prod_{s=1}^{\min(i,j)}
+\left(\frac{1+\lambda_0 q^{1-s}}
+ {1+\lambda_0 q^{1-\max(i,j)-s}}\right)^{2g}.
+\label{r5:eq6}
+\end{equation}
+
+\begin{lemma}[Uniform mass bounds]\label{r5:mass-lemma}
+For all $i,j\ge1$, the mass ratio satisfies
+$v_iv_j/v_{i+j}\le R_{ij}(g,q)$. For the majorant regarded as a
+function of real $q\ge2$ and integer $g\ge3$, one has
+
+\begin{equation}
+\frac{\partial\log R_{ij}}{\partial\log q}
+\le-ij\left(\frac{9g}{19}-1\right).
+\label{r5:eq7}
+\end{equation}
+
+and
+\begin{equation}
+\beta_{ij}:=\frac{R_{ij}(g+1,q)}{R_{ij}(g,q)}
+\le\left(\frac{288}{361}\right)^{ij}.
+\label{r5:eq8}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The mass inequality follows from the preceding construction. For~\eqref{r5:eq7},
+by symmetry assume $i\le j$.
+
+Indeed, with \(a_s=\lambda_0 q^{1-s}\) and \(b_s=a_sq^{-j}\),
+
+\[
+\frac{\partial}{\partial\log q}\log\frac{1+a_s}{1+b_s}
+=j\frac{b_s}{1+b_s}+(s-1)
+\left(\frac{b_s}{1+b_s}-\frac{a_s}{1+a_s}\right)
+\le\frac{5j}{19}.
+\]
+
+For~\eqref{r5:eq8}, telescoping each radial quotient over $j$
+successive steps gives
+
+\[
+\beta_{ij}\le\beta_{11}(q)^{ij}
+\le\left(\frac{288}{361}\right)^{ij},
+\]
+
+because each step has numerator argument at most \(\lambda_0\), and
+
+\[
+\beta_{11}(q)=q^{-1}
+\left(\frac{1+\lambda_0}{1+\lambda_0/q}\right)^2
+\]
+
+decreases for \(q>\lambda_0\). Its value at \(q=2\) is \(288/361<4/5\).
+\end{proof}
+
+\subsection{Positive composition bounds}
+\label{r5:compositions}
+
+For \(j\ge1\), define
+
+\begin{equation}
+L_{j,j}=1,\qquad
+L_{j,k}=R_{k,j-k}\sum_{a=1}^{j-k}
+\frac{L_{j-k,a}}{q^{a+k}-1}\quad(1\le k<j).
+\label{r5:eq9}
+\end{equation}
+
+Set
+
+\[
+E_j=\sum_{k=1}^{j-1}L_{j,k},\qquad \mathcal C_j=1+E_j.
+\]
+
+\begin{lemma}[Positive composition bounds]\label{r5:composition-lemma}
+The quantities above satisfy
+
+\begin{equation}
+\sum_{\substack{K\models j\\k_\ell=k}}\frac{|W(K)|}{v_j}\le L_{j,k},
+\qquad \left|\frac{\sigma_j}{v_j}-1\right|\le E_j.
+\label{r5:eq10}
+\end{equation}
+Moreover, $E_j(g,q)$ decreases as either $g$ or $q$ increases.
+\end{lemma}
+
+\begin{proof}
+Deleting the final part $k$ of a composition, whose preceding part
+is $a$, multiplies its normalized absolute weight by
+$(v_kv_{j-k}/v_j)/(q^{a+k}-1)$. Lemma~\ref{r5:mass-lemma}
+and induction prove the first bound in~\eqref{r5:eq10}; the
+singleton has normalized weight one, which proves the second.
+Every \(L_{j,k}\) is a finite sum of positive products. For a composition with parts \(k_1,\ldots,k_\ell\), the sum of the split products occurring in its successive applications of \eqref{r5:eq9} is \(\sum_{a<b}k_ak_b\). If \(\ell\ge2\), then
+
+\begin{equation}
+\sum_{a<b}k_ak_b\ge j-1,
+\qquad \sum_{a=1}^{\ell-1}(k_a+k_{a+1})
+=2j-k_1-k_\ell\ge j.
+\label{r5:eq11}
+\end{equation}
+
+Equations \eqref{r5:eq7} and \eqref{r5:eq8} therefore control every composition separately, including its genus and field dependence.
+All adjacency factors also decrease with $q$, proving the assertion
+about $E_j$ without assuming any normalization denominator is positive.
+\end{proof}
+
+\subsection{Endpoint phase}
+\label{r5:phase}
+
+Let
+
+\[
+H(T)=\frac{P(T)}{1-qT}=(1-T)Z(T),\qquad
+\phi(\theta)=g\theta-\operatorname{Im}\log H(re^{i\theta}).
+\]
+
+The analytic logarithm is defined on the disk \(|T|<1/q\) and is zero at the origin. It is real on the real interval. Thus
+
+\[
+\phi(k\pi)=gk\pi,\qquad
+\phi(\theta+2\pi)=\phi(\theta)+2g\pi.
+\]
+
+Put \(a=\sqrt q\,r\), \(b=qr\). Bounding the real part of each logarithmic derivative gives
+
+\begin{equation}
+g\frac{1-a}{1+a}-\frac b{1-b}
+\le\phi'(\theta)\le
+M:=g\frac{1+a}{1-a}+\frac b{1+b}.
+\label{r5:eq12}
+\end{equation}
+
+For \(n\ge5\), \(q\ge2\), \(g\ge3\), the lower bound is positive: \(a\le1/4\) and \(b<1/2\) suffice.
+
+On the unit circle the centered endpoint model equals
+
+\[
+e^{-ig\theta}\bigl(H(re^{i\theta})+e^{2ig\theta}H(re^{-i\theta})\bigr)
+=2|H(re^{i\theta})|\cos\phi(\theta).
+\]
+
+\begin{lemma}[Phase comparison]\label{r5:phase-lemma}
+Let the relative error mean the absolute difference between
+$F_n(e^{i\theta})$ and
+$H(re^{i\theta})+e^{2ig\theta}H(re^{-i\theta})$, divided by
+$|H(re^{i\theta})|$. For odd $n$, a relative error less than $2$
+at the samples $\phi(\theta_j)=j\pi$, $0\le j\le g$, proves that
+all $2g$ zeros are simple and lie on the unit circle.
+For either parity, the same conclusion follows from a relative
+error less than $1$ at the samples
+$\phi(\theta_j)=(j+1/3)\pi$, $0\le j\le2g-1$.
+At every shifted sample, $|1-e^{i\theta_j}|\ge M^{-1}$.
+\end{lemma}
+
+\begin{proof}
+For odd \(n\), all the apparent denominators in \eqref{eq:C-terms} have critical-circle radii unequal to one. The \(g+1\) phase extrema on \([0,\pi]\) exist uniquely because $\phi$ is strictly increasing. A relative error strictly below \(2\) preserves the alternating signs. There are then \(g\) roots in the open upper semicircle and \(g\) conjugates below.
+
+For shifted samples of either parity, the unique angles lie in
+$(0,2\pi)$ and the centered endpoint signs are $(-1)^j|H|$.
+Their angular distance from \(2\pi\mathbf Z\) is at least \(\pi/(3M)\); consequently
+
+\begin{equation}
+|1-e^{i\theta_j}|\ge\frac1M.
+\label{r5:eq13}
+\end{equation}
+
+For this last inequality, \(M\ge g\ge3\), and \(\sin x\ge3x/\pi\) on \([0,\pi/6]\), applied to \(x=\pi/(6M)\), suffices. A relative error below \(1\) preserves the \(2g\) alternating signs. The centered polynomial is $2\pi$-periodic, so the closing arc from $\theta_{2g-1}$ to $\theta_0+2\pi$ also contains a zero. The \(2g\) disjoint open arcs therefore supply \(2g\) distinct zeros, exhausting the degree and proving simplicity.
+\end{proof}
+
+\subsection{Sharp error bound}
+\label{r5:errors}
+
+The following bound uses the same Frobenius factor at both radii:
+
+\begin{equation}
+\left|\frac{P(q^kT)}{P(T)}\right|
+\le\left(\frac{1+q^ka}{1+a}\right)^{2g}
+\qquad\left(k\le\frac{m}{2},\ |T|=r\right).
+\label{r5:eq14}
+\end{equation}
+
+For a single factor this follows because, for \(0\le u\le v\le1\),
+\(|1-ve^{it}|/|1-ue^{it}|\) is maximal at \(t=\pi\). Multiplying over the \(2g\) Weil roots proves \eqref{r5:eq14}.
+
+Write \(N=n/2\) and \(A=q^N=1/r\). Define a denominator bound, on the relevant phase samples, by
+
+\begin{equation}
+\Delta(e)=
+\begin{cases}|1-q^e|,&e\ne0,\\ M^{-1},&e=0.
+\end{cases}
+\label{r5:eq15}
+\end{equation}
+
+For odd \(n\), every exponent to which \(\Delta\) is applied below is a nonzero half integer.
+
+For \(1\le k\le m/2\), put \(l=m-k\), \(c=q^kr\), and
+
+\begin{equation}
+\mathcal L_k=\sum_{j=1}^kL_{k,j}
+\frac{1-r}{q^{j-k+N}-1},
+\label{r5:eq16}
+\end{equation}
+
+\begin{equation}
+\mathcal R_{l,k}=\sum_{j=1}^lL_{l,j}
+\begin{cases}
+\dfrac{A-1}{|1-q^{j+k+1-N}|},&j+k+1-N\ne0,\\[4pt]
+(A+1)M,&j+k+1-N=0.
+\end{cases}
+\label{r5:eq17}
+\end{equation}
+
+The critical numerator $A+1$ comes from $|1-Az|\le A+1$;
+the denominator is controlled at the shifted phase samples.
+
+\begin{proposition}[Error majorants]\label{r5:error-proposition}
+Suppose $E_m<1$. At the phase samples of
+Lemma~\ref{r5:phase-lemma}, the interior relative error is at most
+the following expression, where \(k=\min(k_0,m-k_0)\) in each summand:
+
+\begin{equation}
+\mathcal I_{g,n,q}=\frac1{1-E_m}
+\sum_{k_0=1}^{m-1}
+q^{-hk}R_{k,m-k}\mathcal L_k\mathcal R_{m-k,k}
+\frac{1-b}{1-q^kr}\frac1{\Delta(k+1-N)}
+\left(\frac{1+q^ka}{1+a}\right)^{2g}.
+\label{r5:eq18}
+\end{equation}
+
+The relative error of the two endpoints is at most
+
+\begin{equation}
+\mathcal E_{g,n,q}=\frac2{1-E_m}
+\sum_{j=1}^{m-1}L_{m,j}
+\frac{r(Q-q^{j+1})}{\Delta(j+1-N)}.
+\label{r5:eq19}
+\end{equation}
+Thus the total relative error is at most
+$\mathcal I_{g,n,q}+\mathcal E_{g,n,q}$.
+\end{proposition}
+
+\begin{proof}
+Dividing \eqref{eq:C-terms} by \(H(T)\), the factor \(1-T\) from the ordinary-zeta quotient can be absorbed into the left \(B\)-factor. For its final part \(j\), the maximum of
+
+\[
+\frac{|1-T|}{|1-q^{j-k}/T|}
+\]
+
+on the circle is \((1-r)/(q^{j-k+N}-1)\). Indeed the product of the two radii is \(q^{j-k}\le1\), and the ratio is maximal at angle zero (constant in the singleton case). This gives \eqref{r5:eq16}.
+
+The factor \(1-QT\) is absorbed into the right \(B\)-factor. The numerator radius is \(A\), the denominator radius is \(v=q^{j+k+1-N}\), and \(Av=q^{j+k+1}>1\). The index range $j\le m-k$ also gives $v\le A$. For \(v\ne1\), these inequalities make the quotient maximal at angle zero, with value \((A-1)/|1-v|\). For \(v=1\), use \(|1-Az|\le A+1\) and \eqref{r5:eq13}. This gives \eqref{r5:eq17}.
+
+The remaining ratio of the small ordinary-zeta factors is bounded by
+
+\[
+\frac{|1-qT|}{|1-q^kT|}\le\frac{1-b}{1-c},\qquad c=q^kr<1,
+\]
+
+with equality identically for \(k=1\). The final ordinary denominator gives \(\Delta(k+1-N)^{-1}\). Equation \eqref{r5:eq14}, the mass ratio, and term symmetry now prove \eqref{r5:eq18}.
+
+For \eqref{r5:eq19}, subtract the normalization before taking absolute values:
+
+\[
+\frac{C_{n,0}(T)}{H(T)}-1
+=\frac1{\sigma_m}\sum_{K\models m}W(K)
+\left(\frac{1-QT}{1-q^{k_\ell+1}T}-1\right).
+\]
+
+The singleton cancels. The difference in parentheses is
+\(T(q^{k_\ell+1}-Q)/(1-q^{k_\ell+1}T)\). Apply \eqref{r5:eq10}, \eqref{r5:eq15}, and symmetry.
+\end{proof}
+
+\subsection{Monotonicity in genus and field size}
+\label{r5:monotonicity}
+
+\begin{proposition}[Reduction to the boundary parameters]
+\label{r5:monotonicity-proposition}
+Fix $n\ge5$ and a boundary pair $(g_0,q_0)$ from the following list:
+\[
+ (3,2)\ (n\ge7),\qquad (3,3)\ (n=5,6),\qquad (4,2)\ (n=5,6).
+\]
+If $E_m(g_0,q_0)<1$, the denominators $1-E_m$ are positive on
+$g\ge g_0$, $q\ge q_0$. Both error bounds attain their maximum
+there at $(g_0,q_0)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{r5:composition-lemma}, $E_m(g,q)\le E_m(g_0,q_0)$
+throughout the indicated range. In particular, $(1-E_m)^{-1}$ is
+positive and nonincreasing in either parameter.
+
+\paragraph{Genus.}
+
+Every \(L\) summand is a product of mass bounds and positive adjacency factors. By \eqref{r5:eq8}, increasing \(g\) decreases each nontrivial composition summand by at least the factor \((288/361)^{j-1}\). In \eqref{r5:eq18}, the outer mass contributes \(\beta_{k,l}\), while the other genus-dependent factor satisfies
+
+\begin{equation}
+q^{-k}\left(\frac{1+q^ka}{1+a}\right)^2\le1.
+\label{r5:eq20}
+\end{equation}
+
+To verify \eqref{r5:eq20}, set \(t=(n-1)/2\), so \(a=q^{-t}\). Its square-root form is
+\(q^{-k/2}+q^{k/2-t}\le1+q^{-t}\), equivalent to
+\((1-q^{-k/2})(1-q^{k/2-t})\ge0\).
+
+The only increasing factors are copies of \(M\), which is affine in \(g\) with positive intercept. Thus \(M(g+1)/M(g)<(g+1)/g\le4/3\). There are at most two copies of \(M\) in an interior term and at most one in an endpoint term. In fact the two possible interior critical denominators cannot coincide, but this refinement is unnecessary. Since \(kl\ge n-2\ge3\),
+
+\[
+\left(\frac{288}{361}\right)^3\left(\frac43\right)^2<1.
+\]
+
+This proves strict decrease for the interior terms; \eqref{r5:eq11} proves the endpoint assertion in the same way. The factor \((1-E_m)^{-1}\) also decreases.
+
+\paragraph{Field size.}
+
+Let \(c_g=9g/19-1>0\). Equation \eqref{r5:eq7} says that each mass contributes logarithmic derivative at most \(-c_gij\). All internal \(L\)-factors and \((1-E_m)^{-1}\) decrease in \(q\).
+
+For an interior summand expand \eqref{r5:eq16}, \eqref{r5:eq17}, and the remaining denominators. Let $j$ and $p$ be the final parts in the left and right factors, and write $x_+=\max(x,0)$. Every noncritical denominator is
+\(q^{e_+}(1-q^{-|e|})\). The inverse of the second factor decreases with \(q\), as does \(M\). Put $e=p+k+1-N$ and $\delta=k+1-N$. The total explicit exponent of \(q\), outside the outer mass and the radial polynomial factor, is exactly
+
+\[
+-(g-1)k-(j-k+N)+N-e_+-\delta_+
+=-(g-2)k-j-e_+-\delta_+\le1-g.
+\]
+This formula also covers the critical cases by setting the
+corresponding positive part equal to zero.
+
+There are at most two increasing numerator factors \(1-q^{-N}\) and one \(1-q^{-(N-1)}\). Their total logarithmic derivative is less than \(2\). Indeed, \(u/(2^u-1)\) decreases for \(u>0\), \(N\ge5/2\), and \(\sqrt2>7/5\) gives
+
+\[
+\frac{2N}{2^N-1}+\frac{N-1}{2^{N-1}-1}
+\le\frac{25}{23}+\frac56=\frac{265}{138}<2.
+\]
+
+The critical numerator \(1+q^{-N}\) decreases and needs no positive contribution.
+
+Put $t=(n-1)/2$. The logarithmic derivative of the radial factor in
+\eqref{r5:eq18} is
+\[
+2g\left(\frac{t}{q^t+1}-\frac{t-k}{q^{t-k}+1}\right)
+\le\frac{2gt}{q^t+1}.
+\]
+The function $u/(q^u+1)$ decreases for $u\ge2$ and $q\ge2$:
+the derivative has the sign of $1+q^u(1-u\log q)$, negative at
+$u=2$, $q=2$ and decreasing with $u\log q$ thereon. Thus the
+radial contribution is at most $4g/5$ in general, at most $2g/3$
+when $n\ge7$, and at most $2g/5$ when $q\ge3$.
+Combining these bounds with the exponent, numerator and outer mass
+bounds above gives the following strict upper bounds for the
+logarithmic derivative of an interior summand:
+\[
+\begin{array}{c|c|c}
+\text{range} &\text{upper bound}&\text{value at minimum genus}\\ \hline
+ g\ge4,\ q\ge2 &(1-g)+2-3c_g+4g/5&-46/95\\
+ g\ge3,\ q\ge3 &(1-g)+2-3c_g+2g/5&-6/95\\
+ g\ge3,\ n\ge7 &(1-g)+2-5c_g+2g/3&-2/19
+\end{array}
+\]
+Here $kl\ge n-2$ and each displayed bound decreases with $g$.
+
+For an endpoint summand, its elementary prefactor in \eqref{r5:eq19} has logarithmic derivative at most \(N+1\): the explicit power is at most \(q^N\), and its one increasing numerator factor \(1-q^{-d}\) has \(d=n-j-1\ge1\), hence derivative at most \(1\). By \eqref{r5:eq11}, its nontrivial composition contributes derivative at most
+
+\[
+-c_g(m-1)-m<-(N+1)\qquad(g\ge3,m\ge4).
+\]
+
+This completes the field-size estimate.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{Exact finite comparisons}
+\label{r5:finite}
+
+\begin{proposition}[Finite certificate]\label{r5:finite-proposition}
+At every parameter choice in the following table $E_m<1$,
+and the strict upper bound for $\mathcal I+\mathcal E$ holds.
+At $(g,q)=(3,2)$, $\mathcal C_j<3/2$ for $1\le j\le9$.
+\[
+\begin{array}{c|c|c|c}
+ g&q&n&\text{strict error bound}\\ \hline
+ 3&2&7,\ldots,19&9/100\\
+ 3&3&5&91/1000\\
+ 3&3&6&7/2000\\
+ 4&2&5&619/500\\
+ 4&2&6&79/1000
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}[Exact arithmetic verification]
+Compute $D_j(2)$ and $\kappa_{ij}$ from~\eqref{r5:eq5}; the
+argument $2$ in $D_j(2)$ also applies to the field-size-three row.
+Evaluate the rational masses by~\eqref{r5:eq6}, then compute the
+rows $L_{j,k}$ in increasing $j$ by~\eqref{r5:eq9}. Test
+$E_m<1$ and the initial bounds for $\mathcal C_j$ by clearing
+denominators. For each displayed $n$ substitute these rational entries
+in~\eqref{r5:eq16}--\eqref{r5:eq19}. To evaluate $q^{e/2}$ with
+integer $e$, write $e=2u+b$ with $b\in\{0,1\}$ and enclose
+$q^u(\sqrt q)^b$ using
+\[
+ d=10^{18},\quad h=\lfloor\sqrt{qd^2}\rfloor,\qquad
+ h/d<\sqrt q<(h+1)/d .
+\]
+Both inequalities are tested by squaring. Propagating rational
+endpoints and comparing the resulting upper endpoint with the
+corresponding entry gives the table. The companion program
+\texttt{verify\_phase.py} carries out these finite rational operations.
+\end{proof}
+
+\subsection{Infinite rank tail}
+\label{r5:tail}
+
+\begin{proposition}[The infinite rank range]\label{r5:tail-proposition}
+For every integer $n\ge20$, one has $E_{n-1}(3,2)<1/2$ and
+\[
+ \mathcal I_{3,n,2}+\mathcal E_{3,n,2}<\frac12.
+\]
+Here shifted phase samples are used for both parities.
+\end{proposition}
+
+\begin{proof}
+Work at $(g,q)=(3,2)$. First
+
+\[
+\prod_{s=1}^{\infty}(1+(5/7)2^{1-s})<\frac{10}{3}.
+\]
+
+For an entirely rational verification, take the first four factors and bound the remaining product by \(1/(1-5/56)=56/51\); their product is less than \(10/3\). Here we use the elementary inequality \(\prod(1+u_j)\le(1-\sum u_j)^{-1}\) for nonnegative \(u_j\) of sum less than one, obtained by expanding the product. Also,
+\[
+\prod_{a\ge1}(1-2^{-a})
+\ge\frac12\frac34\left(1-\sum_{a\ge3}2^{-a}\right)
+=\frac9{32}.
+\]
+This uses \(\prod(1-u_j)\ge1-\sum u_j\) on the remaining factors. Consequently \(\kappa_{ij}\le1/D_i(2)\le1024/81<13\). Thus
+
+\begin{equation}
+R_{ij}(3,2)\le C_0 2^{-2ij},\qquad C_0=13(10/3)^6.
+\label{r5:eq22}
+\end{equation}
+
+The recurrence \eqref{r5:eq9} and Proposition~\ref{r5:finite-proposition} give
+$\mathcal C_j<2$ for every $j$. Indeed, for $1\le k<j$,
+\[
+ k(j-k)-(j-1)=(k-1)(j-k-1)\ge0,
+\]
+and each adjacency denominator is at least $3$. Thus, for
+\(j\ge10\), if preceding rows are at most two, the sum of
+recurrence weights is bounded by
+
+\[
+\frac{C_0}{3}(j-1)2^{-2(j-1)}
+\le\frac{9C_0}{3\cdot2^{18}}<\frac12.
+\]
+
+The bound decreases with $j$, since its successive ratio is
+$j/(4(j-1))\le5/18$ for $j\ge10$.
+Therefore $\mathcal C_j<1+2(1/2)=2$.
+The same estimate yields
+
+\begin{equation}
+E_m\le\frac{2C_0}{3}(m-1)2^{-2(m-1)}.
+\label{r5:eq23}
+\end{equation}
+
+For $n\ge20$ put
+\[
+ e_n=\frac{2C_0}{3}(n-2)2^{-2(n-2)}.
+\]
+Then $E_m\le e_n\le e_{20}<1/2$. We also have
+$r\le1/1024$, $b\le1/512$, and $a<1/512$, so
+\[
+ M<3\frac{1+1/512}{1-1/512}+1/512<5.
+\]
+The shifted samples in Lemma~\ref{r5:phase-lemma} therefore satisfy
+$|1-z|\ge M^{-1}>1/5$. Every nonzero exponent in the denominator
+bounds is an integer or half integer, and
+\[
+ \frac{|1-2^e|}{\max(1,2^e)}
+ =1-2^{-|e|}\ge1-2^{-1/2}>\frac15\qquad(e\ne0).
+\]
+Thus the majorant itself, including the critical case, satisfies
+$\Delta(e)\ge\frac15\max(1,2^e)$.
+
+Write $u=\min(k_0,m-k_0)$ and $v=m-u$, and set
+\[
+ \mathcal D_u=\sum_{j=1}^u2^{-j}L_{u,j}
+ \le\frac{\mathcal C_u}{2}\le1.
+\]
+The four denominator estimates used in an interior term are
+\begin{align*}
+ \mathcal L_u&\le5(1+r)2^{u-N}\mathcal D_u,&
+ \mathcal R_{v,u}&\le5(A+1)\mathcal C_v,\\
+ \frac{1-b}{1-2^ur}&\le5(1+b),&
+ \Delta(u+1-N)^{-1}&\le5.
+\end{align*}
+In the first inequality the left radius exceeds one. In the third,
+$2^ur\le2^{-1/2}$. The right and final bounds include the critical
+cases by $M<5$.
+The radial polynomial quotient to the sixth power is at most
+$2^6=64$, since $2^ua\le1$.
+Using $A+1=A(1+r)$, a single summand in~\eqref{r5:eq18} is at most
+\[
+ 625 C_0\,64\,
+ \frac{(1+r)^2(1+b)}{1-E_m}
+ \mathcal D_u\mathcal C_v\,2^{u-2u(n-u)}.
+\]
+The elementary rational comparison
+\[
+ \frac{(1+r)^2(1+b)}{1-E_m}
+ \le\frac{(1+1/1024)^2(1+1/512)}{1-e_{20}}<2
+\]
+is checked directly. Finally,
+\[
+ [u-2u(n-u)]-(3-2n)=(u-1)(2u+3-2n)\le0,
+\]
+because $1\le u\le(n-1)/2$. Since $\mathcal C_v\le2$ and
+there are $n-2$ interior summands, we obtain
+
+\begin{equation}
+\mathcal I_{3,n,2}
+\le625\cdot4C_0\cdot64\,(n-2)2^{3-2n}.
+\label{r5:eq24}
+\end{equation}
+
+The paired endpoint estimate is at most
+
+\begin{equation}
+\mathcal E_{3,n,2}
+\le20E_m2^{n/2}
+\le\frac{40C_0}{3}(n-2)2^{4-3n/2}.
+\label{r5:eq25}
+\end{equation}
+
+For example, in~\eqref{r5:eq19} put $w=2^{j+1-N}<A$.
+The elementary quotient is $(A-w)/\Delta(j+1-N)\le5A$.
+Thus $\mathcal E_{3,n,2}\le10E_m A/(1-E_m)<20E_m A$.
+
+Let $I_n$ and $B_n$ denote the right sides of~\eqref{r5:eq24}
+and~\eqref{r5:eq25}. For every consecutive rank $n\ge20$,
+\[
+ \frac{I_{n+1}}{I_n}=\frac{n-1}{4(n-2)}\le\frac{19}{72}<1,
+ \qquad
+ \frac{B_{n+1}}{B_n}
+ =\frac{n-1}{n-2}\,2^{-3/2}
+ \le\frac{19\sqrt2}{72}<1.
+\]
+At the first rank their exact rational values satisfy
+\[
+ I_{20}+B_{20}
+ =\frac{445859375}{1019215872}<\frac12.
+\]
+The two decreasing bounds cover every integer rank in the tail,
+including transitions between parities.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{r5:main}]
+Propositions~\ref{r5:finite-proposition} and~\ref{r5:tail-proposition}
+verify the hypotheses and the strict phase margins at every boundary
+pair in Proposition~\ref{r5:monotonicity-proposition}. That proposition
+extends the bounds to the asserted parameter ranges. Apply
+Proposition~\ref{r5:error-proposition} and Lemma~\ref{r5:phase-lemma},
+using extrema for odd $n<20$ and shifted samples otherwise. The resulting
+$2g$ distinct circle zeros exhaust the degree of $F_n$. Rescaling
+$T=q^{-n/2}z$ proves the proposition.
+\end{proof}
+
+
+\section{The four exceptional genus-three cases}\label{sec:finite-three}
+
+\begin{proposition}\label{prop:finite-three}
+For a genus-three curve over $\mathbf F_2$ and $n\in\{3,4,5,6\}$,
+all six zeros of $P_{X,n}$ are simple and have modulus $2^{-n/2}$.
+\end{proposition}
+
+For $Q>0$ write a normalized reciprocal sextic as
+\[
+ C(T)=1+aT+bT^2+cT^3+QbT^4+Q^2aT^5+Q^3T^6.
+\]
+Put $d=b-3Q$, $e=c-2Qa$ and $R(x)=x^3+ax^2+dx+e$. Then
+$C(T)=T^3R(T^{-1}+QT)$. Both solutions of $QT^2-xT+1=0$
+have modulus $Q^{-1/2}$ exactly when $x\in[-2\sqrt Q,2\sqrt Q]$.
+For convenience define the five margins
+\begin{align*}
+ M_1&=a^2d^2-4d^3-4a^3e-27e^2+18ade, & M_2&=36Q-a^2,\\
+ M_3&=b+Q, & M_4&=(b+9Q)^2-16Qa^2,\\
+ M_5&=4Q(b+Q)^2-(c+2Qa)^2.
+\end{align*}
+All roots of $R$ belong to the interval if and only if these margins
+are nonnegative. Indeed, $M_1$ is the cubic discriminant, so its
+nonnegativity is equivalent to real-rootedness, including multiplicities.
+Put $A=2\sqrt Q$. For a real-rooted monic cubic, containment in $[-A,A]$
+is equivalent to the coefficients of both $R(A+y)$ and $-R(-A-y)$
+being nonnegative. Necessity follows by factoring each into three
+linear factors with nonnegative constant terms. Conversely, both shifted
+polynomials are then positive for $y>0$. Their quadratic coefficients
+are $3A\pm a$, their linear coefficients are $b+9Q\pm4a\sqrt Q$,
+and their constant terms are $A(b+Q)\pm(c+2Qa)$. The simultaneous
+sign conditions are precisely $M_2,M_3,M_4,M_5\ge0$, since
+$M_3\ge0$ implies $b+9Q>0$. Strict positivity gives three distinct
+interior roots and hence six distinct circle zeros.
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite-three}]
+Set $q=2$. Write $(u,v,w)$ for the three free integral coefficients
+of the ordinary numerator. Weil's theorem \cite{Weil} gives nonnegative ordinary
+margins and the bounds
+\[
+ |u|\le 6\sqrt q,\qquad -q\le v\le15q,\qquad |w|\le20q^{3/2}.
+\]
+The bounds on $u,w$ follow by elementary symmetric functions.
+For the middle coefficient write $v=3q+\sum_{i<j}x_ix_j$, where the
+three ordinary real traces $x_i$ belong to $[-2\sqrt q,2\sqrt q]$.
+The pair sum is affine in each variable and its extrema on the cube
+are $-4q$ and $12q$. Enumerating this integer box and retaining the
+triples with nonnegative margins gives 215 inputs. It suffices to check
+the whole set, which contains the numerator of every curve in question.
+
+For each input $P$ and $n=3,4,5,6$ evaluate the right side of
+\eqref{eq:C-terms}, summed over $k$, at $T=-1,-2,-3$, using its
+literal ordered-composition weights. Denote the resulting values by
+$V(T)$. All evaluations avoid the denominator poles and the calculation
+checks $\sigma_{n-1}>0$ before division. Set $Q=q^n$ and interpolate
+a quadratic $ax^2+dx+e$ through the three pairs
+\[
+ x=T^{-1}+QT,\qquad y=T^{-3}V(T)-x^3.
+\]
+The three abscissae are distinct since $Q-T^{-2}>0$ for $T\le-1$.
+Set $b=d+3Q$ and $c=e+2Qa$. For a curve input the geometric degree,
+functional equation, and composition formula identify the resulting
+sextic with $C_n$ by the identity $C_n(T)=T^3R(T^{-1}+QT)$.
+For the other inputs interpolation simply defines the sextic being tested.
+
+For each of the $215\cdot4=860$ resulting sextics, exact rational
+arithmetic gives the strict componentwise bound
+\[
+ \left(\frac{M_1}{Q^3},\frac{M_2}{Q},\frac{M_3}{Q},
+ \frac{M_4}{Q^2},\frac{M_5}{Q^3}\right)
+ >\left(2,26,\frac45,47,2\right).
+\]
+The verifier \texttt{verify\_sextics.py} implements the enumeration,
+three evaluations, interpolation and all five comparisons. The cubic
+criterion now proves the proposition.
+\end{proof}
+
+
+
+\section{Proof of the theorem and further consequences}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Weil's theorem gives the assertion for $n=1$. Propositions~\ref{prop:rank-two}
+and~\ref{prop:rank-three} give simplicity and the circle location in ranks
+two and three. Theorem~\ref{r4:theorem} gives the rank-four assertion
+except at $(g,q)=(3,2)$. Proposition~\ref{r5:main} covers every higher
+rank except for ranks five and six at the same pair. All three exceptions,
+as well as the exceptional parameter used in the rank-three proof, are
+covered by Proposition~\ref{prop:finite-three}.
+\end{proof}
+
+\subsection{The angles of the zeros}
+\begin{corollary}[Angular location in large rank]\label{cor:angles}
+For $n\ge20$, write $\eta_n=I_n+B_n$ for the sum of the right
+sides of~\eqref{r5:eq24} and~\eqref{r5:eq25}. Write the normalized
+zeros as $e^{i\theta_j}$ in increasing order, with $0\le j<2g$
+and $0<\theta_j<2\pi$. Then
+\[
+ \left|\theta_j-\frac{(j+1/2)\pi}{g}\right|
+ \le 2\arcsin(q^{(1-n)/2})+
+ \frac{\arcsin(q^{1-n/2})+\arcsin(\eta_n/2)}{g}.
+\]
+In particular the angular error tends to zero uniformly in the curve,
+field size and genus as the rank tends to infinity.
+\end{corollary}
+
+\begin{proof}
+For each $j$, take the closed arc on which
+$|\phi(\theta)-(j+1/2)\pi|\le\pi/6$. These arcs are disjoint
+and occur in increasing order. Their phases are at distance at least
+$\pi/3$ from $0$ and $2g\pi$. Thus $|1-e^{i\theta}|\ge1/M$
+throughout the arcs by the phase-speed argument in
+Lemma~\ref{r5:phase-lemma}. This is the only angular restriction used
+in Proposition~\ref{r5:error-proposition}, so the relative error there
+is at most $\eta_n<1/2$ by the monotonicity and tail propositions.
+The centered model takes opposite signs with magnitude $|H|$ at the
+two ends of each arc. Hence each contains one zero, where
+$|2\cos\phi|\le\eta_n$. In that arc this gives
+$|\phi-(j+1/2)\pi|\le\arcsin(\eta_n/2)$. Finally,
+$|\arg(1-w)|\le\arcsin |w|$ for $|w|<1$, by the tangent from
+the origin to the circle of radius $|w|$ about $1$. The $2g$
+ordinary numerator factors and the denominator in $H$ give
+$|\operatorname{Im}\log H|\le2g\arcsin a+\arcsin b$.
+The claimed estimate now follows from the definition of $\phi$.
+\end{proof}
+
+\subsection{Iterated higher-rank zeta functions}
+Weng associates a derived zeta function to every finite tuple of
+positive integers \cite[Definition~1.1]{Derived}. The one-entry
+tuple $(n)$ gives the completed $\mathrm{SL}_n$ zeta, hence the
+completed geometric rank-$n$ zeta by special uniformity. Appending
+an entry applies the composition formula to the preceding function.
+
+\begin{corollary}\label{cor:derived}
+Let $X/\mathbb F_q$ be as in Theorem~\ref{thm:main}.
+For every tuple $(n_0,\ldots,n_m)$ put $d=\prod_{j=0}^m n_j$.
+Every zero of the derived numerator in $T=q^{-ds}$ has modulus
+$q^{-d/2}$. If $d>1$, all $2g$ zeros are simple.
+\end{corollary}
+\begin{proof}
+An entry $1$ leaves the function unchanged
+\cite[Examples~1.1--1.2]{Derived}. Up to the first entry greater than one,
+the assertion is Weil's theorem. That first entry produces the
+ordinary higher-rank zeta and is covered by Theorem~\ref{thm:main}.
+
+For any subsequent entry $n\ge2$, set $b=q^{\prod_{0\le j<i}n_j}$,
+where $i$ is its index. Then $b\ge4$. The preceding completed
+function has the form $t^{-(g-1)}P(t)/((1-t)(1-bt))$, $t=b^{-s}$,
+with real reciprocal numerator. The functional equation and denominator
+for both stages are \cite[Theorems~2.2 and~2.4(2)]{Derived}.
+Divide $P$ by its positive constant term. This normalization preserves
+zeros: multiplying the input by $c$ multiplies the $j$th mass by
+$c^j$ and the rank-$n$ output by $c^n$.
+In Definition~1.1 the first mass is the residue at $t=1$, equal to
+$P(1)/(b-1)$, and the successive multipliers are
+$b^{j(g-1)}P(b^{-j})/((1-b^{-j})(1-b^{1-j}))$, $j\ge2$.
+Reversing the order of the right-hand compositions and removing the
+completion factor gives exactly \eqref{eq:WZ} with field parameter $b$.
+After normalization $P(0)=1$, and by induction its $2g$ inverse roots have modulus
+$\sqrt b$, so all these masses are positive.
+
+For $b\ge4$ the proofs of Proposition~\ref{prop:rank-two},
+Proposition~\ref{prop:rank-three}, Theorem~\ref{r4:theorem}, and
+Proposition~\ref{r5:main} use only this real Weil factorization,
+reciprocity, the polynomial numerator, and the composition identity.
+The point-count bound and the exceptional sextics occur only at $b=2$.
+The outgoing numerator has positive constant term: apart from the
+positive normalizing factors the relevant quantities in ranks two,
+three and four are $v_1$, $1-\lambda$, and $1-\mu-\eta$, respectively.
+For $n\ge5$, \eqref{r5:eq10} and the estimates $E_{n-1}<1$ give
+$\sigma_{n-1}>0$. The corresponding rank argument therefore supplies
+$2g$ simple roots on the required circle at the next stage. Induction
+proves the corollary.
+\end{proof}
+This proves the derived Riemann hypothesis of
+\cite[Conjecture~2.2]{Derived} in these genera. Weng previously
+established propagation along a final entry $2$ under the hypothesis
+for its prefix, and all tuples in genus one
+\cite[Theorems~4.1 and~4.3]{Derived}.
+
+\begin{corollary}\label{cor:mass}
+In the notation of Corollary~\ref{cor:derived}, write $Q=q^d$ and
+let $P$ denote the unnormalized derived numerator. Put
+$\beta=\operatorname{Res}_{T=1}T^{-(g-1)}P(T)/((1-T)(1-QT))$.
+If $d>1$, then
+\[
+ (\sqrt Q-1)^{2g}<\frac{(Q-1)\beta}{P(0)}<(\sqrt Q+1)^{2g}.
+\]
+For the one-entry tuple $(n)$ the middle quantity is
+$(q^n-1)\beta_n(0)/\alpha_n(0)$.
+\end{corollary}
+\begin{proof}
+The residue gives $(Q-1)\beta=P(1)$.
+The inverse roots have modulus $\sqrt Q$ and occur in nonreal conjugate
+pairs by simplicity and reciprocity. Hence each factor $|1-\omega|$ is
+strictly between $\sqrt Q-1$ and $\sqrt Q+1$. Multiply over the
+$2g$ inverse roots and use $P(1)/P(0)>0$.
+\end{proof}
+
+\subsection*{Reproducibility and provenance}
+The complete verification programs and audit record accompany the paper
+at \url{https://github.com/long-mathematics/weng-higher-rank-zeta}.
+The two primary programs, \texttt{verify\_phase.py} and
+\texttt{verify\_sextics.py}, require only the Python standard library.
+A second phase calculation enumerates compositions directly and makes
+exact comparisons in $\mathbb Q(\sqrt2)$ or $\mathbb Q(\sqrt3)$.
+An independent Taylor expansion agrees with all 860 interpolated
+coefficient triples. For the rank-three sextics a third calculation using
+\eqref{eq:rank3-reflection} checks the same five strict inequalities.
+The estimates in the genus, field-size and rank variables are proved in
+the text.
+
+\smallskip\noindent
+OpenAI ChatGPT and Codex developed the mathematical arguments, wrote the
+manuscript and software, and performed internal proof audits under
+Christopher D. Long's direction. No part of the contribution has been
+checked and understood by a human at submission. It has not been
+externally refereed or formalized in a proof assistant.
+
+
+\begin{thebibliography}{99}
+\bibitem{Graham}
+P.~Graham, \emph{Riemann hypothesis for higher-rank zeta functions of
+curves of genus two}, Hexagon preprint 2612.00439v1, 2026.
+\url{https://hexagonmath.org/abs/2612.00439v1}.
+
+\bibitem{MR}
+S.~Mozgovoy and M.~Reineke,
+\emph{Moduli spaces of stable pairs and non-abelian zeta functions of
+curves via wall-crossing}, J.~\'Ec. polytech. Math. \textbf{1} (2014),
+117--146. \url{https://doi.org/10.5802/jep.6}.
+
+\bibitem{Shi}
+Z.~Shi, \emph{Riemann hypothesis for non-abelian zeta functions of
+genus 2 curves}, arXiv:2511.06729v1, 2025.
+\url{https://arxiv.org/abs/2511.06729v1}.
+
+\bibitem{Weil}
+A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui
+s'en d\'eduisent}, Actualit\'es Sci. Indust. 1041, Hermann, Paris, 1948.
+
+\bibitem{Derived}
+L.~Weng, \emph{Derived zeta functions for curves over finite fields},
+arXiv:2203.11488v1 (2022). \url{https://arxiv.org/abs/2203.11488v1}.
+
+\bibitem{WengPure}
+L.~Weng, \emph{Zeta functions for function fields}, arXiv:1202.3183v2 (2012).
+\url{https://arxiv.org/abs/1202.3183v2}.
+
+\bibitem{Yoshida}
+L.~Weng, with an appendix by H.~Yoshida,
+\emph{Special uniformity of zeta functions I. Geometric aspect},
+arXiv:1203.2305v1, 2012. Yoshida's appendix, \emph{New zeta functions and the Riemann hypothesis}, Theorem~3.
+\url{https://arxiv.org/abs/1203.2305v1}.
+
+\bibitem{WengRH}
+L.~Weng, \emph{Riemann hypothesis for non-abelian zeta functions of
+curves over finite fields}, arXiv:2201.03703v1, 2022,
+Sections 1 and 4.
+\url{https://arxiv.org/abs/2201.03703v1}.
+
+\bibitem{WZelliptic}
+L.~Weng and D.~Zagier, \emph{Higher-rank zeta functions for elliptic
+curves}, Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 4546--4558.
+\url{https://doi.org/10.1073/pnas.1912023117}.
+
+\bibitem{WZ}
+L.~Weng and D.~Zagier,
+\emph{Higher-rank zeta functions and $SL_n$-zeta functions for curves},
+Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 6398--6408.
+\url{https://doi.org/10.1073/pnas.1912501117}.
+Author-hosted preprint, \emph{Higher rank zeta functions of curves II:
+Equality with $SL_n$-zeta functions}, Theorems 1--2 and
+equations (2), (4), (5):
+\url{https://people.mpim-bonn.mpg.de/zagier/files/preprints/HigherRankII.pdf}.
+\end{thebibliography}
+\end{document}
