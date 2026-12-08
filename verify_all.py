@@ -76,6 +76,14 @@ def transcripts(logs):
 
 
 def coverage(logs):
+    for name, marker in {
+        "verify_phase.py": "445859375/1019215872 < 1/2.",
+        "rank3_crosscheck.py": "Exact component minima:",
+        "check_determinants.py": "Symbolic elliptic boundary identities pass in ranks 3 and 4.",
+        "check_boundary_cancellation.py": "rational contour checks passed.",
+    }.items():
+        require(marker in logs[name], f"{name} incomplete output")
+
     phase = re.findall(r"g=(\d+), q=(\d+), n=(\d+):", logs["verify_phase.py"])
     expected = [(3, 2, n) for n in range(7, 20)] + [
         (g, q, n) for g, q in [(3, 3), (4, 2)] for n in (5, 6)
