@@ -39,13 +39,21 @@ latexmk -pdf -halt-on-error -outdir=build determinants-and-contours.tex
 
 [Boundary cancellation paper (PDF)](boundary-cancellation.pdf) · [TeX source](boundary-cancellation.tex) · [Exact algebra cross-check](check_boundary_cancellation.py)
 
-Ranks three and four now have direct proofs for every field and genus. Rank five has a direct proof in genus at least two. In genus one, nested determinants settle every rank for $q\ge3$ and all ranks from ten at $q=2$. Signed composition rows also settle $(q,g,n)=(2,3,6),(2,2,7),(2,2,8)$. Of the original fifteen higher-genus families treated by Bézout matrices, only $(2,2,6)$ still needs that method. The full theorem also retains finite contour estimates in other ranges and elliptic certificates at $q=2$ in ranks five through nine.
+Ranks three and four now have direct proofs for every field and genus. Rank five has a direct proof in genus at least two. In genus one, nested determinants settle every rank for $q\ge3$ and all ranks from ten at $q=2$. Signed composition rows also settle $(q,g,n)=(2,3,6),(2,2,7),(2,2,8)$. Of the original fifteen higher-genus families treated by Bézout matrices, the paper leaves $(2,2,6)$ to that method. Its elliptic argument leaves $q=2$ in ranks five through nine to the interval certificates.
 
 The paper includes a reduction of all mass ratios and shifted numerators to samples of one finite Blaschke product. The supporting script checks the algebra and rational contour bounds; the proofs and the fixed scalar inequalities are in the text.
 
 ```sh
 uv run --with sympy==1.14.0 python check_boundary_cancellation.py
 latexmk -pdf -halt-on-error -outdir=build boundary-cancellation.tex
+```
+
+## Exact resultants for the six remaining families
+
+The [resultant calculation](RESULTANTS.md) checks the five elliptic ranks and the genus-two rank-six case directly from the ordered compositions. Both a trace elimination and a full reciprocal resultant exclude boundary roots throughout the open trace domains. These are alternative computational certificates. Other finite contour estimates remain in the full proof.
+
+```sh
+uv run --with python-flint==0.9.0 python check_resultants.py --direct
 ```
 
 ## Earlier versions

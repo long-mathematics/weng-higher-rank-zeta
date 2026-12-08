@@ -1,0 +1,22 @@
+{
+  "source_commit": "d32156f3349bdec33968b9710036cafedcdc1dfc",
+  "instructions": "From anc/ run the six Python commands below. At the source root run the LaTeX command twice via latexmk.",
+  "python_commands": [
+    "uv run --with python-flint==0.9.0 python check_contours.py",
+    "uv run --with numpy==2.4.2 --with sympy==1.14.0 --with python-flint==0.9.0 python check_half_families.py",
+    "uv run --with python-flint==0.9.0 python check_half_elliptic.py",
+    "uv run --with numpy==2.4.2 --with sympy==1.14.0 --with python-flint==0.9.0 python check_families.py",
+    "uv run --with sympy==1.14.0 --with python-flint==0.9.0 python check_stability.py",
+    "python3 check_composition_audit.py"
+  ],
+  "build_command": "latexmk -pdf -halt-on-error -outdir=build annulus-and-half-sum.tex",
+  "audit": "https://github.com/long-mathematics/weng-higher-rank-zeta/tree/d32156f3349bdec33968b9710036cafedcdc1dfc/research/stability/AUDIT.md",
+  "source_directory": "https://github.com/long-mathematics/weng-higher-rank-zeta/tree/d32156f3349bdec33968b9710036cafedcdc1dfc/research/stability",
+  "results": {
+    "matrix_terminal_boxes": 77,
+    "real_endpoint_boxes": 32,
+    "direct_trace_terminal_boxes": 1864,
+    "elliptic_interval_field_rank_pairs": 210,
+    "independent_interpolation_examples": 64
+  }
+}
