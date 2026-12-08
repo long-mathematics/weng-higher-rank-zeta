@@ -8,7 +8,23 @@ Submitted to Hexagon on December 4, 2026 (Eastern time). [Submission receipt](su
 
 Let $X$ be a smooth projective geometrically connected curve of genus at least three over a finite field of order $q$. The paper proves that every numerator zero of Weng's pure rank-$n$ zeta function has modulus $q^{-n/2}$. In every rank at least two the zeros are simple. It gives an explicit angular estimate at large rank and extends the result to Weng's iterated derived zeta functions in the same genera.
 
-## Reproduce the exact comparisons
+## Current finite-field results
+
+The [annulus theorem](research/stability/annulus-and-half-sum.pdf) covers every genus and every rank $n\ge2$. For any normalized real $q$-reciprocal input with inverse roots in $1<|\omega|<q$, the cleared half-sum has $\lfloor(n-1)/2\rfloor$ roots inside the unit disk and none on its boundary. Reflection gives $2g$ simple full-numerator roots on $|T|=q^{-n/2}$. The result iterates after normalization.
+
+The [determinant proof](research/stability/determinants-and-contours.pdf) gives certificate-free ranges including $q\ge16$, $n\ge48$ or $g\ge56$. The [boundary-cancellation paper](research/stability/boundary-cancellation.pdf) supplies direct arguments for 14 of the 15 exceptional higher-genus triples. The [new exact resultant tests](research/stability/RESULTANTS.md) cover the remaining triple $(q,g,n)=(2,2,6)$ and the five elliptic ranks 5–9 at $q=2$. The full proof still uses computation.
+
+## Verify the entire repository
+
+The [December 7 proof and certificate audit](FINITE_FIELD_AUDIT.md) records the proof dependencies, the two archival replays and the separate check of Graham’s genus-two work. With PARI/GP (providing `gp`) and `uv` installed, run the following from the repository root.
+
+```sh
+uv run --python 3.13 --with numpy==2.4.2 --with sympy==1.14.0 --with python-flint==0.9.0 python verify_all.py
+```
+
+The [verifier](verify_all.py) checks the 14 submitted file hashes, runs all 24 in-tree checks including both resultant tests, compares the two saved transcripts and checks finite-case coverage. The external archives and dependency have separate reproduction instructions in the audit.
+
+## Reproduce the original paper’s exact comparisons
 
 From the repository root, run the following commands with Python 3.9 or later. They require only the standard library.
 
